@@ -6,9 +6,11 @@ const auth = betterAuth({
     connectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false }
   }),
-  emailAndPassword: {
-    enabled: true,
-    requireEmailVerification: false
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET
+    }
   },
   trustedOrigins: [
     process.env.BETTER_AUTH_URL,
