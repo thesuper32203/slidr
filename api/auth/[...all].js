@@ -10,7 +10,11 @@ const auth = betterAuth({
     enabled: true,
     requireEmailVerification: false
   },
-  trustedOrigins: (process.env.BETTER_AUTH_TRUSTED_ORIGINS || 'http://localhost:4000').split(',')
+  trustedOrigins: [
+    process.env.BETTER_AUTH_URL,
+    ...(process.env.BETTER_AUTH_TRUSTED_ORIGINS || '').split(','),
+    'http://localhost:4000'
+  ].map(o => o?.trim()).filter(Boolean)
 })
 
 function bufferBody(req) {
