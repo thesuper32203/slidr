@@ -121,6 +121,7 @@ Display only. No mutations.
 **C. Website-only actions — session-cookie auth** (the few writes that must run in a browser)
 - `GET /api/tiktok/connect` (start OAuth) · `GET /api/tiktok/callback` · `DELETE /api/tiktok`
 - `POST/DELETE /api/api-keys` — mint/revoke the key the MCP uses. *(Chicken-and-egg: the MCP authenticates with an API key, but creating one requires a browser session — so key creation must live on the website. See §9.5.)*
+- `GET/POST /api/albums` — list + create albums. **Revision (2026-06-07):** albums are now **top-level** (user-owned; `albums.collection_id` is nullable) and the **website owns album creation** from the Collections page. Users create albums in the UI; the MCP still populates each album's images. Shared server helpers live in `api/_lib/{auth,db}.js` (`getSessionUser` validates the Better Auth session, `pool` is the pg connection that bypasses RLS server-side).
 
 Shared helpers: `getSession(req)` (session seam) and `getApiKey(req)` (action seam) → 401 if absent; both filter every query by `user_id`. Service-role key server-side only.
 
