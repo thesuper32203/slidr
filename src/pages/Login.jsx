@@ -8,7 +8,7 @@ export default function Login() {
   const [error, setError] = useState('')
 
   if (isPending) return <div className="auth-loading">Loading…</div>
-  if (session) return <Navigate to="/dashboard" replace />
+  if (session?.user) return <Navigate to="/dashboard" replace />
 
   async function handleGoogle() {
     setError('')
