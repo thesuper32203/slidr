@@ -1,10 +1,11 @@
 import json
 import os
+import sys
 from http.server import BaseHTTPRequestHandler
 
-import psycopg2
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _lib import db, storage  # noqa: E402
 
-DATABASE_URL = os.environ.get("DATABASE_URL")
 RESOURCE_METADATA = "https://slidr-zeta.vercel.app/.well-known/oauth-protected-resource"
 
 TOOLS = [
@@ -12,42 +13,80 @@ TOOLS = [
         "name": "verify_connection",
         "description": "Verify your slidr connection. Returns the authenticated slidr account.",
         "inputSchema": {"type": "object", "properties": {}},
-    }
+    },
+    {
+        "name": "list_albums",
+        "description": "List your slidr albums (picture collections) with how many pictures each contains.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "get_album_pictures",
+        "description": "Get the pictures in one album. Returns each picture's viewable URL.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"album_id": {"type": "string", "description": "The album's id."}},
+            "required": ["album_id"],
+        },
+    },
+    {
+        "name": "create_album",
+        "description": "Create a new album (picture collection).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "description": "Album name."},
+                "search_query": {"type": "string", "description": "Optional search query for the album."},
+            },
+            "required": ["name"],
+        },
+    },
 ]
 
 
-def _connect():
-    return psycopg2.connect(DATABASE_URL, sslmode="require")
+def _text(s):
+    return {"content": [{"type": "text", "text": s}]}
 
 
-def get_user_id(token):
-    if not token:
-        return None
-    conn = _connect()
-    try:
-        with conn.cursor() as cur:
-            cur.execute(
-                'select "userId" from "oauthAccessToken" '
-                'where "accessToken" = %s and "accessTokenExpiresAt" > now()',
-                (token,),
-            )
-            row = cur.fetchone()
-            return row[0] if row else None
-    finally:
-        conn.close()
+def run_tool(name, args, user_id):
+    if name == "verify_connection":
+        u = db.get_user(user_id) or {"id": user_id}
+        return _text(f"✅ Connected to slidr as {u.get('email') or u.get('name') or u.get('id')}")
 
+    if name == "list_albums":
+        albums = db.list_albums(user_id) or []
+        if not albums:
+            return _text("You have 0 albums yet.")
+        lines = [f"You have {len(albums)} album(s):"]
+        for a in albums:
+            q = f" — query: {a['search_query']}" if a.get("search_query") else ""
+            lines.append(f"- {a['name']} ({a['image_count']} pictures){q}  [id: {a['id']}]")
+        return _text("\n".join(lines))
 
-def get_user(user_id):
-    conn = _connect()
-    try:
-        with conn.cursor() as cur:
-            cur.execute('select id, email, name from "user" where id = %s', (user_id,))
-            row = cur.fetchone()
-            if row:
-                return {"id": row[0], "email": row[1], "name": row[2]}
-            return {"id": user_id}
-    finally:
-        conn.close()
+    if name == "get_album_pictures":
+        album_id = (args or {}).get("album_id")
+        if not album_id:
+            return {"isError": True, **_text("album_id is required.")}
+        album = db.get_album(album_id, user_id)
+        if not album:
+            return {"isError": True, **_text("Album not found.")}
+        images = db.get_images(album_id, user_id) or []
+        if not images:
+            return _text(f'Album "{album["name"]}" has no pictures yet.')
+        lines = [f'Album "{album["name"]}" — {len(images)} picture(s):']
+        for img in images:
+            url = storage.sign_view(img.get("storage_path")) or img.get("source_url") or "(no url)"
+            lines.append(f"- {url}")
+        return _text("\n".join(lines))
+
+    if name == "create_album":
+        a = (args or {})
+        name_v = (a.get("name") or "").strip()
+        if not name_v:
+            return {"isError": True, **_text("name is required.")}
+        album = db.create_album(user_id, name_v, (a.get("search_query") or "").strip() or None)
+        return _text(f'✅ Created album "{album["name"]}" [id: {album["id"]}]')
+
+    return {"isError": True, **_text(f"Unknown tool: {name}")}
 
 
 class handler(BaseHTTPRequestHandler):
@@ -79,7 +118,7 @@ class handler(BaseHTTPRequestHandler):
     def _user_id(self):
         auth = self.headers.get("Authorization", "") or ""
         token = auth[7:].strip() if auth.lower().startswith("bearer ") else None
-        return get_user_id(token)
+        return db.user_id_for_token(token)
 
     def do_OPTIONS(self):
         self.send_response(204)
@@ -134,17 +173,11 @@ class handler(BaseHTTPRequestHandler):
             return
 
         if method == "tools/call":
-            name = params.get("name")
-            if name == "verify_connection":
-                u = get_user(user_id)
-                label = u.get("email") or u.get("name") or u.get("id")
-                self._send(200, {"jsonrpc": "2.0", "id": mid, "result": {
-                    "content": [{"type": "text", "text": f"✅ Connected to slidr as {label}"}]
-                }})
-                return
-            self._send(200, {"jsonrpc": "2.0", "id": mid, "result": {
-                "isError": True, "content": [{"type": "text", "text": f"Unknown tool: {name}"}]
-            }})
+            try:
+                result = run_tool(params.get("name"), params.get("arguments") or {}, user_id)
+            except Exception as e:
+                result = {"isError": True, "content": [{"type": "text", "text": f"Tool error: {e}"}]}
+            self._send(200, {"jsonrpc": "2.0", "id": mid, "result": result})
             return
 
         self._send(200, {"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": f"Method not found: {method}"}})
