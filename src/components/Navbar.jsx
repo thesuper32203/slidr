@@ -24,7 +24,7 @@ export default function Navbar() {
         </nav>
         <div className="nav__right">
           {!isPending && (
-            session ? (
+            session?.user ? (
               <>
                 <Link className="nav__signin" to="/dashboard">{session.user.email}</Link>
                 <button className="btn btn--primary btn--sm" onClick={handleSignOut}>Sign out</button>
