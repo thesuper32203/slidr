@@ -2,6 +2,7 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "rewrites": [
+    { "source": "/api/auth/:path*", "destination": "/api/auth/[...all]" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
