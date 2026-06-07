@@ -1,5 +1,3 @@
-import ApiKeyTable from '../../components/dashboard/ApiKeyTable'
-
 const ENDPOINTS = [
   { method: 'POST', path: '/api/v1/collections', desc: 'Create a collection.' },
   { method: 'POST', path: '/api/v1/collections/:id/albums', desc: 'Create an album in a collection.' },
@@ -19,14 +17,6 @@ export default function DeveloperPage() {
           <p>The slidr API your MCP server calls. Authenticate with a key using <code>Authorization: Bearer sk_…</code></p>
         </div>
       </header>
-
-      <section className="dash-card">
-        <div className="dash-card__head">
-          <h2>API keys</h2>
-          <button className="btn btn--primary btn--sm" disabled>Create key</button>
-        </div>
-        <ApiKeyTable />
-      </section>
 
       <section className="dash-card">
         <div className="dash-card__head">
