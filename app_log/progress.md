@@ -1,5 +1,12 @@
 # Progress Log
 
+## 2026-06-07 — slidr as OAuth provider (remote MCP step 1)
+- Files changed: api/_lib/auth.js (mcp plugin), vercel.json (explicit /api/auth/:path* rewrite); supabase migration oidc_provider_tables (oauthApplication, oauthAccessToken, oauthConsent, RLS)
+- Added Better Auth mcp({ loginPage: '/login' }) plugin → slidr is now the OAuth 2.1 authorization server for remote MCP connectors. Discovery at /api/auth/.well-known/oauth-authorization-server returns issuer/authorize/token/userinfo/jwks/register endpoints, PKCE S256, code+refresh grants
+- Routing fix: nested /api/auth/* (oauth2/register, mcp/*, .well-known/*) were hitting Vercel 404 under bare rewrites; added explicit { source /api/auth/:path*, dest /api/auth/[...all] } rewrite (keeps dynamic /api/v1 working)
+- Verified on prod: discovery 200 w/ metadata, get-session still 200 (no auth regression). Deployed via vercel --prod (auto-deploy still off)
+- Next: step 2 = scaffold separate private repo slidr-mcp-server (Streamable HTTP + Better Auth MCP client) on Vercel, test connector OAuth flow
+
 ## 2026-06-07 — Album detail: rename, delete, upload, picture grid
 - Files changed: api/_lib/storage.js (new), api/_lib/http.js (new), api/albums/[id].js (new GET/PATCH/DELETE), api/albums/[id]/images.js (new POST upload), api/albums.js (use shared readJson); src/pages/dashboard/AlbumDetailPage.jsx (full rebuild), src/lib/api.js (patch + upload helpers), styles.css; package.json (+@supabase/supabase-js)
 - Album page: click-to-rename title (PATCH /albums/:id), Delete album w/ confirm modal (DELETE /albums/:id → removes storage objects + cascades images), drag-drop + "Upload images" + "Import a folder" (webkitdirectory), picture grid at bottom
