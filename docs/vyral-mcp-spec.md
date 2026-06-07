@@ -215,3 +215,74 @@ Endpoints to add (mirror the tool names so the contract stays recognizable):
 6. **Editing is free, building costs** — Vyral charges per build + per fresh image; if slidr ever meters,
    make `update_slide` free and only charge `build_slideshow` + fresh sourcing.
 7. **Reuse collections on repeat builds** — `imageSource: collection` avoids re-sourcing; cache aggressively.
+
+---
+
+## 8. Conversation & onboarding flow — what Vyral actually asks the user
+
+This is the *behavioral* contract (from the MCP server's own instructions + the `welcome` / `get_tutorial`
+/ `search_pinterest` tool prose), not the JSON schema. It's the part you felt as a user.
+
+### 8a. Session open — the "have you used Vyral before?" handshake
+The very first thing, before any research or build, is a single `welcome` call. **The agent is told NOT
+to type the "have you used Vyral before?" question itself** — `welcome` emits it as a native clickable
+prompt (MCP *elicitation*) where the host supports it, and falls back to plain text otherwise. The agent
+then routes on what `welcome` returns:
+
+| `welcome` returns | Meaning | Agent behavior |
+|---|---|---|
+| first-timer (`used_before:false`) | new user | call `get_tutorial`, deliver it, then **stop and let them drive** — no building, no follow-up questions |
+| `ask` + `options` | host can't show a popup | re-ask "used Vyral before?" using the agent's *own* clickable UI, then onboard per the same rules |
+| returning (`used_before:true`) | known user | reply briefly, **follow their lead, do not interrogate** |
+
+- For returning users, `welcome` *also* offers "skip this intro next time?" — recorded via
+  `set_intro_preference{skip:true|false}`. So the onboarding question is asked **once per user**, not per slideshow.
+- The first-timer tutorial (from `get_tutorial`) covers: the optimal path to a viral slideshow, how to
+  promote an app, and a reminder that **the user controls everything** (swap images, name a specific
+  person/look, request a specific search, change captions, iterate).
+
+### 8b. Making a slideshow — it does NOT interview you
+The governing principle (verbatim intent): *"this is vibe-making, not a wizard… NEVER force a guided flow,
+a checklist, or a string of interview questions."* The user describes what they want in plain language and
+the agent just does it. Two reflexes are mandated:
+1. **Do what they literally asked** — including "unusual" requests (reuse one photo across slides, use a
+   specific named creator/look, a specific search term).
+2. **After delivering, remind them everything is editable** — swap an image, change a caption, redo a
+   slide, run a different search.
+
+So the agent does **not** ask for niche / goal / aspect ratio / caption count up front. It *infers*
+`niche`, `goal`, and `imageSource` (the 3 required build params) from the natural-language request and
+builds. Layout knobs (`textPosition`, `overlay`, `overlayOpacity`) are only set when the user mentions them.
+
+### 8c. The ONE question before fetching images
+There is exactly one prompt Vyral is told to raise *before sourcing*: a **cost-saver reuse check**.
+`search_pinterest`'s instructions say to first call `list_collections`, and **if an on-niche collection
+already exists** (every build auto-saves its images into a niche-named collection), *ask the user whether
+to reuse those saved images (free) or source fresh ones* — only pull fresh if they choose fresh or have
+nothing reusable. Beyond that one question, it just searches for exactly what was asked.
+
+### 8d. Representative transcript
+```
+[session opens]  ->  welcome()  ->  "Have you used Vyral before?"  [Yes] [No]
+  No  -> get_tutorial() -> short how-it-works, then: "what do you want to make?"
+  Yes -> "Hey - what are we making today?"
+
+User: "make me a 5-slide slideshow about cozy fall coffee recipes"
+  -> (infers niche='cozy fall coffee', goal='engagement/recipes', no interview)
+  -> list_collections() -> finds existing 'cozy fall coffee' collection
+  -> ASK: "I've got saved coffee images from before - reuse those (free) or pull fresh?"
+  User: "fresh"
+  -> search_pinterest(q='cozy fall coffee recipes', limit=...)  -> clean pins
+  -> build_slideshow(niche, goal, imageSource='provided_urls', slides=[hook...CTA])
+  -> returns 5 PNGs + edit_url
+  -> "Here they are 1-5. Want to swap any image, tweak a caption, or redo a slide?"
+```
+
+### 8e. What this means for slidr
+- The "used it before?" popup is an **MCP-host elicitation** pattern. In your own React app you don't need
+  it — first-run state lives in your UI/DB. If you *do* expose slidr as an MCP server, replicate the
+  `welcome` -> elicitation -> `get_tutorial` handshake and a `set_intro_preference`-style flag.
+- **Copy the anti-wizard default:** take a plain-language prompt, infer niche/goal/source, build, then
+  invite edits. Don't gate image fetching behind a form.
+- **Copy the single reuse prompt:** before calling your image-search library, check whether the album
+  already has on-niche images and offer reuse (free) vs fresh fetch. It's the only justified interruption.
