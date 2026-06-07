@@ -1,10 +1,14 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { authClient } from '../lib/auth-client'
+import { Link, Navigate } from 'react-router-dom'
+import { authClient, useSession } from '../lib/auth-client'
 
 export default function Login() {
+  const { data: session, isPending } = useSession()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+
+  if (isPending) return <div className="auth-loading">Loading…</div>
+  if (session) return <Navigate to="/dashboard" replace />
 
   async function handleGoogle() {
     setError('')
