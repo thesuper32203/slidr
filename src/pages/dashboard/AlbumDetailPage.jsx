@@ -20,6 +20,7 @@ export default function AlbumDetailPage() {
   const [uploading, setUploading] = useState(null)
   const [notice, setNotice] = useState('')
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [confirmImg, setConfirmImg] = useState(null)
 
   const fileInput = useRef(null)
   const folderInput = useRef(null)
@@ -89,8 +90,10 @@ export default function AlbumDetailPage() {
     try {
       await api.del(`/images/${img.id}`)
       setImages((prev) => prev.filter((i) => i.id !== img.id))
+      setConfirmImg(null)
     } catch (e) {
       setNotice(e.message)
+      setConfirmImg(null)
     }
   }
 
@@ -194,7 +197,7 @@ export default function AlbumDetailPage() {
                       <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
                     </svg>
                   </button>
-                  <button className="picture__btn picture__btn--danger" title="Delete" onClick={() => deleteImage(img)}>
+                  <button className="picture__btn picture__btn--danger" title="Delete" onClick={() => setConfirmImg(img)}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                       <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14" />
                     </svg>
@@ -216,6 +219,21 @@ export default function AlbumDetailPage() {
             <div className="modal__actions">
               <button className="btn btn--ghost btn--sm" onClick={() => setConfirmDelete(false)}>Cancel</button>
               <button className="btn btn--sm btn--danger-solid" onClick={handleDelete}>Delete</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {confirmImg && (
+        <div className="modal" onMouseDown={() => setConfirmImg(null)}>
+          <div className="modal__card" onMouseDown={(e) => e.stopPropagation()}>
+            <h2 className="modal__title">Delete this picture?</h2>
+            <p className="dash-card__note" style={{ marginBottom: '22px' }}>
+              This picture will be permanently removed from the album.
+            </p>
+            <div className="modal__actions">
+              <button className="btn btn--ghost btn--sm" onClick={() => setConfirmImg(null)}>Cancel</button>
+              <button className="btn btn--sm btn--danger-solid" onClick={() => deleteImage(confirmImg)}>Delete</button>
             </div>
           </div>
         </div>
