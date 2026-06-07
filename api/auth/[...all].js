@@ -1,23 +1,4 @@
-import { betterAuth } from 'better-auth'
-import { Pool } from 'pg'
-
-const auth = betterAuth({
-  database: new Pool({
-    connectionString: process.env.DATABASE_URL,
-    ssl: { rejectUnauthorized: false }
-  }),
-  socialProviders: {
-    google: {
-      clientId: process.env.GOOGLE_CLIENT_ID,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET
-    }
-  },
-  trustedOrigins: [
-    process.env.BETTER_AUTH_URL,
-    ...(process.env.BETTER_AUTH_TRUSTED_ORIGINS || '').split(','),
-    'http://localhost:4000'
-  ].map(o => o?.trim()).filter(Boolean)
-})
+import { auth } from '../_lib/auth.js'
 
 function bufferBody(req) {
   return new Promise((resolve, reject) => {

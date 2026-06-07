@@ -1076,6 +1076,12 @@ img, svg { display: block; }
 .dash-head {
   margin-bottom: 36px;
 }
+.dash-head--row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
 .dash-head h1 {
   font-size: 34px;
   font-weight: 700;
@@ -1142,6 +1148,79 @@ img, svg { display: block; }
 .empty__mark svg { width: 26px; height: 26px; }
 .empty h3 { font-size: 20px; margin-bottom: 10px; color: var(--text); }
 .empty p { font-size: 15px; max-width: 440px; margin: 0 auto; }
+
+/* ---------- Album grid ---------- */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+.album-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: border-color .15s ease, transform .12s ease;
+}
+.album-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
+.album-card__cover {
+  aspect-ratio: 4 / 3;
+  background: var(--surface-2);
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--border);
+}
+.album-card__body { padding: 16px 18px; }
+.album-card__body h3 {
+  font-size: 16px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.album-card__body p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Modal ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+.modal__card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 32px;
+}
+.modal__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+}
+.modal__optional { color: var(--faint); font-weight: 400; }
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
 
 /* ---------- Plan badge ---------- */
 .plan-badge__row {

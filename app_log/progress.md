@@ -1,5 +1,12 @@
 # Progress Log
 
+## 2026-06-07 — Create album from Collections page
+- Files changed: supabase migration `albums_optional_collection`; api/_lib/db.js (new), api/_lib/auth.js (new), api/albums.js (new), api/auth/[...all].js (refactored to share auth); src/pages/dashboard/CollectionsPage.jsx, src/components/dashboard/CreateAlbumModal.jsx (new), src/pages/dashboard/AlbumDetailPage.jsx, src/App.jsx, styles.css; removed src/pages/dashboard/CollectionDetailPage.jsx
+- Model revision: user's mental model is 2-level (Collections page lists albums; album holds pictures). Made albums.collection_id nullable so albums are top-level/user-owned. Routes collapsed: /dashboard/collections (list albums) + /dashboard/collections/:albumId (pictures)
+- Architecture revision: website now owns album creation (was MCP-only). Added session-authed GET/POST /api/albums. Shared api/_lib/auth.js (getSessionUser via better-auth auth.api.getSession) + api/_lib/db.js (pg pool, bypasses RLS server-side)
+- Collections page: fetches /albums, renders album grid, "+ Create album" button → CreateAlbumModal (name + optional search query) → POST → list updates
+- Verified: npm run build (104 modules, 0 errors) + node --check on all api files. Backend runs only on Vercel (local proxies /api to prod), so functional test is post-deploy on prod
+
 ## 2026-06-07 — Login redirects to dashboard
 - Files changed: src/pages/Login.jsx
 - Added useSession guard: authenticated users hitting /login now redirect straight to /dashboard (isPending shows loading). Fresh Google logins already use callbackURL '/dashboard'.

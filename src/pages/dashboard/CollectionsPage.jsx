@@ -1,19 +1,72 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { api } from '../../lib/api'
 import EmptyState from '../../components/dashboard/EmptyState'
+import CreateAlbumModal from '../../components/dashboard/CreateAlbumModal'
 
 export default function CollectionsPage() {
+  const [albums, setAlbums] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [creating, setCreating] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    api.get('/albums')
+      .then((data) => { if (active) setAlbums(data.albums || []) })
+      .catch((e) => { if (active) setError(e.message) })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [])
+
+  function handleCreated(album) {
+    setAlbums((prev) => [album, ...prev])
+    setCreating(false)
+  }
+
   return (
     <div className="dash-page">
-      <header className="dash-head">
+      <header className="dash-head dash-head--row">
         <div>
           <h1>Collections</h1>
-          <p>Your picture collections. Each album holds the images from one search query.</p>
+          <p>Your albums. Each one holds the pictures from a search query.</p>
         </div>
+        <button className="btn btn--primary btn--sm" onClick={() => setCreating(true)}>
+          + Create album
+        </button>
       </header>
 
-      <EmptyState
-        title="No collections yet"
-        message="Collections are created by your MCP when it runs a search. Once it does, they'll show up here."
-      />
+      {loading && <p className="dash-card__note">Loading…</p>}
+      {error && !loading && <p className="auth-error">{error}</p>}
+
+      {!loading && !error && albums.length === 0 && (
+        <EmptyState
+          title="No albums yet"
+          message="Create your first album to start collecting pictures."
+        >
+          <button className="btn btn--primary btn--sm" onClick={() => setCreating(true)} style={{ marginTop: '18px' }}>
+            + Create album
+          </button>
+        </EmptyState>
+      )}
+
+      {!loading && albums.length > 0 && (
+        <div className="album-grid">
+          {albums.map((a) => (
+            <Link key={a.id} className="album-card" to={`/dashboard/collections/${a.id}`}>
+              <div className="album-card__cover" style={a.cover_image_url ? { backgroundImage: `url(${a.cover_image_url})` } : undefined} />
+              <div className="album-card__body">
+                <h3>{a.name}</h3>
+                {a.search_query && <p>{a.search_query}</p>}
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+
+      {creating && (
+        <CreateAlbumModal onClose={() => setCreating(false)} onCreated={handleCreated} />
+      )}
     </div>
   )
 }

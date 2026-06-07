@@ -5,7 +5,6 @@ import Login from './pages/Login'
 import Signup from './pages/Signup'
 import DashboardLayout from './pages/dashboard/DashboardLayout'
 import CollectionsPage from './pages/dashboard/CollectionsPage'
-import CollectionDetailPage from './pages/dashboard/CollectionDetailPage'
 import AlbumDetailPage from './pages/dashboard/AlbumDetailPage'
 import SlideshowsPage from './pages/dashboard/SlideshowsPage'
 import SlideshowDetailPage from './pages/dashboard/SlideshowDetailPage'
@@ -26,8 +25,7 @@ export default function App() {
         }>
           <Route index element={<Navigate to="collections" replace />} />
           <Route path="collections" element={<CollectionsPage />} />
-          <Route path="collections/:collectionId" element={<CollectionDetailPage />} />
-          <Route path="collections/:collectionId/albums/:albumId" element={<AlbumDetailPage />} />
+          <Route path="collections/:albumId" element={<AlbumDetailPage />} />
           <Route path="slideshows" element={<SlideshowsPage />} />
           <Route path="slideshows/:slideshowId" element={<SlideshowDetailPage />} />
           <Route path="settings" element={<SettingsPage />} />
