@@ -1,4 +1,5 @@
 import { betterAuth } from 'better-auth'
+import { mcp } from 'better-auth/plugins'
 import { pool } from './db.js'
 
 export const auth = betterAuth({
@@ -13,7 +14,10 @@ export const auth = betterAuth({
     process.env.BETTER_AUTH_URL,
     ...(process.env.BETTER_AUTH_TRUSTED_ORIGINS || '').split(','),
     'http://localhost:4000'
-  ].map(o => o?.trim()).filter(Boolean)
+  ].map(o => o?.trim()).filter(Boolean),
+  plugins: [
+    mcp({ loginPage: '/login' })
+  ]
 })
 
 export async function getSessionUser(req) {
