@@ -85,6 +85,32 @@ export default function AlbumDetailPage() {
     if (rejected) setNotice(`${rejected} file(s) skipped — only JPG, PNG, WEBP under 4 MB.`)
   }
 
+  async function deleteImage(img) {
+    try {
+      await api.del(`/images/${img.id}`)
+      setImages((prev) => prev.filter((i) => i.id !== img.id))
+    } catch (e) {
+      setNotice(e.message)
+    }
+  }
+
+  async function downloadImage(img) {
+    try {
+      const res = await fetch(img.url)
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `${img.id}.${(blob.type.split('/')[1] || 'jpg')}`
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(url)
+    } catch {
+      setNotice('Download failed')
+    }
+  }
+
   function onDrop(e) {
     e.preventDefault()
     setDragOver(false)
@@ -161,6 +187,19 @@ export default function AlbumDetailPage() {
             {images.map((img) => (
               <div key={img.id} className="picture">
                 <img src={img.url} alt="" loading="lazy" />
+                <div className="picture__overlay">
+                  <button className="picture__btn" title="Download" onClick={() => downloadImage(img)}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <path d="M12 15V3M7 10l5 5 5-5" />
+                      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                    </svg>
+                  </button>
+                  <button className="picture__btn picture__btn--danger" title="Delete" onClick={() => deleteImage(img)}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             ))}
           </div>
