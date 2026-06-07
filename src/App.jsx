@@ -1,9 +1,16 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Home from './pages/Home'
 import Privacy from './pages/Privacy'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
-import Dashboard from './pages/Dashboard'
+import DashboardLayout from './pages/dashboard/DashboardLayout'
+import CollectionsPage from './pages/dashboard/CollectionsPage'
+import CollectionDetailPage from './pages/dashboard/CollectionDetailPage'
+import AlbumDetailPage from './pages/dashboard/AlbumDetailPage'
+import SlideshowsPage from './pages/dashboard/SlideshowsPage'
+import SlideshowDetailPage from './pages/dashboard/SlideshowDetailPage'
+import SettingsPage from './pages/dashboard/SettingsPage'
+import DeveloperPage from './pages/dashboard/DeveloperPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 export default function App() {
@@ -15,8 +22,17 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/dashboard" element={
-          <ProtectedRoute><Dashboard /></ProtectedRoute>
-        } />
+          <ProtectedRoute><DashboardLayout /></ProtectedRoute>
+        }>
+          <Route index element={<Navigate to="collections" replace />} />
+          <Route path="collections" element={<CollectionsPage />} />
+          <Route path="collections/:collectionId" element={<CollectionDetailPage />} />
+          <Route path="collections/:collectionId/albums/:albumId" element={<AlbumDetailPage />} />
+          <Route path="slideshows" element={<SlideshowsPage />} />
+          <Route path="slideshows/:slideshowId" element={<SlideshowDetailPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="developer" element={<DeveloperPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   )
