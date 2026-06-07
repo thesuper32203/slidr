@@ -54,7 +54,7 @@ export default function CollectionsPage() {
         <div className="album-grid">
           {albums.map((a) => (
             <Link key={a.id} className="album-card" to={`/dashboard/collections/${a.id}`}>
-              <div className="album-card__cover" style={a.cover_image_url ? { backgroundImage: `url(${a.cover_image_url})` } : undefined} />
+              <div className="album-card__cover" style={a.preview ? { backgroundImage: `url(${a.preview})` } : undefined} />
               <div className="album-card__body">
                 <h3>{a.name}</h3>
                 {a.search_query && <p>{a.search_query}</p>}

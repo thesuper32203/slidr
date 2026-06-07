@@ -1,6 +1,7 @@
 import { pool } from './_lib/db.js'
 import { getSessionUser } from './_lib/auth.js'
 import { readJson } from './_lib/http.js'
+import { signView } from './_lib/storage.js'
 
 export default async function handler(req, res) {
   const user = await getSessionUser(req)
@@ -11,13 +12,24 @@ export default async function handler(req, res) {
 
   if (req.method === 'GET') {
     const { rows } = await pool.query(
-      `select id, name, search_query, cover_image_url, created_at
-         from public.albums
-        where user_id = $1
-        order by created_at desc`,
+      `select a.id, a.name, a.search_query, a.created_at,
+              (select i.storage_path from public.images i
+                where i.album_id = a.id
+                order by i.position asc, i.created_at asc
+                limit 1) as preview_path
+         from public.albums a
+        where a.user_id = $1
+        order by a.created_at desc`,
       [user.id]
     )
-    res.status(200).json({ albums: rows })
+    const albums = await Promise.all(rows.map(async (a) => ({
+      id: a.id,
+      name: a.name,
+      search_query: a.search_query,
+      created_at: a.created_at,
+      preview: a.preview_path ? await signView(a.preview_path) : null,
+    })))
+    res.status(200).json({ albums })
     return
   }
 
