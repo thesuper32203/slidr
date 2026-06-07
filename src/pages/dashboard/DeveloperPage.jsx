@@ -1,11 +1,7 @@
 const ENDPOINTS = [
-  { method: 'POST', path: '/api/v1/collections', desc: 'Create a collection.' },
-  { method: 'POST', path: '/api/v1/collections/:id/albums', desc: 'Create an album in a collection.' },
-  { method: 'POST', path: '/api/v1/albums/:id/search', desc: 'Run a Pinterest search and ingest results.' },
-  { method: 'POST', path: '/api/v1/slideshows', desc: 'Build a slideshow from a prompt.' },
-  { method: 'GET', path: '/api/v1/slideshows/:id', desc: 'Get build status and slide URLs.' },
-  { method: 'POST', path: '/api/v1/slideshows/:id/publish', desc: 'Publish a slideshow to TikTok.' },
-  { method: 'GET', path: '/api/v1/autopilots', desc: 'List automated posting configs.' },
+  { method: 'GET', path: '/api/v1/me', desc: 'Verify your API key; returns your account.' },
+  { method: 'GET', path: '/api/v1/albums', desc: 'List your albums.' },
+  { method: 'POST', path: '/api/v1/albums', desc: 'Create an album (body: name, search_query).' },
 ]
 
 export default function DeveloperPage() {
