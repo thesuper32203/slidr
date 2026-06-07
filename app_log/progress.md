@@ -1,5 +1,12 @@
 # Progress Log
 
+## 2026-06-07 — Album detail: rename, delete, upload, picture grid
+- Files changed: api/_lib/storage.js (new), api/_lib/http.js (new), api/albums/[id].js (new GET/PATCH/DELETE), api/albums/[id]/images.js (new POST upload), api/albums.js (use shared readJson); src/pages/dashboard/AlbumDetailPage.jsx (full rebuild), src/lib/api.js (patch + upload helpers), styles.css; package.json (+@supabase/supabase-js)
+- Album page: click-to-rename title (PATCH /albums/:id), Delete album w/ confirm modal (DELETE /albums/:id → removes storage objects + cascades images), drag-drop + "Upload images" + "Import a folder" (webkitdirectory), picture grid at bottom
+- Upload: proxy-through-serverless (browser PUTs file → server uploads to Supabase Storage slidr-media via service role → inserts images row → returns signed view URL). Accept jpg/png/webp, 4MB cap (Vercel body limit). Private bucket; GET signs view URLs (1h)
+- NEW ENV DEPENDENCY: SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY must be set in Vercel for uploads. Without them rename/delete/grid still work; upload returns 503
+- Verified: npm run build (0 errors) + node --check all api files. Functional test post-deploy after env vars set
+
 ## 2026-06-07 — Create album from Collections page
 - Files changed: supabase migration `albums_optional_collection`; api/_lib/db.js (new), api/_lib/auth.js (new), api/albums.js (new), api/auth/[...all].js (refactored to share auth); src/pages/dashboard/CollectionsPage.jsx, src/components/dashboard/CreateAlbumModal.jsx (new), src/pages/dashboard/AlbumDetailPage.jsx, src/App.jsx, styles.css; removed src/pages/dashboard/CollectionDetailPage.jsx
 - Model revision: user's mental model is 2-level (Collections page lists albums; album holds pictures). Made albums.collection_id nullable so albums are top-level/user-owned. Routes collapsed: /dashboard/collections (list albums) + /dashboard/collections/:albumId (pictures)
