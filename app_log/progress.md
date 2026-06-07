@@ -1,5 +1,10 @@
 # Progress Log
 
+## 2026-06-07 — Login redirects to dashboard
+- Files changed: src/pages/Login.jsx
+- Added useSession guard: authenticated users hitting /login now redirect straight to /dashboard (isPending shows loading). Fresh Google logins already use callbackURL '/dashboard'.
+- Verified via npm run build (0 errors)
+
 ## 2026-06-07 — P0 + P1: dashboard schema & shell
 - Files changed: supabase migration `dashboard_core_schema`; src/lib/api.js, src/App.jsx; new src/pages/dashboard/{DashboardLayout,CollectionsPage,CollectionDetailPage,AlbumDetailPage,SlideshowsPage,SlideshowDetailPage,SettingsPage,DeveloperPage}.jsx; new src/components/dashboard/{Sidebar,EmptyState,PlanBadge,TikTokConnectCard,ApiKeyTable}.jsx; styles.css (dashboard section); removed src/pages/Dashboard.jsx
 - P0: applied migration to Supabase (project bxwhpuekacromnzhqrzt) — 10 tables (collections, albums, images, slideshows, slides, subscriptions, api_keys, tiktok_connections, autopilots, pinterest_cache), all user_id text FK to "user"(id), RLS enabled deny-all (service-role only), user_id/FK indexes, private storage bucket slidr-media
