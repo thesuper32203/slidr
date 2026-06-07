@@ -1424,6 +1424,23 @@ img, svg { display: block; }
   color: var(--text);
 }
 .key-table__mono { font-family: var(--font-mono); color: var(--muted); }
+.key-reveal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  margin-bottom: 20px;
+}
+.key-reveal code {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  word-break: break-all;
+}
 
 /* ---------- Endpoint list ---------- */
 .endpoint-list {

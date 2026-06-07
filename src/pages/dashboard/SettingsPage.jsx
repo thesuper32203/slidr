@@ -1,7 +1,8 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { signOut } from '../../lib/auth-client'
 import PlanBadge from '../../components/dashboard/PlanBadge'
 import TikTokConnectCard from '../../components/dashboard/TikTokConnectCard'
+import ApiKeysCard from '../../components/dashboard/ApiKeysCard'
 
 export default function SettingsPage() {
   const navigate = useNavigate()
@@ -35,15 +36,7 @@ export default function SettingsPage() {
         <TikTokConnectCard />
       </section>
 
-      <section className="dash-card">
-        <div className="dash-card__head">
-          <h2>Developer</h2>
-          <Link className="btn btn--ghost btn--sm" to="/dashboard/developer">Open developer</Link>
-        </div>
-        <p className="dash-card__note">
-          API keys and endpoint docs for the slidr MCP live on the developer page.
-        </p>
-      </section>
+      <ApiKeysCard />
 
       <section className="dash-card">
         <div className="dash-card__head">
