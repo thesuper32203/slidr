@@ -10,6 +10,18 @@ function bufferBody(req) {
 }
 
 export default async function handler(req, res) {
+  // CORS preflight for OAuth/MCP clients (e.g. Claude connectors) that fetch
+  // /api/auth/* cross-origin. Better Auth doesn't answer OPTIONS, so we do.
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Origin', '*')
+    res.setHeader('Access-Control-Allow-Methods', '*')
+    res.setHeader('Access-Control-Allow-Headers', '*')
+    res.setHeader('Access-Control-Max-Age', '86400')
+    res.statusCode = 204
+    res.end()
+    return
+  }
+
   const hasBody = !['GET', 'HEAD'].includes(req.method)
   const body = hasBody ? await bufferBody(req) : undefined
 
@@ -27,5 +39,9 @@ export default async function handler(req, res) {
 
   res.statusCode = webRes.status
   for (const [k, v] of webRes.headers.entries()) res.setHeader(k, v)
+  if (!res.getHeader('Access-Control-Allow-Origin')) {
+    res.setHeader('Access-Control-Allow-Origin', '*')
+  }
+  res.setHeader('Access-Control-Expose-Headers', 'WWW-Authenticate')
   res.end(Buffer.from(await webRes.arrayBuffer()))
 }
