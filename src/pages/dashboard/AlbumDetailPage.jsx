@@ -1,23 +1,186 @@
-import { Link, useParams } from 'react-router-dom'
-import EmptyState from '../../components/dashboard/EmptyState'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { api } from '../../lib/api'
+
+const ACCEPT = ['image/jpeg', 'image/png', 'image/webp']
+const MAX_BYTES = 4 * 1024 * 1024
 
 export default function AlbumDetailPage() {
   const { albumId } = useParams()
+  const navigate = useNavigate()
+
+  const [album, setAlbum] = useState(null)
+  const [images, setImages] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  const [editing, setEditing] = useState(false)
+  const [nameDraft, setNameDraft] = useState('')
+  const [dragOver, setDragOver] = useState(false)
+  const [uploading, setUploading] = useState(null)
+  const [notice, setNotice] = useState('')
+  const [confirmDelete, setConfirmDelete] = useState(false)
+
+  const fileInput = useRef(null)
+  const folderInput = useRef(null)
+
+  useEffect(() => {
+    let active = true
+    api.get(`/albums/${albumId}`)
+      .then((data) => {
+        if (!active) return
+        setAlbum(data.album)
+        setImages(data.images || [])
+      })
+      .catch((e) => { if (active) setError(e.message) })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [albumId])
+
+  async function saveName() {
+    const name = nameDraft.trim()
+    if (!name || name === album.name) { setEditing(false); return }
+    try {
+      const { album: updated } = await api.patch(`/albums/${albumId}`, { name })
+      setAlbum(updated)
+      setEditing(false)
+    } catch (e) {
+      setNotice(e.message)
+    }
+  }
+
+  async function handleDelete() {
+    try {
+      await api.del(`/albums/${albumId}`)
+      navigate('/dashboard/collections')
+    } catch (e) {
+      setNotice(e.message)
+      setConfirmDelete(false)
+    }
+  }
+
+  async function uploadFiles(fileList) {
+    const all = Array.from(fileList)
+    const valid = all.filter((f) => ACCEPT.includes(f.type) && f.size <= MAX_BYTES)
+    const rejected = all.length - valid.length
+    if (!valid.length) {
+      setNotice(rejected ? 'No supported images (JPG, PNG, WEBP under 4 MB).' : '')
+      return
+    }
+    setNotice('')
+    let done = 0
+    const added = []
+    for (const file of valid) {
+      setUploading({ done, total: valid.length })
+      try {
+        const { image } = await api.upload(`/albums/${albumId}/images`, file)
+        added.push(image)
+      } catch (e) {
+        setNotice(`${file.name}: ${e.message}`)
+      }
+      done += 1
+    }
+    setImages((prev) => [...prev, ...added])
+    setUploading(null)
+    if (rejected) setNotice(`${rejected} file(s) skipped — only JPG, PNG, WEBP under 4 MB.`)
+  }
+
+  function onDrop(e) {
+    e.preventDefault()
+    setDragOver(false)
+    if (e.dataTransfer?.files?.length) uploadFiles(e.dataTransfer.files)
+  }
+
+  if (loading) return <div className="dash-page"><p className="dash-card__note">Loading…</p></div>
+  if (error) return <div className="dash-page"><Link className="dash-back" to="/dashboard/collections">← Collections</Link><p className="auth-error">{error}</p></div>
 
   return (
     <div className="dash-page">
-      <header className="dash-head">
+      <header className="dash-head dash-head--row">
         <div>
           <Link className="dash-back" to="/dashboard/collections">← Collections</Link>
-          <h1>Album</h1>
-          <p>Pictures collected in this album.</p>
+          {editing ? (
+            <input
+              className="title-input"
+              value={nameDraft}
+              autoFocus
+              onChange={(e) => setNameDraft(e.target.value)}
+              onBlur={saveName}
+              onKeyDown={(e) => { if (e.key === 'Enter') saveName(); if (e.key === 'Escape') setEditing(false) }}
+            />
+          ) : (
+            <h1 className="title-edit" onClick={() => { setNameDraft(album.name); setEditing(true) }} title="Click to rename">
+              {album.name}
+            </h1>
+          )}
+          {album.search_query && <p>{album.search_query}</p>}
         </div>
+        <button className="btn btn--ghost btn--sm btn--danger" onClick={() => setConfirmDelete(true)}>
+          Delete album
+        </button>
       </header>
 
-      <EmptyState
-        title="No pictures yet"
-        message={`Pictures for album ${albumId} will appear here once the MCP ingests search results.`}
-      />
+      <div
+        className={`dropzone${dragOver ? ' dropzone--over' : ''}`}
+        onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={onDrop}
+      >
+        <div className="dropzone__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M12 16V4M7 9l5-5 5 5" />
+            <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+        </div>
+        <p className="dropzone__title">Drag &amp; drop images here</p>
+        <p className="dropzone__hint">JPG, PNG or WEBP · up to 4 MB each</p>
+        <div className="dropzone__actions">
+          <button className="btn btn--primary btn--sm" onClick={() => fileInput.current?.click()}>Upload images</button>
+          <button className="btn btn--ghost btn--sm" onClick={() => folderInput.current?.click()}>Import a folder</button>
+        </div>
+        <input
+          ref={fileInput} type="file" hidden multiple
+          accept="image/jpeg,image/png,image/webp"
+          onChange={(e) => { uploadFiles(e.target.files); e.target.value = '' }}
+        />
+        <input
+          ref={folderInput} type="file" hidden multiple webkitdirectory=""
+          onChange={(e) => { uploadFiles(e.target.files); e.target.value = '' }}
+        />
+        {uploading && <p className="dropzone__progress">Uploading {uploading.done + 1} of {uploading.total}…</p>}
+      </div>
+
+      {notice && <p className="auth-error" style={{ marginTop: '14px' }}>{notice}</p>}
+
+      <div className="picture-section">
+        <h2 className="picture-section__head">Pictures <span>{images.length}</span></h2>
+        {images.length === 0 ? (
+          <p className="dash-card__note">No pictures yet. Upload some above to fill this album.</p>
+        ) : (
+          <div className="picture-grid">
+            {images.map((img) => (
+              <div key={img.id} className="picture">
+                <img src={img.url} alt="" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {confirmDelete && (
+        <div className="modal" onMouseDown={() => setConfirmDelete(false)}>
+          <div className="modal__card" onMouseDown={(e) => e.stopPropagation()}>
+            <h2 className="modal__title">Delete this album?</h2>
+            <p className="dash-card__note" style={{ marginBottom: '22px' }}>
+              “{album.name}” and all {images.length} of its pictures will be permanently removed.
+            </p>
+            <div className="modal__actions">
+              <button className="btn btn--ghost btn--sm" onClick={() => setConfirmDelete(false)}>Cancel</button>
+              <button className="btn btn--sm btn--danger-solid" onClick={handleDelete}>Delete</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

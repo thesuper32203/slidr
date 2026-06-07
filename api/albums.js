@@ -1,13 +1,6 @@
 import { pool } from './_lib/db.js'
 import { getSessionUser } from './_lib/auth.js'
-
-async function readJson(req) {
-  if (req.body && typeof req.body === 'object') return req.body
-  const chunks = []
-  for await (const c of req) chunks.push(c)
-  const raw = Buffer.concat(chunks).toString('utf8')
-  return raw ? JSON.parse(raw) : {}
-}
+import { readJson } from './_lib/http.js'
 
 export default async function handler(req, res) {
   const user = await getSessionUser(req)
