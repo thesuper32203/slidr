@@ -1,5 +1,14 @@
 # Progress Log
 
+## 2026-06-08 — Pinterest scraper as a FastAPI service on Cloud Run + wire search_images
+- Files changed: mcp_server/server.py (rewrite fastmcp→FastAPI), mcp_server/_lib/pinterest.py (env-tunable sleep), mcp_server/requirements.txt (trim to fastapi/uvicorn/pinscrape), mcp_server/Dockerfile (CMD→uvicorn), deleted mcp_server/_lib/{db,storage}.py; api/mcp.js (real search_images + INSTRUCTIONS), vercel.json (maxDuration 60 on api/mcp.js)
+- Why: the Vercel MCP's search_images was a stub. pinscrape→opencv is too heavy for Vercel, so the scraper stays on Cloud Run. Repurposed the now-idle slidr-mcp service into a tiny FastAPI app exposing GET /search?q=&limit= (returns a bare JSON array of Pinterest URLs), gated by an X-API-Key shared secret; the Vercel search_images tool fetches it.
+- server.py: FastAPI app, GET / + /health (unauth, for Cloud Run probes), GET /search (X-API-Key required, fail-closed; pinscrape exceptions → empty [] 200 so the tool says "No images found"). Stripped all MCP/fastmcp/auth/db/storage.
+- pinterest.py: sleep_time now from PINSCRAPE_SLEEP env (default 1, was hardcoded 2) to keep a search inside the Vercel timeout. Proxies still hardcoded (prior decision) — flagged for rotation since they're in git history.
+- api/mcp.js search_images: fetch `${SCRAPER_URL}/search` with `X-API-Key: ${SCRAPER_API_KEY}`, 55s AbortController, returns the original `Found N image(s) for "…"` text. No new Vercel function (inside api/mcp.js) so the 12-function cap is untouched; vercel.json sets maxDuration 60 to survive scrape latency.
+- New env: Cloud Run SCRAPER_API_KEY + PINSCRAPE_SLEEP; Vercel SCRAPER_URL + SCRAPER_API_KEY.
+- Verified locally: py_compile + node --check + vercel.json parse; FastAPI TestClient (health 200, no-key 401, with-key returns list, limit=99 → 422, scrape error → [] 200). Branch: feat/cloudrun-scraper.
+
 ## 2026-06-08 — Move MCP server onto Vercel (kill the cross-origin OAuth split)
 - Files changed: api/mcp.js (new), api/oauth-protected-resource.js, api/oauth-authorization-server.js, package.json (+@modelcontextprotocol/sdk, +zod)
 - Why: connector kept failing "Couldn't register with Slidr's sign-in service" pre-browser. Diagnosed vs the working Vyral connector — root cause is Better Auth's OIDC metadata advertising a `jwks_uri` it doesn't actually serve (docs: "JWKS… Not fully implemented"); when Claude sees OIDC/jwks it fetches keys during setup, gets 404, aborts. Also the MCP server lived on Cloud Run (different origin from the Vercel auth server) only because pinscrape→opencv didn't fit Vercel serverless. Decision: host MCP on Vercel co-located with Better Auth, clean OAuth surface.

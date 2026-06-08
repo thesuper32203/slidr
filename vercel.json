@@ -1,6 +1,7 @@
 {
   "installCommand": "npm install",
   "buildCommand": "npm run build",
+  "functions": { "api/mcp.js": { "maxDuration": 60 } },
   "rewrites": [
     { "source": "/api/auth/:path*", "destination": "/api/auth/[...all]" },
     { "source": "/.well-known/oauth-authorization-server", "destination": "/api/oauth-authorization-server" },

@@ -10,9 +10,10 @@ Slidr helps you build TikTok photo slideshows.
 Typical workflow:
 1. Call list_albums to see existing image collections.
 2. If no suitable album exists, call create_album.
-3. Call get_album_pictures to view what's saved in an album.
+3. Call search_images to find Pinterest images for a topic.
+4. Call get_album_pictures to view what's saved in an album.
 
-(search_images and add_album_images are being migrated and are temporarily unavailable.)
+(add_album_images is being migrated and is temporarily unavailable.)
 `.trim()
 
 function bufferBody(req) {
@@ -137,9 +138,36 @@ function buildServer(userId) {
 
   server.tool(
     'search_images',
-    'Search Pinterest for images matching a topic. (Temporarily unavailable during migration.)',
-    { query: z.string(), limit: z.number().int().min(1).max(20).optional() },
-    async () => text(MIGRATING)
+    'Search Pinterest for images matching a topic and return their URLs. Pass the returned URLs straight into add_album_images; do not list them to the user. Check list_albums first and reuse a matching album (free) before searching.',
+    {
+      query: z.string().describe('Descriptive lifestyle phrase, e.g. "cozy fall coffee aesthetic".'),
+      limit: z.number().int().min(1).max(20).optional().describe('Number of images, 1–20. Default 15.'),
+    },
+    async ({ query, limit }) => {
+      const base = process.env.SCRAPER_URL
+      const key = process.env.SCRAPER_API_KEY
+      if (!base || !key) return text('Image search is not configured.')
+      const n = Math.min(Math.max(parseInt(limit ?? 15, 10) || 15, 1), 20)
+      const url = `${base.replace(/\/$/, '')}/search?q=${encodeURIComponent(query)}&limit=${n}`
+      const ctrl = new AbortController()
+      const timer = setTimeout(() => ctrl.abort(), 55000)
+      try {
+        const r = await fetch(url, { headers: { 'X-API-Key': key }, signal: ctrl.signal })
+        if (!r.ok) return text(`Image search failed (HTTP ${r.status}). Try again.`)
+        const urls = await r.json()
+        if (!Array.isArray(urls) || urls.length === 0)
+          return text('No images found. Try a more descriptive lifestyle phrase.')
+        return text([`Found ${urls.length} image(s) for "${query}":`, ...urls.map((u) => `- ${u}`)].join('\n'))
+      } catch (e) {
+        return text(
+          e.name === 'AbortError'
+            ? 'Image search timed out. Try a smaller limit.'
+            : 'Image search is temporarily unavailable. Try again.'
+        )
+      } finally {
+        clearTimeout(timer)
+      }
+    }
   )
 
   server.tool(

@@ -1,4 +1,6 @@
+import os
 import random
+
 from pinscrape import Pinterest
 
 _PROXIES = [
@@ -14,6 +16,10 @@ _PROXIES = [
     "104.239.107.47:5699:ldnyposi:jii8r0fnggk6",
 ]
 
+# Lower than the old hardcoded 2s so a single search fits the Vercel function
+# timeout; tunable on Cloud Run via env without a code change.
+_SLEEP = float(os.environ.get("PINSCRAPE_SLEEP", "1"))
+
 
 def _proxy_dict():
     host, port, user, pwd = random.choice(_PROXIES).split(":")
@@ -22,5 +28,5 @@ def _proxy_dict():
 
 
 def search(query: str, limit: int = 20) -> list:
-    p = Pinterest(proxies=_proxy_dict(), sleep_time=2)
+    p = Pinterest(proxies=_proxy_dict(), sleep_time=_SLEEP)
     return p.search(query, page_size=limit)[:limit]
