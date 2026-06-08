@@ -28,10 +28,10 @@ def _proxy_dict():
 
 
 def search(query: str, limit: int = 20) -> list:
-    # pinscrape returns `[r.images["orig"].url for r in results]`; on results
-    # missing that nested key, `.url` is an empty DotMap, not a string. Keep
-    # only real URL strings so the caller can JSON-serialize the list.
+    # pinscrape returns `[r.images["orig"].url ...]` where `.url` is a pydantic
+    # HttpUrl object, not a plain str — json.dumps can't serialize it. str()
+    # yields the URL string; keep only http(s) URLs.
     p = Pinterest(proxies=_proxy_dict(), sleep_time=_SLEEP)
     raw = p.search(query, page_size=limit) or []
-    urls = [u for u in raw if isinstance(u, str) and u.startswith("http")]
-    return urls[:limit]
+    urls = [str(u) for u in raw if u is not None]
+    return [u for u in urls if u.startswith("http")][:limit]
