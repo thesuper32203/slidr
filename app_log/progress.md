@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-06-08 — Serve public OAuth protected-resource metadata on Cloud Run MCP
+- Files changed: mcp_server/server.py
+- `BearerAuthMiddleware` was gating *every* path, so `GET /.well-known/oauth-protected-resource` returned 401 instead of public RFC 9728 metadata. Compliant clients (incl. Claude) follow the `WWW-Authenticate` header to the Vercel resource metadata and aren't blocked, but strict clients that probe the well-known path directly fail discovery.
+- Fix: in `dispatch`, short-circuit `/.well-known/oauth-protected-resource*` with a public `PROTECTED_RESOURCE` JSON doc (mirrors the Vercel app: `resource` + `authorization_servers` → slidr-zeta.vercel.app), and pass through any other `/.well-known/*` without the bearer check (yields 404 from fastmcp instead of a misleading 401). Token auth on `/mcp` is unchanged.
+- Investigation context: user hit "Couldn't register with Slidr's sign-in service (ofid_…)" adding the connector. Reproduced the full OAuth flow live against prod — discovery + DCR POST to /api/auth/mcp/register all return 200/201 reliably (4/4, ~120ms, CORS OK), so that error was transient. This change hardens discovery; it is not the cause of the registration error.
+- Verified: py_compile OK; isolated Starlette TestClient run of the exact dispatch logic — well-known paths 200/pass-through, /mcp still 401 without a valid token and reaches app with one. Definitive check is post-deploy probe of the live well-known endpoint.
+- Not yet deployed (needs Cloud Run redeploy). Branch: fix/mcp-wellknown-public-metadata.
+
 ## 2026-06-08 — Replace vendored Bing scraper with pinscrape library (Cloud Run MCP)
 - Files changed: mcp_server/_lib/pinterest.py (rewrite), mcp_server/requirements.txt, mcp_server/Dockerfile; deleted mcp_server/_lib/pinterest_scraper.py
 - Swapped the hand-vendored Bing-Images scraper for the `pinscrape==5.1.0` library's `Pinterest` class — `p.search(query, page_size=limit)[:limit]` returns original Pinterest image URLs via proxies. Public `search(query, limit)` signature unchanged so server.py needs no edit. Proxies kept hardcoded inline per decision.

@@ -8,7 +8,7 @@ import uvicorn
 from fastmcp import FastMCP
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.cors import CORSMiddleware
-from starlette.responses import Response
+from starlette.responses import JSONResponse, Response
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _lib import db, storage, pinterest  # noqa: E402
@@ -42,6 +42,14 @@ _user_id_var: ContextVar[str | None] = ContextVar("user_id", default=None)
 
 RESOURCE_METADATA = "https://slidr-zeta.vercel.app/.well-known/oauth-protected-resource"
 
+# Public RFC 9728 metadata so clients that probe the well-known path directly
+# (instead of following the 401 WWW-Authenticate header) can still discover the
+# authorization server. Mirrors what the Vercel auth app serves.
+PROTECTED_RESOURCE = {
+    "resource": "https://slidr-zeta.vercel.app",
+    "authorization_servers": ["https://slidr-zeta.vercel.app"],
+}
+
 
 def _uid() -> str:
     uid = _user_id_var.get()
@@ -52,6 +60,11 @@ def _uid() -> str:
 
 class BearerAuthMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
+        path = request.url.path
+        if path.startswith("/.well-known/oauth-protected-resource"):
+            return JSONResponse(PROTECTED_RESOURCE)
+        if path.startswith("/.well-known/"):
+            return await call_next(request)
         auth = request.headers.get("Authorization", "")
         token = auth[7:].strip() if auth.lower().startswith("bearer ") else None
         user_id = db.user_id_for_token(token) if token else None
