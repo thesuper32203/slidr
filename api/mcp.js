@@ -14,6 +14,7 @@ Typical workflow:
 3. Call search_images to find Pinterest images for a topic.
 4. Call add_album_images with the album id and the returned URLs to save them.
 5. Call get_album_pictures to confirm the images were saved.
+6. Call create_slideshow with an album id and a list of caption strings (one per slide) to render text onto the images and save the result as a new slideshow album.
 `.trim()
 
 function bufferBody(req) {
@@ -213,6 +214,82 @@ function buildServer(userId) {
       const ok = results.filter((x) => x.status === 'fulfilled').length
       const fail = results.length - ok
       return text(`✅ Added ${ok} image(s) to "${album.rows[0].name}".${fail ? ` ${fail} failed.` : ''}`)
+    }
+  )
+
+  server.tool(
+    'create_slideshow',
+    'Render a script onto album images and save as a new slideshow album. Each caption is overlaid on the matching background image (cycling if there are fewer images than captions). Returns the new album id.',
+    {
+      album_id: z.string().describe('Source album whose images are used as slide backgrounds.'),
+      captions: z
+        .array(z.string())
+        .min(1)
+        .max(20)
+        .describe('Ordered list of caption strings, one per slide. Max 20.'),
+      name: z
+        .string()
+        .optional()
+        .describe('Name for the output album. Defaults to "Slideshow — <source album name>".'),
+    },
+    async ({ album_id, captions, name }) => {
+      if (!storageReady()) return text('Storage is not configured.')
+      const base = process.env.SCRAPER_URL
+      const key = process.env.SCRAPER_API_KEY
+      if (!base || !key) return text('Render service is not configured.')
+
+      const albumRes = await pool.query(
+        'select id, name from public.albums where id = $1 and user_id = $2',
+        [album_id, userId]
+      )
+      if (!albumRes.rows.length) throw new Error('Source album not found.')
+      const srcName = albumRes.rows[0].name
+
+      const imgRes = await pool.query(
+        'select storage_path from public.images where album_id = $1 and user_id = $2 order by position asc, created_at asc',
+        [album_id, userId]
+      )
+      if (!imgRes.rows.length) return text(`Album "${srcName}" has no images to use as backgrounds.`)
+      const images = imgRes.rows
+
+      const outName = (name || '').trim() || `Slideshow — ${srcName}`
+      const newAlbum = await pool.query(
+        'insert into public.albums (user_id, name) values ($1, $2) returning id, name',
+        [userId, outName]
+      )
+      const newAlbumId = newAlbum.rows[0].id
+      const renderBase = base.replace(/\/$/, '')
+
+      let ok = 0
+      let fail = 0
+      for (let i = 0; i < captions.length; i++) {
+        const img = images[i % images.length]
+        const bgUrl = await signView(img.storage_path)
+        if (!bgUrl) { fail++; continue }
+        try {
+          const r = await fetch(`${renderBase}/render`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
+            body: JSON.stringify({ image_url: bgUrl, text: captions[i] }),
+            signal: AbortSignal.timeout(20000),
+          })
+          if (!r.ok) { fail++; continue }
+          const buf = Buffer.from(await r.arrayBuffer())
+          const path = `${userId}/${newAlbumId}/${randomUUID()}.png`
+          const { error: upErr } = await bucket().upload(path, buf, { contentType: 'image/png', upsert: false })
+          if (upErr) { fail++; continue }
+          await pool.query(
+            'insert into public.images (user_id, album_id, storage_path, position) values ($1, $2, $3, $4)',
+            [userId, newAlbumId, path, i]
+          )
+          ok++
+        } catch {
+          fail++
+        }
+      }
+
+      const summary = `✅ Created slideshow album "${outName}" [id: ${newAlbumId}] — ${ok} slide(s) rendered.${fail ? ` ${fail} failed.` : ''}`
+      return text(summary)
     }
   )
 
