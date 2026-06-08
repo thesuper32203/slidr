@@ -59,3 +59,7 @@
 ## 2026-06-08 — add_album_images MCP tool
 - Files changed: api/mcp.py, api/_lib/db.py, api/_lib/storage.py, requirements.txt
 - Added batch image upload tool: fetches URLs, re-encodes as JPEG (Pillow, strips EXIF), uploads to slidr-media bucket, inserts images rows. Max 20 URLs per call. Added upload_bytes() to storage.py and add_image() to db.py.
+
+## 2026-06-08 — Retire Vercel MCP handler
+- Files changed: api/mcp.py (deleted), vercel.json
+- Removed old Python MCP handler and its /mcp rewrite. Cloud Run (mcp_server/) is now the single MCP endpoint. Vercel keeps frontend + OAuth/auth + .well-known discovery untouched.
