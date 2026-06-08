@@ -1,5 +1,5 @@
 import random
-from .pinterest_scraper import PinterestImageScraper
+from pinscrape import Pinterest
 
 _PROXIES = [
     "38.154.203.95:5863:ldnyposi:jii8r0fnggk6",
@@ -22,5 +22,5 @@ def _proxy_dict():
 
 
 def search(query: str, limit: int = 20) -> list:
-    scraper = PinterestImageScraper()
-    return scraper.scrape_urls(key=query, max_images=limit, proxies=_proxy_dict())
+    p = Pinterest(proxies=_proxy_dict(), sleep_time=2)
+    return p.search(query, page_size=limit)[:limit]
