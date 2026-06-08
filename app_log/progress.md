@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-08 — Implement add_album_images (search → Supabase → album)
+- Files changed: api/mcp.js (un-stub add_album_images; remove MIGRATING const; INSTRUCTIONS full workflow)
+- Un-stubbed the Vercel MCP `add_album_images`: validates album ownership, fetches each URL server-side (`fetch`, 15s timeout), uploads the ORIGINAL bytes to Supabase Storage `slidr-media` at `${userId}/${albumId}/${uuid}.${ext}`, inserts `public.images` rows (storage_path, source_url, position). Mirrors the existing api/albums/[id]/images.js uploader (no re-encode/sharp — decision: store originals, matches the browser uploader). Batch runs in parallel via Promise.allSettled with pre-assigned positions (base = max(position)+1, then base+i) to avoid a race; caps at 20; returns an added/failed summary. Content types: jpg/png/webp; skips others; 10MB/image guard.
+- No new Vercel function (inside api/mcp.js) → Hobby 12-function cap untouched. Reuses storage.js (bucket/signView/storageReady) + pg pool; no new env.
+- Verified live end-to-end on https://slidr-zeta.vercel.app/api/mcp: create_album → search_images(4) → add_album_images ("✅ Added 4") → get_album_pictures returns 4 signed slidr-media URLs. Test album "e2e test — fall outfits" (id e411bf52-…) left in the account. Branch feat/add-album-images (not merged to main yet).
+
 ## 2026-06-08 — Pinterest scraper as a FastAPI service on Cloud Run + wire search_images
 - Files changed: mcp_server/server.py (rewrite fastmcp→FastAPI), mcp_server/_lib/pinterest.py (env-tunable sleep), mcp_server/requirements.txt (trim to fastapi/uvicorn/pinscrape), mcp_server/Dockerfile (CMD→uvicorn), deleted mcp_server/_lib/{db,storage}.py; api/mcp.js (real search_images + INSTRUCTIONS), vercel.json (maxDuration 60 on api/mcp.js)
 - Why: the Vercel MCP's search_images was a stub. pinscrape→opencv is too heavy for Vercel, so the scraper stays on Cloud Run. Repurposed the now-idle slidr-mcp service into a tiny FastAPI app exposing GET /search?q=&limit= (returns a bare JSON array of Pinterest URLs), gated by an X-API-Key shared secret; the Vercel search_images tool fetches it.
