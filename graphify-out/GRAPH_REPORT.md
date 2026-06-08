@@ -1,16 +1,16 @@
 # Graph Report - slidr  (2026-06-08)
 
 ## Corpus Check
-- 58 files · ~33,553 words
+- 56 files · ~33,243 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 155 nodes · 168 edges · 7 communities detected
+- 157 nodes · 170 edges · 7 communities detected
 - Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `137ea824`
+- Built from commit: `123894c1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -50,7 +50,7 @@
 ## Communities (47 total, 2 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.11
+Cohesion: 0.1
 Nodes (21): BaseHTTPMiddleware, add_album_images(), BearerAuthMiddleware, create_album(), get_album_pictures(), list_albums(), List all your slidr albums (image collections).      Returns each album's name, Create a new image collection (album).      Args:         name: A descriptive na (+13 more)
 
 ### Community 1 - "Community 1"
@@ -90,4 +90,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.11 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1 - nodes in this community are weakly interconnected._

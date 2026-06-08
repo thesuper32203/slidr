@@ -12,8 +12,8 @@
     "hash": "91c28f6356972143ce9ccee860f60d17"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\mcp.js": {
-    "mtime": 1780942058.7200403,
-    "hash": "7b8d117a3e824342c4a92ffea807f2e1"
+    "mtime": 1780947384.3400133,
+    "hash": "97fd26f047ec5fd1c7c346acf673a588"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\oauth-authorization-server.js": {
     "mtime": 1780942058.7200403,
@@ -88,20 +88,12 @@
     "hash": "c1a2490809efac89ae4858a61306b6c7"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\mcp_server\\server.py": {
-    "mtime": 1780940207.6955357,
-    "hash": "7806bddc21b2130f3b229463516099e3"
-  },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\mcp_server\\_lib\\db.py": {
-    "mtime": 1780928316.7257707,
-    "hash": "41b6c341392198a652ddaee11157914e"
+    "mtime": 1780947384.3457587,
+    "hash": "30de89ccf197ff0f11c93e7743e90603"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\mcp_server\\_lib\\pinterest.py": {
-    "mtime": 1780934210.6612246,
-    "hash": "9095fd2bf9a23c9254996199fd3785b2"
-  },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\mcp_server\\_lib\\storage.py": {
-    "mtime": 1780928324.5280652,
-    "hash": "d789b960358e618ff35caec7b5fee06c"
+    "mtime": 1780947384.3436725,
+    "hash": "a875e696d92f09a925b0c1a9d08e157e"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\mcp_server\\_lib\\__init__.py": {
     "mtime": 1780928306.8363469,
@@ -248,12 +240,12 @@
     "hash": "08bd055cb7186618078cc953113b6765"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\app_log\\error_resolved.md": {
-    "mtime": 1780608133.0635693,
-    "hash": "2d8ff80d1175d0ff1f49af55387ee52a"
+    "mtime": 1780947384.3410525,
+    "hash": "64cb673db416b6c954cf0d1ec581bd07"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\app_log\\progress.md": {
-    "mtime": 1780942058.722609,
-    "hash": "8e7001e3d21ae5b808702f313d84b2eb"
+    "mtime": 1780947384.3421042,
+    "hash": "a17c4ef0507a36ee8ff43f8772882f3a"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\docs\\dashboard-plan.md": {
     "mtime": 1780857322.3171747,
@@ -264,8 +256,8 @@
     "hash": "7bca4f181734f831c6b6a9aa87ad9957"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\mcp_server\\requirements.txt": {
-    "mtime": 1780934210.6624022,
-    "hash": "19511bbd28421b8b384a7b6fe4be2d4a"
+    "mtime": 1780947384.3447175,
+    "hash": "898b87cbaa36e27e229a3850b511cce2"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\IMG_1327.PNG": {
     "mtime": 1779313949.7572076,

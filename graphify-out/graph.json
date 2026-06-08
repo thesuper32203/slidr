@@ -61,7 +61,7 @@
       "label": "bufferBody()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L18",
+      "source_location": "L19",
       "id": "api_mcp_bufferbody",
       "community": 4,
       "norm_label": "bufferbody()"
@@ -70,7 +70,7 @@
       "label": "userIdFromToken()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L29",
+      "source_location": "L30",
       "id": "api_mcp_useridfromtoken",
       "community": 4,
       "norm_label": "useridfromtoken()"
@@ -79,7 +79,7 @@
       "label": "text()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L41",
+      "source_location": "L42",
       "id": "api_mcp_text",
       "community": 4,
       "norm_label": "text()"
@@ -88,7 +88,7 @@
       "label": "buildServer()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L48",
+      "source_location": "L49",
       "id": "api_mcp_buildserver",
       "community": 4,
       "norm_label": "buildserver()"
@@ -97,7 +97,7 @@
       "label": "handler()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L155",
+      "source_location": "L183",
       "id": "api_mcp_handler",
       "community": 4,
       "norm_label": "handler()"
@@ -391,229 +391,22 @@
       "norm_label": "server.py"
     },
     {
-      "label": "_uid()",
+      "label": "health()",
       "file_type": "code",
       "source_file": "mcp_server/server.py",
-      "source_location": "L54",
-      "id": "mcp_server_server_uid",
+      "source_location": "L21",
+      "id": "mcp_server_server_health",
       "community": 0,
-      "norm_label": "_uid()"
+      "norm_label": "health()"
     },
     {
-      "label": "BearerAuthMiddleware",
+      "label": "search()",
       "file_type": "code",
       "source_file": "mcp_server/server.py",
-      "source_location": "L61",
-      "id": "mcp_server_server_bearerauthmiddleware",
-      "community": 0,
-      "norm_label": "bearerauthmiddleware"
-    },
-    {
-      "label": "BaseHTTPMiddleware",
-      "file_type": "code",
-      "source_file": "mcp_server/server.py",
-      "source_location": "",
-      "id": "basehttpmiddleware",
-      "community": 0,
-      "norm_label": "basehttpmiddleware"
-    },
-    {
-      "label": ".dispatch()",
-      "file_type": "code",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L62",
-      "id": "mcp_server_server_bearerauthmiddleware_dispatch",
-      "community": 0,
-      "norm_label": ".dispatch()"
-    },
-    {
-      "label": "verify_connection()",
-      "file_type": "code",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L92",
-      "id": "mcp_server_server_verify_connection",
-      "community": 0,
-      "norm_label": "verify_connection()"
-    },
-    {
-      "label": "list_albums()",
-      "file_type": "code",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L104",
-      "id": "mcp_server_server_list_albums",
-      "community": 0,
-      "norm_label": "list_albums()"
-    },
-    {
-      "label": "create_album()",
-      "file_type": "code",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L123",
-      "id": "mcp_server_server_create_album",
-      "community": 0,
-      "norm_label": "create_album()"
-    },
-    {
-      "label": "get_album_pictures()",
-      "file_type": "code",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L139",
-      "id": "mcp_server_server_get_album_pictures",
-      "community": 0,
-      "norm_label": "get_album_pictures()"
-    },
-    {
-      "label": "search_images()",
-      "file_type": "code",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L162",
-      "id": "mcp_server_server_search_images",
-      "community": 0,
-      "norm_label": "search_images()"
-    },
-    {
-      "label": "add_album_images()",
-      "file_type": "code",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L189",
-      "id": "mcp_server_server_add_album_images",
-      "community": 0,
-      "norm_label": "add_album_images()"
-    },
-    {
-      "label": "Verify that your slidr credentials are working.      Returns the email or name",
-      "file_type": "rationale",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L93",
-      "id": "mcp_server_server_rationale_93",
-      "community": 0,
-      "norm_label": "verify that your slidr credentials are working.      returns the email or name"
-    },
-    {
-      "label": "List all your slidr albums (image collections).      Returns each album's name",
-      "file_type": "rationale",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L105",
-      "id": "mcp_server_server_rationale_105",
-      "community": 0,
-      "norm_label": "list all your slidr albums (image collections).      returns each album's name"
-    },
-    {
-      "label": "Create a new image collection (album).      Args:         name: A descriptive",
-      "file_type": "rationale",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L124",
-      "id": "mcp_server_server_rationale_124",
-      "community": 0,
-      "norm_label": "create a new image collection (album).      args:         name: a descriptive"
-    },
-    {
-      "label": "Get all pictures saved in an album.      Args:         album_id: The id retur",
-      "file_type": "rationale",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L140",
-      "id": "mcp_server_server_rationale_140",
-      "community": 0,
-      "norm_label": "get all pictures saved in an album.      args:         album_id: the id retur"
-    },
-    {
-      "label": "Search Pinterest for images matching a topic and return their URLs.      The r",
-      "file_type": "rationale",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L163",
-      "id": "mcp_server_server_rationale_163",
-      "community": 0,
-      "norm_label": "search pinterest for images matching a topic and return their urls.      the r"
-    },
-    {
-      "label": "Download a batch of image URLs, re-encode them as JPEG (strips EXIF),     and s",
-      "file_type": "rationale",
-      "source_file": "mcp_server/server.py",
-      "source_location": "L190",
-      "id": "mcp_server_server_rationale_190",
-      "community": 0,
-      "norm_label": "download a batch of image urls, re-encode them as jpeg (strips exif),     and s"
-    },
-    {
-      "label": "db.py",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/db.py",
-      "source_location": "L1",
-      "id": "mcp_server_lib_db_py",
-      "community": 3,
-      "norm_label": "db.py"
-    },
-    {
-      "label": "_run()",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/db.py",
-      "source_location": "L9",
-      "id": "lib_db_run",
-      "community": 3,
-      "norm_label": "_run()"
-    },
-    {
-      "label": "user_id_for_token()",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/db.py",
       "source_location": "L26",
-      "id": "lib_db_user_id_for_token",
-      "community": 3,
-      "norm_label": "user_id_for_token()"
-    },
-    {
-      "label": "get_user()",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/db.py",
-      "source_location": "L38",
-      "id": "lib_db_get_user",
-      "community": 3,
-      "norm_label": "get_user()"
-    },
-    {
-      "label": "list_albums()",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/db.py",
-      "source_location": "L42",
-      "id": "lib_db_list_albums",
-      "community": 3,
-      "norm_label": "list_albums()"
-    },
-    {
-      "label": "get_album()",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/db.py",
-      "source_location": "L56",
-      "id": "lib_db_get_album",
-      "community": 3,
-      "norm_label": "get_album()"
-    },
-    {
-      "label": "get_images()",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/db.py",
-      "source_location": "L64",
-      "id": "lib_db_get_images",
-      "community": 3,
-      "norm_label": "get_images()"
-    },
-    {
-      "label": "add_image()",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/db.py",
-      "source_location": "L77",
-      "id": "lib_db_add_image",
-      "community": 3,
-      "norm_label": "add_image()"
-    },
-    {
-      "label": "create_album()",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/db.py",
-      "source_location": "L87",
-      "id": "lib_db_create_album",
-      "community": 3,
-      "norm_label": "create_album()"
+      "id": "mcp_server_server_search",
+      "community": 0,
+      "norm_label": "search()"
     },
     {
       "label": "pinterest.py",
@@ -628,7 +421,7 @@
       "label": "_proxy_dict()",
       "file_type": "code",
       "source_file": "mcp_server/_lib/pinterest.py",
-      "source_location": "L18",
+      "source_location": "L24",
       "id": "lib_pinterest_proxy_dict",
       "community": 6,
       "norm_label": "_proxy_dict()"
@@ -637,37 +430,10 @@
       "label": "search()",
       "file_type": "code",
       "source_file": "mcp_server/_lib/pinterest.py",
-      "source_location": "L24",
+      "source_location": "L30",
       "id": "lib_pinterest_search",
       "community": 6,
       "norm_label": "search()"
-    },
-    {
-      "label": "storage.py",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/storage.py",
-      "source_location": "L1",
-      "id": "mcp_server_lib_storage_py",
-      "community": 7,
-      "norm_label": "storage.py"
-    },
-    {
-      "label": "upload_bytes()",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/storage.py",
-      "source_location": "L10",
-      "id": "lib_storage_upload_bytes",
-      "community": 7,
-      "norm_label": "upload_bytes()"
-    },
-    {
-      "label": "sign_view()",
-      "file_type": "code",
-      "source_file": "mcp_server/_lib/storage.py",
-      "source_location": "L26",
-      "id": "lib_storage_sign_view",
-      "community": 7,
-      "norm_label": "sign_view()"
     },
     {
       "label": "__init__.py",
@@ -801,7 +567,7 @@
       "source_file": "src/components/Hero.jsx",
       "source_location": "L1",
       "id": "src_components_hero_jsx",
-      "community": 8,
+      "community": 7,
       "norm_label": "hero.jsx"
     },
     {
@@ -810,7 +576,7 @@
       "source_file": "src/components/Hero.jsx",
       "source_location": "L9",
       "id": "components_hero_phone",
-      "community": 8,
+      "community": 7,
       "norm_label": "phone()"
     },
     {
@@ -819,7 +585,7 @@
       "source_file": "src/components/Hero.jsx",
       "source_location": "L35",
       "id": "components_hero_hero",
-      "community": 8,
+      "community": 7,
       "norm_label": "hero()"
     },
     {
@@ -864,7 +630,7 @@
       "source_file": "src/components/Pricing.jsx",
       "source_location": "L1",
       "id": "src_components_pricing_jsx",
-      "community": 9,
+      "community": 8,
       "norm_label": "pricing.jsx"
     },
     {
@@ -873,7 +639,7 @@
       "source_file": "src/components/Pricing.jsx",
       "source_location": "L1",
       "id": "components_pricing_check",
-      "community": 9,
+      "community": 8,
       "norm_label": "check()"
     },
     {
@@ -882,7 +648,7 @@
       "source_file": "src/components/Pricing.jsx",
       "source_location": "L34",
       "id": "components_pricing_pricing",
-      "community": 9,
+      "community": 8,
       "norm_label": "pricing()"
     },
     {
@@ -1237,6 +1003,258 @@
       "norm_label": "slideshowspage()"
     },
     {
+      "label": "_uid()",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L54",
+      "community": 0,
+      "norm_label": "_uid()",
+      "id": "mcp_server_server_uid"
+    },
+    {
+      "label": "BearerAuthMiddleware",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L61",
+      "community": 0,
+      "norm_label": "bearerauthmiddleware",
+      "id": "mcp_server_server_bearerauthmiddleware"
+    },
+    {
+      "label": "BaseHTTPMiddleware",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "",
+      "community": 0,
+      "norm_label": "basehttpmiddleware",
+      "id": "basehttpmiddleware"
+    },
+    {
+      "label": ".dispatch()",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L62",
+      "community": 0,
+      "norm_label": ".dispatch()",
+      "id": "mcp_server_server_bearerauthmiddleware_dispatch"
+    },
+    {
+      "label": "verify_connection()",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L92",
+      "community": 0,
+      "norm_label": "verify_connection()",
+      "id": "mcp_server_server_verify_connection"
+    },
+    {
+      "label": "list_albums()",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L104",
+      "community": 0,
+      "norm_label": "list_albums()",
+      "id": "mcp_server_server_list_albums"
+    },
+    {
+      "label": "create_album()",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L123",
+      "community": 0,
+      "norm_label": "create_album()",
+      "id": "mcp_server_server_create_album"
+    },
+    {
+      "label": "get_album_pictures()",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L139",
+      "community": 0,
+      "norm_label": "get_album_pictures()",
+      "id": "mcp_server_server_get_album_pictures"
+    },
+    {
+      "label": "search_images()",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L162",
+      "community": 0,
+      "norm_label": "search_images()",
+      "id": "mcp_server_server_search_images"
+    },
+    {
+      "label": "add_album_images()",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L189",
+      "community": 0,
+      "norm_label": "add_album_images()",
+      "id": "mcp_server_server_add_album_images"
+    },
+    {
+      "label": "Verify that your slidr credentials are working.      Returns the email or name",
+      "file_type": "rationale",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L93",
+      "community": 0,
+      "norm_label": "verify that your slidr credentials are working.      returns the email or name",
+      "id": "mcp_server_server_rationale_93"
+    },
+    {
+      "label": "List all your slidr albums (image collections).      Returns each album's name",
+      "file_type": "rationale",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L105",
+      "community": 0,
+      "norm_label": "list all your slidr albums (image collections).      returns each album's name",
+      "id": "mcp_server_server_rationale_105"
+    },
+    {
+      "label": "Create a new image collection (album).      Args:         name: A descriptive",
+      "file_type": "rationale",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L124",
+      "community": 0,
+      "norm_label": "create a new image collection (album).      args:         name: a descriptive",
+      "id": "mcp_server_server_rationale_124"
+    },
+    {
+      "label": "Get all pictures saved in an album.      Args:         album_id: The id retur",
+      "file_type": "rationale",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L140",
+      "community": 0,
+      "norm_label": "get all pictures saved in an album.      args:         album_id: the id retur",
+      "id": "mcp_server_server_rationale_140"
+    },
+    {
+      "label": "Search Pinterest for images matching a topic and return their URLs.      The r",
+      "file_type": "rationale",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L163",
+      "community": 0,
+      "norm_label": "search pinterest for images matching a topic and return their urls.      the r",
+      "id": "mcp_server_server_rationale_163"
+    },
+    {
+      "label": "Download a batch of image URLs, re-encode them as JPEG (strips EXIF),     and s",
+      "file_type": "rationale",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L190",
+      "community": 0,
+      "norm_label": "download a batch of image urls, re-encode them as jpeg (strips exif),     and s",
+      "id": "mcp_server_server_rationale_190"
+    },
+    {
+      "label": "db.py",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/db.py",
+      "source_location": "L1",
+      "community": 3,
+      "norm_label": "db.py",
+      "id": "mcp_server_lib_db_py"
+    },
+    {
+      "label": "_run()",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/db.py",
+      "source_location": "L9",
+      "community": 3,
+      "norm_label": "_run()",
+      "id": "lib_db_run"
+    },
+    {
+      "label": "user_id_for_token()",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/db.py",
+      "source_location": "L26",
+      "community": 3,
+      "norm_label": "user_id_for_token()",
+      "id": "lib_db_user_id_for_token"
+    },
+    {
+      "label": "get_user()",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/db.py",
+      "source_location": "L38",
+      "community": 3,
+      "norm_label": "get_user()",
+      "id": "lib_db_get_user"
+    },
+    {
+      "label": "list_albums()",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/db.py",
+      "source_location": "L42",
+      "community": 3,
+      "norm_label": "list_albums()",
+      "id": "lib_db_list_albums"
+    },
+    {
+      "label": "get_album()",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/db.py",
+      "source_location": "L56",
+      "community": 3,
+      "norm_label": "get_album()",
+      "id": "lib_db_get_album"
+    },
+    {
+      "label": "get_images()",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/db.py",
+      "source_location": "L64",
+      "community": 3,
+      "norm_label": "get_images()",
+      "id": "lib_db_get_images"
+    },
+    {
+      "label": "add_image()",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/db.py",
+      "source_location": "L77",
+      "community": 3,
+      "norm_label": "add_image()",
+      "id": "lib_db_add_image"
+    },
+    {
+      "label": "create_album()",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/db.py",
+      "source_location": "L87",
+      "community": 3,
+      "norm_label": "create_album()",
+      "id": "lib_db_create_album"
+    },
+    {
+      "label": "storage.py",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/storage.py",
+      "source_location": "L1",
+      "community": 9,
+      "norm_label": "storage.py",
+      "id": "mcp_server_lib_storage_py"
+    },
+    {
+      "label": "upload_bytes()",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/storage.py",
+      "source_location": "L10",
+      "community": 9,
+      "norm_label": "upload_bytes()",
+      "id": "lib_storage_upload_bytes"
+    },
+    {
+      "label": "sign_view()",
+      "file_type": "code",
+      "source_file": "mcp_server/_lib/storage.py",
+      "source_location": "L26",
+      "community": 9,
+      "norm_label": "sign_view()",
+      "id": "lib_storage_sign_view"
+    },
+    {
       "label": "albums.js",
       "file_type": "code",
       "source_file": "api/v1/albums.js",
@@ -1526,9 +1544,9 @@
       "source_file": "api/mcp.js",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_mcp_js",
-      "target": "lib_storage_signview",
-      "confidence_score": 1.0
+      "target": "lib_storage_signview"
     },
     {
       "relation": "contains",
@@ -1536,9 +1554,9 @@
       "source_file": "api/mcp.js",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_mcp_js",
-      "target": "api_mcp_bufferbody",
-      "confidence_score": 1.0
+      "target": "api_mcp_bufferbody"
     },
     {
       "relation": "contains",
@@ -1546,9 +1564,9 @@
       "source_file": "api/mcp.js",
       "source_location": "L29",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_mcp_js",
-      "target": "api_mcp_useridfromtoken",
-      "confidence_score": 1.0
+      "target": "api_mcp_useridfromtoken"
     },
     {
       "relation": "contains",
@@ -1556,9 +1574,9 @@
       "source_file": "api/mcp.js",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_mcp_js",
-      "target": "api_mcp_text",
-      "confidence_score": 1.0
+      "target": "api_mcp_text"
     },
     {
       "relation": "contains",
@@ -1566,9 +1584,9 @@
       "source_file": "api/mcp.js",
       "source_location": "L48",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_mcp_js",
-      "target": "api_mcp_buildserver",
-      "confidence_score": 1.0
+      "target": "api_mcp_buildserver"
     },
     {
       "relation": "contains",
@@ -1576,9 +1594,9 @@
       "source_file": "api/mcp.js",
       "source_location": "L155",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_mcp_js",
-      "target": "api_mcp_handler",
-      "confidence_score": 1.0
+      "target": "api_mcp_handler"
     },
     {
       "relation": "calls",
@@ -1587,9 +1605,9 @@
       "source_file": "api/mcp.js",
       "source_location": "L180",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_mcp_handler",
-      "target": "api_mcp_bufferbody",
-      "confidence_score": 1.0
+      "target": "api_mcp_bufferbody"
     },
     {
       "relation": "calls",
@@ -1598,9 +1616,9 @@
       "source_file": "api/mcp.js",
       "source_location": "L166",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_mcp_handler",
-      "target": "api_mcp_useridfromtoken",
-      "confidence_score": 1.0
+      "target": "api_mcp_useridfromtoken"
     },
     {
       "relation": "calls",
@@ -1609,9 +1627,9 @@
       "source_file": "api/mcp.js",
       "source_location": "L186",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_mcp_handler",
-      "target": "api_mcp_buildserver",
-      "confidence_score": 1.0
+      "target": "api_mcp_buildserver"
     },
     {
       "relation": "contains",
@@ -2303,6 +2321,26 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "mcp_server/server.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "mcp_server_server_py",
+      "target": "mcp_server_server_health",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "mcp_server_server_py",
+      "target": "mcp_server_server_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp_server/server.py",
       "source_location": "L46",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -2378,6 +2416,347 @@
       "confidence_score": 1.0,
       "source": "mcp_server_server_py",
       "target": "mcp_server_server_add_album_images"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp_server/_lib/pinterest.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "mcp_server_lib_pinterest_py",
+      "target": "lib_pinterest_proxy_dict"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp_server/_lib/pinterest.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "mcp_server_lib_pinterest_py",
+      "target": "lib_pinterest_search"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp_server/_lib/pinterest.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_pinterest_search",
+      "target": "lib_pinterest_proxy_dict"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_jsx",
+      "target": "src_app_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Banner.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_banner_jsx",
+      "target": "components_banner_banner"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CTAStrip.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_ctastrip_jsx",
+      "target": "components_ctastrip_ctastrip"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/FAQ.jsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_faq_jsx",
+      "target": "components_faq_faq"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Features.jsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_features_jsx",
+      "target": "components_features_features"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_footer_jsx",
+      "target": "components_footer_footer"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Hero.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_hero_jsx",
+      "target": "components_hero_phone"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Hero.jsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_hero_jsx",
+      "target": "components_hero_hero"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/HowItWorks.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_howitworks_jsx",
+      "target": "components_howitworks_howitworks"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_navbar_jsx",
+      "target": "components_navbar_navbar"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Pricing.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_pricing_jsx",
+      "target": "components_pricing_check"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Pricing.jsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_pricing_jsx",
+      "target": "components_pricing_pricing"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProtectedRoute.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_protectedroute_jsx",
+      "target": "components_protectedroute_protectedroute"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/ApiKeysCard.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_apikeyscard_jsx",
+      "target": "dashboard_apikeyscard_apikeyscard"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/CreateAlbumModal.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_createalbummodal_jsx",
+      "target": "dashboard_createalbummodal_createalbummodal"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/EmptyState.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_emptystate_jsx",
+      "target": "dashboard_emptystate_emptystate"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/PlanBadge.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_planbadge_jsx",
+      "target": "dashboard_planbadge_planbadge"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/Sidebar.jsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_sidebar_jsx",
+      "target": "dashboard_sidebar_sidebar"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/TikTokConnectCard.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_tiktokconnectcard_jsx",
+      "target": "dashboard_tiktokconnectcard_tiktokconnectcard"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_lib_api_js",
+      "target": "lib_api_request"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Home.jsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_home_jsx",
+      "target": "pages_home_home"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Login.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_login_jsx",
+      "target": "pages_login_login"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Privacy.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_privacy_jsx",
+      "target": "pages_privacy_privacy"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Signup.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_signup_jsx",
+      "target": "pages_signup_signup"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/AlbumDetailPage.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_albumdetailpage_jsx",
+      "target": "dashboard_albumdetailpage_albumdetailpage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/CollectionsPage.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_collectionspage_jsx",
+      "target": "dashboard_collectionspage_collectionspage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/DashboardLayout.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_dashboardlayout_jsx",
+      "target": "dashboard_dashboardlayout_dashboardlayout"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/DeveloperPage.jsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_developerpage_jsx",
+      "target": "dashboard_developerpage_developerpage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/SettingsPage.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_settingspage_jsx",
+      "target": "dashboard_settingspage_settingspage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/SlideshowDetailPage.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_slideshowdetailpage_jsx",
+      "target": "dashboard_slideshowdetailpage_slideshowdetailpage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/SlideshowsPage.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_slideshowspage_jsx",
+      "target": "dashboard_slideshowspage_slideshowspage"
     },
     {
       "relation": "calls",
@@ -2734,37 +3113,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "mcp_server/_lib/pinterest.py",
-      "source_location": "L18",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "mcp_server_lib_pinterest_py",
-      "target": "lib_pinterest_proxy_dict"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "mcp_server/_lib/pinterest.py",
-      "source_location": "L24",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "mcp_server_lib_pinterest_py",
-      "target": "lib_pinterest_search"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "mcp_server/_lib/pinterest.py",
-      "source_location": "L25",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_pinterest_search",
-      "target": "lib_pinterest_proxy_dict"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "mcp_server/_lib/storage.py",
       "source_location": "L10",
       "weight": 1.0,
@@ -2781,316 +3129,6 @@
       "confidence_score": 1.0,
       "source": "mcp_server_lib_storage_py",
       "target": "lib_storage_sign_view"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/App.jsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_app_jsx",
-      "target": "src_app_app"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Banner.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_banner_jsx",
-      "target": "components_banner_banner"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/CTAStrip.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_ctastrip_jsx",
-      "target": "components_ctastrip_ctastrip"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/FAQ.jsx",
-      "source_location": "L24",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_faq_jsx",
-      "target": "components_faq_faq"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Features.jsx",
-      "source_location": "L34",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_features_jsx",
-      "target": "components_features_features"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Footer.jsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_footer_jsx",
-      "target": "components_footer_footer"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Hero.jsx",
-      "source_location": "L9",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_hero_jsx",
-      "target": "components_hero_phone"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Hero.jsx",
-      "source_location": "L35",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_hero_jsx",
-      "target": "components_hero_hero"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/HowItWorks.jsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_howitworks_jsx",
-      "target": "components_howitworks_howitworks"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Navbar.jsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_navbar_jsx",
-      "target": "components_navbar_navbar"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Pricing.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_pricing_jsx",
-      "target": "components_pricing_check"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Pricing.jsx",
-      "source_location": "L34",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_pricing_jsx",
-      "target": "components_pricing_pricing"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/ProtectedRoute.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_protectedroute_jsx",
-      "target": "components_protectedroute_protectedroute"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/ApiKeysCard.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_apikeyscard_jsx",
-      "target": "dashboard_apikeyscard_apikeyscard"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/CreateAlbumModal.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_createalbummodal_jsx",
-      "target": "dashboard_createalbummodal_createalbummodal"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/EmptyState.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_emptystate_jsx",
-      "target": "dashboard_emptystate_emptystate"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/PlanBadge.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_planbadge_jsx",
-      "target": "dashboard_planbadge_planbadge"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/Sidebar.jsx",
-      "source_location": "L48",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_sidebar_jsx",
-      "target": "dashboard_sidebar_sidebar"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/TikTokConnectCard.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_tiktokconnectcard_jsx",
-      "target": "dashboard_tiktokconnectcard_tiktokconnectcard"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/lib/api.js",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_lib_api_js",
-      "target": "lib_api_request"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/Home.jsx",
-      "source_location": "L11",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_home_jsx",
-      "target": "pages_home_home"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/Login.jsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_login_jsx",
-      "target": "pages_login_login"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/Privacy.jsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_privacy_jsx",
-      "target": "pages_privacy_privacy"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/Signup.jsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_signup_jsx",
-      "target": "pages_signup_signup"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/AlbumDetailPage.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_albumdetailpage_jsx",
-      "target": "dashboard_albumdetailpage_albumdetailpage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/CollectionsPage.jsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_collectionspage_jsx",
-      "target": "dashboard_collectionspage_collectionspage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/DashboardLayout.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_dashboardlayout_jsx",
-      "target": "dashboard_dashboardlayout_dashboardlayout"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/DeveloperPage.jsx",
-      "source_location": "L13",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_developerpage_jsx",
-      "target": "dashboard_developerpage_developerpage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/SettingsPage.jsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_settingspage_jsx",
-      "target": "dashboard_settingspage_settingspage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/SlideshowDetailPage.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_slideshowdetailpage_jsx",
-      "target": "dashboard_slideshowdetailpage_slideshowdetailpage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/SlideshowsPage.jsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_slideshowspage_jsx",
-      "target": "dashboard_slideshowspage_slideshowspage"
     },
     {
       "relation": "contains",
@@ -3154,5 +3192,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "137ea824650e18611b3220666a3dff073500f9fb"
+  "built_at_commit": "123894c15086861a56b831608dcc159a40719b9d"
 }
