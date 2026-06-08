@@ -32,6 +32,18 @@ TOOLS = [
         },
     },
     {
+        "name": "search_images",
+        "description": "Search Pinterest for images matching a query. Returns a list of image URLs you can pass to add_album_images.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "What to search for, e.g. 'cozy fall coffee recipes'."},
+                "limit": {"type": "integer", "description": "Max number of image URLs to return (1–20, default 15)."},
+            },
+            "required": ["query"],
+        },
+    },
+    {
         "name": "add_album_images",
         "description": "Fetch a batch of image URLs, re-encode them as JPEG, and save them into an album. Returns a summary of how many succeeded.",
         "inputSchema": {
@@ -95,6 +107,19 @@ def run_tool(name, args, user_id):
         for img in images:
             url = storage.sign_view(img.get("storage_path")) or img.get("source_url") or "(no url)"
             lines.append(f"- {url}")
+        return _text("\n".join(lines))
+
+    if name == "search_images":
+        from _lib import pinterest
+        a = args or {}
+        query = (a.get("query") or "").strip()
+        if not query:
+            return {"isError": True, **_text("query is required.")}
+        limit = min(max(int(a.get("limit") or 15), 1), 20)
+        urls = pinterest.search(query, limit)
+        if not urls:
+            return _text("No images found. Try a different query.")
+        lines = [f"Found {len(urls)} image(s) for \"{query}\":"] + [f"- {u}" for u in urls]
         return _text("\n".join(lines))
 
     if name == "add_album_images":
