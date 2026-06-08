@@ -1,0 +1,7 @@
+# Accidental duplicate of api/v1 — extra serverless functions over the Hobby cap
+api/v1 copy/
+
+# Not part of the Vercel app
+mcp_server/
+graphify-out/
+app_log/
