@@ -7,6 +7,7 @@ from contextvars import ContextVar
 import uvicorn
 from fastmcp import FastMCP
 from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import Response
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -39,6 +40,8 @@ mcp = FastMCP(
 
 _user_id_var: ContextVar[str | None] = ContextVar("user_id", default=None)
 
+RESOURCE_METADATA = "https://slidr-zeta.vercel.app/.well-known/oauth-protected-resource"
+
 
 def _uid() -> str:
     uid = _user_id_var.get()
@@ -57,7 +60,9 @@ class BearerAuthMiddleware(BaseHTTPMiddleware):
                 '{"error":"Unauthorized"}',
                 status_code=401,
                 media_type="application/json",
-                headers={"WWW-Authenticate": 'Bearer realm="slidr"'},
+                headers={
+                    "WWW-Authenticate": f'Bearer resource_metadata="{RESOURCE_METADATA}"',
+                },
             )
         tok = _user_id_var.set(user_id)
         try:
@@ -219,4 +224,11 @@ def add_album_images(album_id: str, image_urls: list[str]) -> str:
 if __name__ == "__main__":
     app = mcp.http_app(path="/mcp")
     app.add_middleware(BearerAuthMiddleware)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+        expose_headers=["WWW-Authenticate", "Mcp-Session-Id"],
+    )
     uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))
