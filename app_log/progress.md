@@ -56,3 +56,6 @@
 - Files changed: <list>
 - What changed and why
 -->
+## 2026-06-08 — add_album_images MCP tool
+- Files changed: api/mcp.py, api/_lib/db.py, api/_lib/storage.py, requirements.txt
+- Added batch image upload tool: fetches URLs, re-encodes as JPEG (Pillow, strips EXIF), uploads to slidr-media bucket, inserts images rows. Max 20 URLs per call. Added upload_bytes() to storage.py and add_image() to db.py.

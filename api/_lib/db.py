@@ -78,6 +78,16 @@ def get_images(album_id, user_id):
     )
 
 
+def add_image(album_id, user_id, storage_path, source_url=None):
+    return _run(
+        "insert into images (album_id, user_id, storage_path, source_url) "
+        "values (%s, %s, %s, %s) returning id, storage_path, source_url",
+        (album_id, user_id, storage_path, source_url),
+        fetch="one",
+        commit=True,
+    )
+
+
 def create_album(user_id, name, search_query=None):
     return _run(
         "insert into albums (user_id, name, search_query) values (%s, %s, %s) "

@@ -1,6 +1,9 @@
+import io
 import json
 import os
 import sys
+import urllib.request
+import uuid
 from http.server import BaseHTTPRequestHandler
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,6 +29,22 @@ TOOLS = [
             "type": "object",
             "properties": {"album_id": {"type": "string", "description": "The album's id."}},
             "required": ["album_id"],
+        },
+    },
+    {
+        "name": "add_album_images",
+        "description": "Fetch a batch of image URLs, re-encode them as JPEG, and save them into an album. Returns a summary of how many succeeded.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "album_id": {"type": "string", "description": "The album's id."},
+                "image_urls": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "List of image URLs to fetch and add (max 20).",
+                },
+            },
+            "required": ["album_id", "image_urls"],
         },
     },
     {
@@ -77,6 +96,42 @@ def run_tool(name, args, user_id):
             url = storage.sign_view(img.get("storage_path")) or img.get("source_url") or "(no url)"
             lines.append(f"- {url}")
         return _text("\n".join(lines))
+
+    if name == "add_album_images":
+        try:
+            from PIL import Image as PilImage
+        except ImportError:
+            return {"isError": True, **_text("Pillow is not installed.")}
+        a = args or {}
+        album_id = a.get("album_id")
+        urls = a.get("image_urls") or []
+        if not album_id:
+            return {"isError": True, **_text("album_id is required.")}
+        if not urls:
+            return {"isError": True, **_text("image_urls is required.")}
+        urls = urls[:20]
+        album = db.get_album(album_id, user_id)
+        if not album:
+            return {"isError": True, **_text("Album not found.")}
+        ok, fail = 0, 0
+        for url in urls:
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "slidr/1.0"})
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    raw = resp.read()
+                img = PilImage.open(io.BytesIO(raw)).convert("RGB")
+                buf = io.BytesIO()
+                img.save(buf, format="JPEG", quality=85)
+                path = f"albums/{album_id}/{uuid.uuid4().hex}.jpg"
+                stored = storage.upload_bytes(path, buf.getvalue())
+                if stored:
+                    db.add_image(album_id, user_id, stored, url)
+                    ok += 1
+                else:
+                    fail += 1
+            except Exception:
+                fail += 1
+        return _text(f"✅ Added {ok} image(s) to \"{album['name']}\". {f'{fail} failed.' if fail else ''}")
 
     if name == "create_album":
         a = (args or {})
