@@ -16,7 +16,10 @@ def _pinterest_links(body, limit):
     links = []
     for cite in html.select("#b_results cite"):
         text = cite.get_text()
-        if "pinterest" in text:
+        if "pinterest.com" in text and not any(
+            text.startswith(f"{cc}.pinterest") or f"pinterest.{cc}" in text
+            for cc in ("in", "co.uk", "co.in", "fr", "de", "es", "pt", "com.au", "ca", "mx")
+        ):
             links.append(text)
             if limit and len(links) >= limit:
                 break
@@ -54,7 +57,7 @@ def _image_urls_from_page(html_text):
 def search(query: str, limit: int = 20) -> list[str]:
     """Search Pinterest via Bing and return up to `limit` image URLs."""
     keyword = query.replace(" ", "%20")
-    bing_url = f"https://www.bing.com/search?q={keyword}%20pinterest&first=1&FORM=PERE"
+    bing_url = f"https://www.bing.com/search?q={keyword}%20pinterest&first=1&FORM=PERE&cc=US&setlang=en-US&mkt=en-US"
     try:
         body = _get(bing_url)
     except Exception:
