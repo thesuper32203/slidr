@@ -8,7 +8,8 @@
 - oauth-authorization-server.js: stop proxying Better Auth's full OIDC metadata; serve curated minimal OAuth 2.0 metadata (authorize/token/register, S256, code+refresh, token_endpoint_auth_methods incl. none) — NO jwks_uri/userinfo/id_token signing. Mirrors Vyral's working surface. Better Auth's actual endpoints are unchanged and still handle the flow.
 - Connector URL becomes https://slidr-zeta.vercel.app/api/mcp. Cloud Run MCP can stay up until cutover.
 - Verified locally: npm run build OK; node --check OK; SDK 1.29.0 API surface smoke-tested (McpServer + tool overloads + stateless transport + connect); live-tested that Better Auth authorize accepts non-openid/empty scope (302 to login) so dropping openid is safe. Real connector test is post-deploy on Vercel.
-- NOT deployed (needs vercel --prod). Branch: feat/vercel-mcp-server.
+- Deployed to Vercel prod (vercel --prod, aliased slidr-zeta.vercel.app). Added .vercelignore to exclude the stray "api/v1 copy/" duplicate (4 extra functions) + mcp_server/graphify-out/app_log — Hobby plan caps a deployment at 12 serverless functions and we were at 16.
+- Verified live end-to-end: /api/mcp unauth → 401 + WWW-Authenticate; protected-resource resource=https://slidr-zeta.vercel.app/api/mcp; AS metadata minimal (no jwks_uri); and with a real oauthAccessToken: initialize 200, tools/list returns all tools, tools/call verify_connection → "✅ Connected to slidr as thesuper2021@gmail.com". Branch: feat/vercel-mcp-server (not merged). Remaining: user adds connector https://slidr-zeta.vercel.app/api/mcp and confirms the browser OAuth/connect; then retire Cloud Run MCP + wire real search_images/add_album_images.
 
 ## 2026-06-08 — Serve public OAuth protected-resource metadata on Cloud Run MCP
 - Files changed: mcp_server/server.py
