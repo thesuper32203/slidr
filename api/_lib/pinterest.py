@@ -1,13 +1,34 @@
 import json
+import random
 import urllib.request
 from bs4 import BeautifulSoup as soup
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36 Edg/125.0.0.0"
 
+_PROXIES = [
+    "38.154.203.95:5863:ldnyposi:jii8r0fnggk6",
+    "198.105.121.200:6462:ldnyposi:jii8r0fnggk6",
+    "64.137.96.74:6641:ldnyposi:jii8r0fnggk6",
+    "209.127.138.10:5784:ldnyposi:jii8r0fnggk6",
+    "38.154.185.97:6370:ldnyposi:jii8r0fnggk6",
+    "84.247.60.125:6095:ldnyposi:jii8r0fnggk6",
+    "142.111.67.146:5611:ldnyposi:jii8r0fnggk6",
+    "191.96.254.138:6185:ldnyposi:jii8r0fnggk6",
+    "31.58.9.4:6077:ldnyposi:jii8r0fnggk6",
+    "104.239.107.47:5699:ldnyposi:jii8r0fnggk6",
+]
+
+
+def _make_opener():
+    host, port, user, pwd = random.choice(_PROXIES).split(":")
+    proxy = urllib.request.ProxyHandler({"http": f"http://{user}:{pwd}@{host}:{port}", "https": f"http://{user}:{pwd}@{host}:{port}"})
+    return urllib.request.build_opener(proxy)
+
 
 def _get(url, timeout=10):
+    opener = _make_opener()
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with opener.open(req, timeout=timeout) as r:
         return r.read().decode("utf-8", errors="replace")
 
 
