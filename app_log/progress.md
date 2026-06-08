@@ -8,6 +8,10 @@
 - api/mcp.js search_images: fetch `${SCRAPER_URL}/search` with `X-API-Key: ${SCRAPER_API_KEY}`, 55s AbortController, returns the original `Found N image(s) for "…"` text. No new Vercel function (inside api/mcp.js) so the 12-function cap is untouched; vercel.json sets maxDuration 60 to survive scrape latency.
 - New env: Cloud Run SCRAPER_API_KEY + PINSCRAPE_SLEEP; Vercel SCRAPER_URL + SCRAPER_API_KEY.
 - Verified locally: py_compile + node --check + vercel.json parse; FastAPI TestClient (health 200, no-key 401, with-key returns list, limit=99 → 422, scrape error → [] 200). Branch: feat/cloudrun-scraper.
+- Deployed scraper to Cloud Run slidr-mcp (revision …00013+) and Vercel. Two bugs found in prod and fixed:
+  1) pinscrape's PinImage.url is a pydantic HttpUrl, not str → json.dumps 500. First fix (filter isinstance str) wrongly dropped all → []. Correct fix: str()-coerce in pinterest.py then keep http URLs.
+  2) `vercel env add` via PowerShell pipe set SCRAPER_URL/SCRAPER_API_KEY to empty; re-added via `cmd /c echo … | vercel env add`. (`vercel env pull` shows CLI-added vars as "" because they're stored "sensitive" — values are actually set; don't trust pull for verification.)
+- Verified live end-to-end: GET /search returns i.pinimg.com URLs (X-API-Key gated; no-key 401); and tools/call search_images through https://slidr-zeta.vercel.app/api/mcp returned `Found 4 image(s) for "fall outfits"` + URLs. Some queries intermittently return [] (rotating-proxy/Pinterest variability) — expected, not a bug. Cloud Run env: SCRAPER_API_KEY + PINSCRAPE_SLEEP=1; Vercel env: SCRAPER_URL + SCRAPER_API_KEY. Branch not merged to main yet.
 
 ## 2026-06-08 — Move MCP server onto Vercel (kill the cross-origin OAuth split)
 - Files changed: api/mcp.js (new), api/oauth-protected-resource.js, api/oauth-authorization-server.js, package.json (+@modelcontextprotocol/sdk, +zod)
