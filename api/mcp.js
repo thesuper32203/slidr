@@ -1,8 +1,9 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { z } from 'zod'
+import { randomUUID } from 'node:crypto'
 import { pool } from './_lib/db.js'
-import { signView } from './_lib/storage.js'
+import { bucket, signView, storageReady } from './_lib/storage.js'
 
 const INSTRUCTIONS = `
 Slidr helps you build TikTok photo slideshows.
@@ -11,9 +12,8 @@ Typical workflow:
 1. Call list_albums to see existing image collections.
 2. If no suitable album exists, call create_album.
 3. Call search_images to find Pinterest images for a topic.
-4. Call get_album_pictures to view what's saved in an album.
-
-(add_album_images is being migrated and is temporarily unavailable.)
+4. Call add_album_images with the album id and the returned URLs to save them.
+5. Call get_album_pictures to confirm the images were saved.
 `.trim()
 
 function bufferBody(req) {
@@ -40,11 +40,6 @@ async function userIdFromToken(req) {
 }
 
 const text = (t) => ({ content: [{ type: 'text', text: t }] })
-
-const MIGRATING =
-  'This tool is being migrated to the new Vercel server and is temporarily ' +
-  'unavailable. Album browsing and creation work now; image search and import ' +
-  'are coming next.'
 
 function buildServer(userId) {
   const server = new McpServer(
@@ -172,9 +167,53 @@ function buildServer(userId) {
 
   server.tool(
     'add_album_images',
-    'Download image URLs and save them into an album. (Temporarily unavailable during migration.)',
-    { album_id: z.string(), image_urls: z.array(z.string()) },
-    async () => text(MIGRATING)
+    'Download a batch of image URLs (e.g. the ones search_images returned) and save them into an album. Pass the album id and the list of URLs. Max 20 per call.',
+    {
+      album_id: z.string().describe('The id from list_albums or create_album.'),
+      image_urls: z.array(z.string()).describe('Image URLs to fetch and store. Max 20 per call.'),
+    },
+    async ({ album_id, image_urls }) => {
+      if (!storageReady()) return text('Storage is not configured.')
+      const album = await pool.query(
+        'select id, name from public.albums where id = $1 and user_id = $2',
+        [album_id, userId]
+      )
+      if (!album.rows.length) throw new Error('Album not found.')
+      const urls = (image_urls || []).slice(0, 20)
+      if (!urls.length) return text('No image URLs provided.')
+
+      const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
+      const posRows = await pool.query(
+        'select coalesce(max(position), -1) + 1 as next from public.images where album_id = $1',
+        [album_id]
+      )
+      const base = posRows.rows[0].next
+
+      // Fetch + store in parallel; positions are pre-assigned (base+i) so the
+      // concurrent inserts don't race on max(position). Failures leave a gap.
+      const results = await Promise.allSettled(
+        urls.map(async (src, i) => {
+          const r = await fetch(src, { signal: AbortSignal.timeout(15000) })
+          if (!r.ok) throw new Error(`HTTP ${r.status}`)
+          const ct = (r.headers.get('content-type') || '').split(';')[0].trim()
+          const ext = EXT[ct]
+          if (!ext) throw new Error(`unsupported type: ${ct}`)
+          const buf = Buffer.from(await r.arrayBuffer())
+          if (!buf.length || buf.length > 10 * 1024 * 1024) throw new Error('bad size')
+          const path = `${userId}/${album_id}/${randomUUID()}.${ext}`
+          const { error } = await bucket().upload(path, buf, { contentType: ct, upsert: false })
+          if (error) throw new Error(error.message)
+          await pool.query(
+            `insert into public.images (user_id, album_id, storage_path, source_url, position)
+             values ($1, $2, $3, $4, $5)`,
+            [userId, album_id, path, src, base + i]
+          )
+        })
+      )
+      const ok = results.filter((x) => x.status === 'fulfilled').length
+      const fail = results.length - ok
+      return text(`✅ Added ${ok} image(s) to "${album.rows[0].name}".${fail ? ` ${fail} failed.` : ''}`)
+    }
   )
 
   return server
