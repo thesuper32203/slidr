@@ -1,0 +1,194 @@
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
+import { z } from 'zod'
+import { pool } from './_lib/db.js'
+import { signView } from './_lib/storage.js'
+
+const INSTRUCTIONS = `
+Slidr helps you build TikTok photo slideshows.
+
+Typical workflow:
+1. Call list_albums to see existing image collections.
+2. If no suitable album exists, call create_album.
+3. Call get_album_pictures to view what's saved in an album.
+
+(search_images and add_album_images are being migrated and are temporarily unavailable.)
+`.trim()
+
+function bufferBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = []
+    req.on('data', (c) => chunks.push(c))
+    req.on('end', () => resolve(Buffer.concat(chunks)))
+    req.on('error', reject)
+  })
+}
+
+// Same validation the Cloud Run server used: the Bearer access token is an
+// opaque row in Better Auth's oauthAccessToken table — no JWT/JWKS needed.
+async function userIdFromToken(req) {
+  const header = req.headers.authorization || ''
+  const token = header.toLowerCase().startsWith('bearer ') ? header.slice(7).trim() : null
+  if (!token) return null
+  const { rows } = await pool.query(
+    `select "userId" as uid from "oauthAccessToken"
+      where "accessToken" = $1 and "accessTokenExpiresAt" > now()`,
+    [token]
+  )
+  return rows[0]?.uid ?? null
+}
+
+const text = (t) => ({ content: [{ type: 'text', text: t }] })
+
+const MIGRATING =
+  'This tool is being migrated to the new Vercel server and is temporarily ' +
+  'unavailable. Album browsing and creation work now; image search and import ' +
+  'are coming next.'
+
+function buildServer(userId) {
+  const server = new McpServer(
+    { name: 'slidr', version: '1.0.0' },
+    { instructions: INSTRUCTIONS }
+  )
+
+  server.tool(
+    'verify_connection',
+    'Verify that your slidr credentials are working. Returns the authenticated account. Call this first to confirm the connection is healthy.',
+    async () => {
+      const { rows } = await pool.query(
+        'select id, email, name from "user" where id = $1',
+        [userId]
+      )
+      const u = rows[0] || { id: userId }
+      return text(`✅ Connected to slidr as ${u.email || u.name || u.id}`)
+    }
+  )
+
+  server.tool(
+    'list_albums',
+    'List all your slidr albums (image collections) with picture counts and ids. Check this before creating a new album — reuse an existing one when the topic already matches.',
+    async () => {
+      const { rows } = await pool.query(
+        `select a.id, a.name, a.search_query,
+                (select count(*) from public.images i where i.album_id = a.id) as image_count
+           from public.albums a
+          where a.user_id = $1
+          order by a.created_at desc`,
+        [userId]
+      )
+      if (!rows.length) return text('You have 0 albums yet.')
+      const lines = [`You have ${rows.length} album(s):`]
+      for (const a of rows) {
+        const q = a.search_query ? ` — query: ${a.search_query}` : ''
+        lines.push(`- ${a.name} (${a.image_count} pictures)${q}  [id: ${a.id}]`)
+      }
+      return text(lines.join('\n'))
+    }
+  )
+
+  server.tool(
+    'create_album',
+    'Create a new image collection (album). Returns the new album id, which you pass to add_album_images.',
+    {
+      name: z.string().describe('A descriptive name, e.g. "cozy fall coffee".'),
+      search_query: z
+        .string()
+        .optional()
+        .describe('Optional Pinterest search term, stored for reference; does not trigger a search.'),
+    },
+    async ({ name, search_query }) => {
+      const nm = (name || '').trim()
+      if (!nm) throw new Error('Name is required.')
+      const { rows } = await pool.query(
+        `insert into public.albums (user_id, name, search_query)
+         values ($1, $2, $3)
+         returning id, name`,
+        [userId, nm, (search_query || '').trim() || null]
+      )
+      return text(`✅ Created album "${rows[0].name}" [id: ${rows[0].id}]`)
+    }
+  )
+
+  server.tool(
+    'get_album_pictures',
+    'Get all pictures saved in an album. Returns signed viewable URLs (valid for 1 hour).',
+    { album_id: z.string().describe('The id returned by list_albums or create_album.') },
+    async ({ album_id }) => {
+      const a = await pool.query(
+        'select id, name from public.albums where id = $1 and user_id = $2',
+        [album_id, userId]
+      )
+      if (!a.rows.length) throw new Error('Album not found.')
+      const imgs = await pool.query(
+        `select storage_path, source_url from public.images
+          where album_id = $1 and user_id = $2
+          order by position asc, created_at asc`,
+        [album_id, userId]
+      )
+      if (!imgs.rows.length) return text(`Album "${a.rows[0].name}" has no pictures yet.`)
+      const lines = [`Album "${a.rows[0].name}" — ${imgs.rows.length} picture(s):`]
+      for (const img of imgs.rows) {
+        const url = (await signView(img.storage_path)) || img.source_url || '(no url)'
+        lines.push(`- ${url}`)
+      }
+      return text(lines.join('\n'))
+    }
+  )
+
+  server.tool(
+    'search_images',
+    'Search Pinterest for images matching a topic. (Temporarily unavailable during migration.)',
+    { query: z.string(), limit: z.number().int().min(1).max(20).optional() },
+    async () => text(MIGRATING)
+  )
+
+  server.tool(
+    'add_album_images',
+    'Download image URLs and save them into an album. (Temporarily unavailable during migration.)',
+    { album_id: z.string(), image_urls: z.array(z.string()) },
+    async () => text(MIGRATING)
+  )
+
+  return server
+}
+
+export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*')
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Mcp-Session-Id, mcp-protocol-version')
+  res.setHeader('Access-Control-Expose-Headers', 'WWW-Authenticate, Mcp-Session-Id')
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204
+    res.end()
+    return
+  }
+
+  const userId = await userIdFromToken(req)
+  if (!userId) {
+    res.statusCode = 401
+    res.setHeader(
+      'WWW-Authenticate',
+      `Bearer resource_metadata="https://${req.headers.host}/.well-known/oauth-protected-resource"`
+    )
+    res.setHeader('Content-Type', 'application/json')
+    res.end('{"error":"unauthorized"}')
+    return
+  }
+
+  let body
+  try {
+    const raw = await bufferBody(req)
+    body = raw.length ? JSON.parse(raw.toString('utf8')) : undefined
+  } catch {
+    body = undefined
+  }
+
+  const server = buildServer(userId)
+  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined })
+  res.on('close', () => {
+    transport.close()
+    server.close()
+  })
+  await server.connect(transport)
+  await transport.handleRequest(req, res, body)
+}

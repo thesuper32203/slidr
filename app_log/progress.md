@@ -1,5 +1,15 @@
 # Progress Log
 
+## 2026-06-08 — Move MCP server onto Vercel (kill the cross-origin OAuth split)
+- Files changed: api/mcp.js (new), api/oauth-protected-resource.js, api/oauth-authorization-server.js, package.json (+@modelcontextprotocol/sdk, +zod)
+- Why: connector kept failing "Couldn't register with Slidr's sign-in service" pre-browser. Diagnosed vs the working Vyral connector — root cause is Better Auth's OIDC metadata advertising a `jwks_uri` it doesn't actually serve (docs: "JWKS… Not fully implemented"); when Claude sees OIDC/jwks it fetches keys during setup, gets 404, aborts. Also the MCP server lived on Cloud Run (different origin from the Vercel auth server) only because pinscrape→opencv didn't fit Vercel serverless. Decision: host MCP on Vercel co-located with Better Auth, clean OAuth surface.
+- api/mcp.js: MCP server as a Vercel Node function using @modelcontextprotocol/sdk (StreamableHTTPServerTransport, stateless — works with Node req/res directly, no Next.js/mcp-handler coupling). Auth = validate Bearer token directly against Better Auth's oauthAccessToken table (same query the Cloud Run server used) + manual 401 with WWW-Authenticate → /.well-known/oauth-protected-resource for discovery. Tools: verify_connection, list_albums, create_album, get_album_pictures (real, via pg pool + signView); search_images + add_album_images are "being migrated" stubs (no Pinterest scraper per scope).
+- oauth-protected-resource.js: now advertises resource = https://<host>/api/mcp (the real MCP endpoint, was the bare origin), authorization_servers = [origin], built host-relative.
+- oauth-authorization-server.js: stop proxying Better Auth's full OIDC metadata; serve curated minimal OAuth 2.0 metadata (authorize/token/register, S256, code+refresh, token_endpoint_auth_methods incl. none) — NO jwks_uri/userinfo/id_token signing. Mirrors Vyral's working surface. Better Auth's actual endpoints are unchanged and still handle the flow.
+- Connector URL becomes https://slidr-zeta.vercel.app/api/mcp. Cloud Run MCP can stay up until cutover.
+- Verified locally: npm run build OK; node --check OK; SDK 1.29.0 API surface smoke-tested (McpServer + tool overloads + stateless transport + connect); live-tested that Better Auth authorize accepts non-openid/empty scope (302 to login) so dropping openid is safe. Real connector test is post-deploy on Vercel.
+- NOT deployed (needs vercel --prod). Branch: feat/vercel-mcp-server.
+
 ## 2026-06-08 — Serve public OAuth protected-resource metadata on Cloud Run MCP
 - Files changed: mcp_server/server.py
 - `BearerAuthMiddleware` was gating *every* path, so `GET /.well-known/oauth-protected-resource` returned 401 instead of public RFC 9728 metadata. Compliant clients (incl. Claude) follow the `WWW-Authenticate` header to the Vercel resource metadata and aren't blocked, but strict clients that probe the well-known path directly fail discovery.
