@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-08 — Replace vendored Bing scraper with pinscrape library (Cloud Run MCP)
+- Files changed: mcp_server/_lib/pinterest.py (rewrite), mcp_server/requirements.txt, mcp_server/Dockerfile; deleted mcp_server/_lib/pinterest_scraper.py
+- Swapped the hand-vendored Bing-Images scraper for the `pinscrape==5.1.0` library's `Pinterest` class — `p.search(query, page_size=limit)[:limit]` returns original Pinterest image URLs via proxies. Public `search(query, limit)` signature unchanged so server.py needs no edit. Proxies kept hardcoded inline per decision.
+- Dockerfile: added `apt-get install libgl1 libglib2.0-0` — pinscrape imports cv2 at module load (via __init__ → pinscrape.py and v2.py), so libGL is required at cold start even though we never call download(). requirements: requests 2.33.0→2.32.4 (pinscrape pins ~=2.32.4), dropped explicit beautifulsoup4 (transitive 4.13.4). pinscrape pulls pydotmap/opencv-python/numpy/pydantic — fine in the Cloud Run container (was the deps that broke on Vercel serverless).
+- Scope: Cloud Run mcp_server only; Vercel api/_lib copy untouched.
+
 ## 2026-06-07 — slidr as OAuth provider (remote MCP step 1)
 - Files changed: api/_lib/auth.js (mcp plugin), vercel.json (explicit /api/auth/:path* rewrite); supabase migration oidc_provider_tables (oauthApplication, oauthAccessToken, oauthConsent, RLS)
 - Added Better Auth mcp({ loginPage: '/login' }) plugin → slidr is now the OAuth 2.1 authorization server for remote MCP connectors. Discovery at /api/auth/.well-known/oauth-authorization-server returns issuer/authorize/token/userinfo/jwks/register endpoints, PKCE S256, code+refresh grants
