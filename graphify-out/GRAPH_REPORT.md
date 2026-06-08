@@ -1,16 +1,16 @@
 # Graph Report - slidr  (2026-06-08)
 
 ## Corpus Check
-- 56 files · ~33,243 words
+- 56 files · ~33,664 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 157 nodes · 170 edges · 7 communities detected
-- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.8)
+- 157 nodes · 172 edges · 7 communities detected
+- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `123894c1`
+- Built from commit: `2bae804a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,9 +28,9 @@
 2. `readJson()` - 12 edges
 3. `getApiKeyUser()` - 11 edges
 4. `signView()` - 9 edges
-5. `_run()` - 8 edges
-6. `storageReady()` - 7 edges
-7. `bucket()` - 7 edges
+5. `storageReady()` - 8 edges
+6. `bucket()` - 8 edges
+7. `_run()` - 8 edges
 8. `handler()` - 6 edges
 9. `_uid()` - 6 edges
 10. `handler()` - 5 edges
@@ -78,7 +78,7 @@ Nodes (4): bufferBody(), buildServer(), handler(), userIdFromToken()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `signView()` connect `Community 1` to `Community 2`, `Community 4`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Why does `readJson()` connect `Community 2` to `Community 1`?**
   _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
@@ -87,7 +87,7 @@ _Questions this graph is uniquely positioned to answer:_
   _`readJson()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 4 inferred relationships involving `getApiKeyUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getApiKeyUser()` has 4 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 3 inferred relationships involving `storageReady()` (e.g. with `handler()` and `handler()`) actually correct?**
+  _`storageReady()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.1 - nodes in this community are weakly interconnected._

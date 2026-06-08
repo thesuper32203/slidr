@@ -88,7 +88,7 @@
       "label": "buildServer()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L49",
+      "source_location": "L44",
       "id": "api_mcp_buildserver",
       "community": 4,
       "norm_label": "buildserver()"
@@ -97,7 +97,7 @@
       "label": "handler()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L183",
+      "source_location": "L222",
       "id": "api_mcp_handler",
       "community": 4,
       "norm_label": "handler()"
@@ -1542,11 +1542,33 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "api/mcp.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "api_mcp_js",
+      "target": "lib_storage_bucket",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "api/mcp.js",
       "source_location": "L5",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "api_mcp_js",
       "target": "lib_storage_signview"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "api/mcp.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "api_mcp_js",
+      "target": "lib_storage_storageready",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -2323,9 +2345,9 @@
       "source_file": "mcp_server/server.py",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mcp_server_server_py",
-      "target": "mcp_server_server_health",
-      "confidence_score": 1.0
+      "target": "mcp_server_server_health"
     },
     {
       "relation": "contains",
@@ -2333,9 +2355,9 @@
       "source_file": "mcp_server/server.py",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mcp_server_server_py",
-      "target": "mcp_server_server_search",
-      "confidence_score": 1.0
+      "target": "mcp_server_server_search"
     },
     {
       "relation": "contains",
@@ -3192,5 +3214,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "123894c15086861a56b831608dcc159a40719b9d"
+  "built_at_commit": "2bae804aa972b023e3582b2fa09a79e924972064"
 }
