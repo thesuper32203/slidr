@@ -135,3 +135,12 @@
 ## 2026-06-11 — Onboarding flow pages (build)
 - Files changed: frontend/src/pages/Onboarding.jsx (new), frontend/src/App.jsx, frontend/styles.css, frontend/src/components/{Hero,CTAStrip,Pricing,Navbar,Footer}.jsx
 - Built 6-page onboarding flow at /onboarding: 5 question steps (Q1/3/5 multi-select, Q2/4 single-select) + recommendation page with Start button -> /login -> /dashboard/collections. Two-column layout (questions left, blank graphic placeholder right) with step indicator + progress bars. Wired all Get started / Start free CTAs (Hero, CTAStrip, Pricing x3, Navbar, Footer) to /onboarding. Verified via prod build (vite build OK, 107 modules).
+
+## 2026-06-11 — Scripts tab (script collections + pages)
+- Files changed: api/scripts.js, api/scripts/[id].js, api/scripts/[id]/pages.js, frontend/src/pages/dashboard/ScriptsPage.jsx, frontend/src/pages/dashboard/ScriptCollectionDetailPage.jsx, frontend/src/components/dashboard/CreateScriptCollectionModal.jsx, frontend/src/components/dashboard/Sidebar.jsx, frontend/src/App.jsx, frontend/styles.css
+- Added a Scripts tab to the dashboard. Users create named script collections; inside a collection an "Add script" form saves text as Page 1…10. Server caps each collection at 10 pages (button disables at the limit with a notice).
+- New Supabase tables: public.script_collections and public.scripts (uuid PKs, user_id text FK to public.user, scripts.position = page number, content text). Created in project bxwhpuekacromnzhqrzt, RLS enabled, mirroring the albums pattern (pg Pool + getSessionUser auth).
+
+## 2026-06-11 — Localhost dev login (skip OAuth)
+- Files changed: api/_lib/auth.js, api/dev-login.js, frontend/src/pages/Login.jsx
+- Added a localhost-only test login so the dashboard can be used without Google OAuth. Email/password is enabled in better-auth only when VERCEL_ENV is development/unset (and DISABLE_DEV_LOGIN != 1). /api/dev-login seeds + signs in a test account (dev@slidr.local) via better-auth and forwards the real session cookie, then redirects to /dashboard. Endpoint returns 404 on any deployed env and unless the request host is localhost. A "Dev login (skip OAuth)" button shows on /login only when hostname is localhost.
