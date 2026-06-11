@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 const Check = () => (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     <path d="M3 8l3.5 3.5L13 4" />
@@ -52,7 +54,7 @@ export default function Pricing() {
                   <li key={item}><Check />{item}</li>
                 ))}
               </ul>
-              <a className={`btn btn--block${t.featured ? ' btn--primary' : ' btn--ghost'}`} href="#">{t.cta}</a>
+              <Link className={`btn btn--block${t.featured ? ' btn--primary' : ' btn--ghost'}`} to="/onboarding">{t.cta}</Link>
             </div>
           ))}
         </div>

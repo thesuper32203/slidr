@@ -32,8 +32,8 @@ export default function Footer() {
           <div className="footer__col">
             <h4>Get started</h4>
             <ul>
-              <li><a href="#">Start free</a></li>
-              <li><a href="#">Sign in</a></li>
+              <li><Link to="/onboarding">Start free</Link></li>
+              <li><Link to="/login">Sign in</Link></li>
               <li><a href="#">Docs</a></li>
               <li><a href="#">MCP setup</a></li>
             </ul>

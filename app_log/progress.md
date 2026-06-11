@@ -123,3 +123,15 @@
 ## 2026-06-11 — Redesign /mcp page to match vyral.farm/mcp
 - Files changed: frontend/src/pages/McpSetup.jsx (full rebuild), frontend/styles.css (mcp hero/section/clients/tools/band styles)
 - What changed and why: restructured /mcp into a marketing-style layout mirroring vyral.farm/mcp — hero with dual CTA, "Works with the clients you already use" chip grid, "Connect in three steps" (open connector settings → paste https://slidr.cloud/api/mcp → sign in with Google or API key), "What your agent can do" grouped tool list (verify_connection; list_albums/create_album/get_album_pictures/add_album_images; search_images; create_slideshow), and a closing CTA band. Uses Slidr's real MCP tools + dark/orange tokens. Build verified.
+
+## 2026-06-11 — Onboarding flow spec (draft)
+- Files changed: docs/onboarding-flow-spec.md (new)
+- Wrote a pages-only onboarding flow spec (7 screens) anchored on Goals/Niche, supporting both solo creators and teams. No code. Open questions on team invites, plan selection, OAuth, niche taxonomy.
+
+## 2026-06-11 — Onboarding flow spec v2 (6-page founder flow)
+- Files changed: docs/onboarding-flow-spec.md
+- Rewrote spec as 6-page flow (goal, stage, marketing activity, frequency, bottleneck, recommendation). Marked Q1/3/5 multi-select, Q2/4 single-select, page 6 same copy for all. Added two-column layout (left: questions, right: blank graphic placeholder).
+
+## 2026-06-11 — Onboarding flow pages (build)
+- Files changed: frontend/src/pages/Onboarding.jsx (new), frontend/src/App.jsx, frontend/styles.css, frontend/src/components/{Hero,CTAStrip,Pricing,Navbar,Footer}.jsx
+- Built 6-page onboarding flow at /onboarding: 5 question steps (Q1/3/5 multi-select, Q2/4 single-select) + recommendation page with Start button -> /login -> /dashboard/collections. Two-column layout (questions left, blank graphic placeholder right) with step indicator + progress bars. Wired all Get started / Start free CTAs (Hero, CTAStrip, Pricing x3, Navbar, Footer) to /onboarding. Verified via prod build (vite build OK, 107 modules).

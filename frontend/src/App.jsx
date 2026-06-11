@@ -5,6 +5,7 @@ import Terms from './pages/Terms'
 import McpSetup from './pages/McpSetup'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import Onboarding from './pages/Onboarding'
 import DashboardLayout from './pages/dashboard/DashboardLayout'
 import CollectionsPage from './pages/dashboard/CollectionsPage'
 import AlbumDetailPage from './pages/dashboard/AlbumDetailPage'
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/mcp" element={<McpSetup />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/dashboard" element={
           <ProtectedRoute><DashboardLayout /></ProtectedRoute>
         }>

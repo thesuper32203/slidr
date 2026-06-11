@@ -32,7 +32,7 @@ export default function Navbar() {
             ) : (
               <>
                 <Link className="nav__signin" to="/login">Sign in</Link>
-                <Link className="btn btn--primary btn--sm" to="/signup">Get started</Link>
+                <Link className="btn btn--primary btn--sm" to="/onboarding">Get started</Link>
               </>
             )
           )}
