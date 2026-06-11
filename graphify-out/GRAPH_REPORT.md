@@ -1,16 +1,16 @@
-# Graph Report - slidr  (2026-06-08)
+# Graph Report - slidr  (2026-06-11)
 
 ## Corpus Check
-- 56 files · ~33,664 words
+- 57 files · ~35,629 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 157 nodes · 172 edges · 7 communities detected
-- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.8)
+- 195 nodes · 210 edges · 35 communities detected
+- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2bae804a`
+- Built from commit: `69ce3f90`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,6 +22,34 @@
 - [[_COMMUNITY_Community 4|Community 4]]
 - [[_COMMUNITY_Community 5|Community 5]]
 - [[_COMMUNITY_Community 6|Community 6]]
+- [[_COMMUNITY_Community 7|Community 7]]
+- [[_COMMUNITY_Community 8|Community 8]]
+- [[_COMMUNITY_Community 9|Community 9]]
+- [[_COMMUNITY_Community 10|Community 10]]
+- [[_COMMUNITY_Community 11|Community 11]]
+- [[_COMMUNITY_Community 12|Community 12]]
+- [[_COMMUNITY_Community 13|Community 13]]
+- [[_COMMUNITY_Community 14|Community 14]]
+- [[_COMMUNITY_Community 15|Community 15]]
+- [[_COMMUNITY_Community 16|Community 16]]
+- [[_COMMUNITY_Community 17|Community 17]]
+- [[_COMMUNITY_Community 18|Community 18]]
+- [[_COMMUNITY_Community 19|Community 19]]
+- [[_COMMUNITY_Community 20|Community 20]]
+- [[_COMMUNITY_Community 21|Community 21]]
+- [[_COMMUNITY_Community 22|Community 22]]
+- [[_COMMUNITY_Community 23|Community 23]]
+- [[_COMMUNITY_Community 24|Community 24]]
+- [[_COMMUNITY_Community 25|Community 25]]
+- [[_COMMUNITY_Community 26|Community 26]]
+- [[_COMMUNITY_Community 27|Community 27]]
+- [[_COMMUNITY_Community 28|Community 28]]
+- [[_COMMUNITY_Community 29|Community 29]]
+- [[_COMMUNITY_Community 30|Community 30]]
+- [[_COMMUNITY_Community 31|Community 31]]
+- [[_COMMUNITY_Community 32|Community 32]]
+- [[_COMMUNITY_Community 33|Community 33]]
+- [[_COMMUNITY_Community 34|Community 34]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSessionUser()` - 13 edges
@@ -47,40 +75,36 @@
 - `handler()` --calls--> `getApiKeyUser()`  [INFERRED]
   api/v1 copy/v1/me.js → api/_lib/apikey.js
 
-## Communities (47 total, 2 thin omitted)
+## Communities (50 total, 31 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.1
-Nodes (21): BaseHTTPMiddleware, add_album_images(), BearerAuthMiddleware, create_album(), get_album_pictures(), list_albums(), List all your slidr albums (image collections).      Returns each album's name, Create a new image collection (album).      Args:         name: A descriptive na (+13 more)
+Cohesion: 0.08
+Nodes (23): BaseHTTPMiddleware, BaseModel, add_album_images(), BearerAuthMiddleware, create_album(), get_album_pictures(), list_albums(), List all your slidr albums (image collections).      Returns each album's name (+15 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.23
-Nodes (11): handler(), handler(), handler(), handler(), handler(), handler(), getSessionUser(), rawBody() (+3 more)
+Cohesion: 0.16
+Nodes (16): handler(), handler(), handler(), handler(), bufferBody(), buildServer(), handler(), userIdFromToken() (+8 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.25
+Cohesion: 0.28
 Nodes (6): getApiKeyUser(), readJson(), handler(), handler(), handler(), handler()
 
 ### Community 3 - "Community 3"
 Cohesion: 0.42
 Nodes (8): add_image(), create_album(), get_album(), get_images(), get_user(), list_albums(), _run(), user_id_for_token()
 
-### Community 4 - "Community 4"
-Cohesion: 0.53
-Nodes (4): bufferBody(), buildServer(), handler(), userIdFromToken()
-
 ## Knowledge Gaps
 - **13 isolated node(s):** `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive`, `Get all pictures saved in an album.      Args:         album_id: The id retur` (+8 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `signView()` connect `Community 1` to `Community 2`, `Community 4`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **Why does `signView()` connect `Community 1` to `Community 2`?**
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **Why does `readJson()` connect `Community 2` to `Community 1`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getSessionUser()` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 5 inferred relationships involving `readJson()` (e.g. with `handler()` and `handler()`) actually correct?**

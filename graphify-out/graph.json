@@ -4,15 +4,6 @@
   "graph": {},
   "nodes": [
     {
-      "label": "vite.config.js",
-      "file_type": "code",
-      "source_file": "vite.config.js",
-      "source_location": "L1",
-      "id": "vite_config_js",
-      "community": 42,
-      "norm_label": "vite.config.js"
-    },
-    {
       "label": "albums.js",
       "file_type": "code",
       "source_file": "api/albums.js",
@@ -54,52 +45,52 @@
       "source_file": "api/mcp.js",
       "source_location": "L1",
       "id": "api_mcp_js",
-      "community": 4,
+      "community": 1,
       "norm_label": "mcp.js"
     },
     {
       "label": "bufferBody()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L19",
+      "source_location": "L20",
       "id": "api_mcp_bufferbody",
-      "community": 4,
+      "community": 1,
       "norm_label": "bufferbody()"
     },
     {
       "label": "userIdFromToken()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L30",
+      "source_location": "L31",
       "id": "api_mcp_useridfromtoken",
-      "community": 4,
+      "community": 1,
       "norm_label": "useridfromtoken()"
     },
     {
       "label": "text()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L42",
+      "source_location": "L43",
       "id": "api_mcp_text",
-      "community": 4,
+      "community": 1,
       "norm_label": "text()"
     },
     {
       "label": "buildServer()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L44",
+      "source_location": "L45",
       "id": "api_mcp_buildserver",
-      "community": 4,
+      "community": 1,
       "norm_label": "buildserver()"
     },
     {
       "label": "handler()",
       "file_type": "code",
       "source_file": "api/mcp.js",
-      "source_location": "L222",
+      "source_location": "L299",
       "id": "api_mcp_handler",
-      "community": 4,
+      "community": 1,
       "norm_label": "handler()"
     },
     {
@@ -108,7 +99,7 @@
       "source_file": "api/oauth-authorization-server.js",
       "source_location": "L1",
       "id": "api_oauth_authorization_server_js",
-      "community": 10,
+      "community": 36,
       "norm_label": "oauth-authorization-server.js"
     },
     {
@@ -117,7 +108,7 @@
       "source_file": "api/oauth-authorization-server.js",
       "source_location": "L12",
       "id": "api_oauth_authorization_server_handler",
-      "community": 10,
+      "community": 36,
       "norm_label": "handler()"
     },
     {
@@ -126,7 +117,7 @@
       "source_file": "api/oauth-protected-resource.js",
       "source_location": "L1",
       "id": "api_oauth_protected_resource_js",
-      "community": 11,
+      "community": 37,
       "norm_label": "oauth-protected-resource.js"
     },
     {
@@ -135,7 +126,7 @@
       "source_file": "api/oauth-protected-resource.js",
       "source_location": "L1",
       "id": "api_oauth_protected_resource_handler",
-      "community": 11,
+      "community": 37,
       "norm_label": "handler()"
     },
     {
@@ -198,7 +189,7 @@
       "source_file": "api/auth/[...all].js",
       "source_location": "L1",
       "id": "api_auth_all_js",
-      "community": 5,
+      "community": 6,
       "norm_label": "[...all].js"
     },
     {
@@ -207,7 +198,7 @@
       "source_file": "api/auth/[...all].js",
       "source_location": "L3",
       "id": "auth_all_bufferbody",
-      "community": 5,
+      "community": 6,
       "norm_label": "bufferbody()"
     },
     {
@@ -216,7 +207,7 @@
       "source_file": "api/auth/[...all].js",
       "source_location": "L12",
       "id": "auth_all_handler",
-      "community": 5,
+      "community": 6,
       "norm_label": "handler()"
     },
     {
@@ -315,7 +306,7 @@
       "source_file": "api/_lib/db.js",
       "source_location": "L1",
       "id": "api_lib_db_js",
-      "community": 43,
+      "community": 42,
       "norm_label": "db.js"
     },
     {
@@ -324,7 +315,7 @@
       "source_file": "api/_lib/http.js",
       "source_location": "L1",
       "id": "api_lib_http_js",
-      "community": 2,
+      "community": 1,
       "norm_label": "http.js"
     },
     {
@@ -382,6 +373,600 @@
       "norm_label": "signview()"
     },
     {
+      "label": "signViewBatch()",
+      "file_type": "code",
+      "source_file": "api/_lib/storage.js",
+      "source_location": "L27",
+      "id": "lib_storage_signviewbatch",
+      "community": 1,
+      "norm_label": "signviewbatch()"
+    },
+    {
+      "label": "vite.config.js",
+      "file_type": "code",
+      "source_file": "frontend/vite.config.js",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_vite_config_js",
+      "community": 43,
+      "norm_label": "vite.config.js"
+    },
+    {
+      "label": "App.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_app_jsx",
+      "community": 7,
+      "norm_label": "app.jsx"
+    },
+    {
+      "label": "App()",
+      "file_type": "code",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L16",
+      "id": "src_app_app",
+      "community": 7,
+      "norm_label": "app()"
+    },
+    {
+      "label": "main.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/main.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_main_jsx",
+      "community": 44,
+      "norm_label": "main.jsx"
+    },
+    {
+      "label": "Banner.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Banner.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_banner_jsx",
+      "community": 8,
+      "norm_label": "banner.jsx"
+    },
+    {
+      "label": "Banner()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Banner.jsx",
+      "source_location": "L1",
+      "id": "components_banner_banner",
+      "community": 8,
+      "norm_label": "banner()"
+    },
+    {
+      "label": "CTAStrip.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/CTAStrip.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_ctastrip_jsx",
+      "community": 9,
+      "norm_label": "ctastrip.jsx"
+    },
+    {
+      "label": "CTAStrip()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/CTAStrip.jsx",
+      "source_location": "L1",
+      "id": "components_ctastrip_ctastrip",
+      "community": 9,
+      "norm_label": "ctastrip()"
+    },
+    {
+      "label": "FAQ.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/FAQ.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_faq_jsx",
+      "community": 10,
+      "norm_label": "faq.jsx"
+    },
+    {
+      "label": "FAQ()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/FAQ.jsx",
+      "source_location": "L24",
+      "id": "components_faq_faq",
+      "community": 10,
+      "norm_label": "faq()"
+    },
+    {
+      "label": "Features.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Features.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_features_jsx",
+      "community": 11,
+      "norm_label": "features.jsx"
+    },
+    {
+      "label": "Features()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Features.jsx",
+      "source_location": "L34",
+      "id": "components_features_features",
+      "community": 11,
+      "norm_label": "features()"
+    },
+    {
+      "label": "Footer.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Footer.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_footer_jsx",
+      "community": 12,
+      "norm_label": "footer.jsx"
+    },
+    {
+      "label": "Footer()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Footer.jsx",
+      "source_location": "L3",
+      "id": "components_footer_footer",
+      "community": 12,
+      "norm_label": "footer()"
+    },
+    {
+      "label": "Hero.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Hero.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_hero_jsx",
+      "community": 4,
+      "norm_label": "hero.jsx"
+    },
+    {
+      "label": "Phone()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Hero.jsx",
+      "source_location": "L9",
+      "id": "components_hero_phone",
+      "community": 4,
+      "norm_label": "phone()"
+    },
+    {
+      "label": "Hero()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Hero.jsx",
+      "source_location": "L35",
+      "id": "components_hero_hero",
+      "community": 4,
+      "norm_label": "hero()"
+    },
+    {
+      "label": "HowItWorks.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/HowItWorks.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_howitworks_jsx",
+      "community": 13,
+      "norm_label": "howitworks.jsx"
+    },
+    {
+      "label": "HowItWorks()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/HowItWorks.jsx",
+      "source_location": "L7",
+      "id": "components_howitworks_howitworks",
+      "community": 13,
+      "norm_label": "howitworks()"
+    },
+    {
+      "label": "Navbar.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Navbar.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_components_navbar_jsx",
+      "community": 14,
+      "norm_label": "navbar.jsx"
+    },
+    {
+      "label": "Navbar()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Navbar.jsx",
+      "source_location": "L4",
+      "id": "components_navbar_navbar",
+      "community": 14,
+      "norm_label": "navbar()"
+    },
+    {
+      "label": "Pricing.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Pricing.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_pricing_jsx",
+      "community": 5,
+      "norm_label": "pricing.jsx"
+    },
+    {
+      "label": "Check()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Pricing.jsx",
+      "source_location": "L1",
+      "id": "components_pricing_check",
+      "community": 5,
+      "norm_label": "check()"
+    },
+    {
+      "label": "Pricing()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Pricing.jsx",
+      "source_location": "L34",
+      "id": "components_pricing_pricing",
+      "community": 5,
+      "norm_label": "pricing()"
+    },
+    {
+      "label": "ProtectedRoute.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ProtectedRoute.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_components_protectedroute_jsx",
+      "community": 15,
+      "norm_label": "protectedroute.jsx"
+    },
+    {
+      "label": "ProtectedRoute()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ProtectedRoute.jsx",
+      "source_location": "L4",
+      "id": "components_protectedroute_protectedroute",
+      "community": 15,
+      "norm_label": "protectedroute()"
+    },
+    {
+      "label": "ApiKeysCard.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/ApiKeysCard.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_apikeyscard_jsx",
+      "community": 16,
+      "norm_label": "apikeyscard.jsx"
+    },
+    {
+      "label": "ApiKeysCard()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/ApiKeysCard.jsx",
+      "source_location": "L4",
+      "id": "dashboard_apikeyscard_apikeyscard",
+      "community": 16,
+      "norm_label": "apikeyscard()"
+    },
+    {
+      "label": "CreateAlbumModal.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/CreateAlbumModal.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_createalbummodal_jsx",
+      "community": 17,
+      "norm_label": "createalbummodal.jsx"
+    },
+    {
+      "label": "CreateAlbumModal()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/CreateAlbumModal.jsx",
+      "source_location": "L4",
+      "id": "dashboard_createalbummodal_createalbummodal",
+      "community": 17,
+      "norm_label": "createalbummodal()"
+    },
+    {
+      "label": "EmptyState.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/EmptyState.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_emptystate_jsx",
+      "community": 18,
+      "norm_label": "emptystate.jsx"
+    },
+    {
+      "label": "EmptyState()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/EmptyState.jsx",
+      "source_location": "L1",
+      "id": "dashboard_emptystate_emptystate",
+      "community": 18,
+      "norm_label": "emptystate()"
+    },
+    {
+      "label": "PlanBadge.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/PlanBadge.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_planbadge_jsx",
+      "community": 19,
+      "norm_label": "planbadge.jsx"
+    },
+    {
+      "label": "PlanBadge()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/PlanBadge.jsx",
+      "source_location": "L1",
+      "id": "dashboard_planbadge_planbadge",
+      "community": 19,
+      "norm_label": "planbadge()"
+    },
+    {
+      "label": "Sidebar.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/Sidebar.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_sidebar_jsx",
+      "community": 20,
+      "norm_label": "sidebar.jsx"
+    },
+    {
+      "label": "Sidebar()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/Sidebar.jsx",
+      "source_location": "L48",
+      "id": "dashboard_sidebar_sidebar",
+      "community": 20,
+      "norm_label": "sidebar()"
+    },
+    {
+      "label": "TikTokConnectCard.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/TikTokConnectCard.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_tiktokconnectcard_jsx",
+      "community": 21,
+      "norm_label": "tiktokconnectcard.jsx"
+    },
+    {
+      "label": "TikTokConnectCard()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/dashboard/TikTokConnectCard.jsx",
+      "source_location": "L1",
+      "id": "dashboard_tiktokconnectcard_tiktokconnectcard",
+      "community": 21,
+      "norm_label": "tiktokconnectcard()"
+    },
+    {
+      "label": "api.js",
+      "file_type": "code",
+      "source_file": "frontend/src/lib/api.js",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_lib_api_js",
+      "community": 22,
+      "norm_label": "api.js"
+    },
+    {
+      "label": "request()",
+      "file_type": "code",
+      "source_file": "frontend/src/lib/api.js",
+      "source_location": "L3",
+      "id": "lib_api_request",
+      "community": 22,
+      "norm_label": "request()"
+    },
+    {
+      "label": "auth-client.js",
+      "file_type": "code",
+      "source_file": "frontend/src/lib/auth-client.js",
+      "source_location": "L1",
+      "id": "frontend_src_lib_auth_client_js",
+      "community": 45,
+      "norm_label": "auth-client.js"
+    },
+    {
+      "label": "Home.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Home.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_pages_home_jsx",
+      "community": 23,
+      "norm_label": "home.jsx"
+    },
+    {
+      "label": "Home()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Home.jsx",
+      "source_location": "L11",
+      "id": "pages_home_home",
+      "community": 23,
+      "norm_label": "home()"
+    },
+    {
+      "label": "Login.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Login.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_pages_login_jsx",
+      "community": 24,
+      "norm_label": "login.jsx"
+    },
+    {
+      "label": "Login()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Login.jsx",
+      "source_location": "L5",
+      "id": "pages_login_login",
+      "community": 24,
+      "norm_label": "login()"
+    },
+    {
+      "label": "Privacy.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Privacy.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_pages_privacy_jsx",
+      "community": 25,
+      "norm_label": "privacy.jsx"
+    },
+    {
+      "label": "Privacy()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Privacy.jsx",
+      "source_location": "L5",
+      "id": "pages_privacy_privacy",
+      "community": 25,
+      "norm_label": "privacy()"
+    },
+    {
+      "label": "Signup.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Signup.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_pages_signup_jsx",
+      "community": 26,
+      "norm_label": "signup.jsx"
+    },
+    {
+      "label": "Signup()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Signup.jsx",
+      "source_location": "L4",
+      "id": "pages_signup_signup",
+      "community": 26,
+      "norm_label": "signup()"
+    },
+    {
+      "label": "Terms.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Terms.jsx",
+      "source_location": "L1",
+      "id": "frontend_src_pages_terms_jsx",
+      "community": 38,
+      "norm_label": "terms.jsx"
+    },
+    {
+      "label": "Terms()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Terms.jsx",
+      "source_location": "L5",
+      "id": "pages_terms_terms",
+      "community": 38,
+      "norm_label": "terms()"
+    },
+    {
+      "label": "AlbumDetailPage.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/AlbumDetailPage.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_albumdetailpage_jsx",
+      "community": 27,
+      "norm_label": "albumdetailpage.jsx"
+    },
+    {
+      "label": "AlbumDetailPage()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/AlbumDetailPage.jsx",
+      "source_location": "L8",
+      "id": "dashboard_albumdetailpage_albumdetailpage",
+      "community": 27,
+      "norm_label": "albumdetailpage()"
+    },
+    {
+      "label": "CollectionsPage.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/CollectionsPage.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_collectionspage_jsx",
+      "community": 28,
+      "norm_label": "collectionspage.jsx"
+    },
+    {
+      "label": "CollectionsPage()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/CollectionsPage.jsx",
+      "source_location": "L7",
+      "id": "dashboard_collectionspage_collectionspage",
+      "community": 28,
+      "norm_label": "collectionspage()"
+    },
+    {
+      "label": "DashboardLayout.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/DashboardLayout.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_dashboardlayout_jsx",
+      "community": 29,
+      "norm_label": "dashboardlayout.jsx"
+    },
+    {
+      "label": "DashboardLayout()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/DashboardLayout.jsx",
+      "source_location": "L4",
+      "id": "dashboard_dashboardlayout_dashboardlayout",
+      "community": 29,
+      "norm_label": "dashboardlayout()"
+    },
+    {
+      "label": "DeveloperPage.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/DeveloperPage.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_developerpage_jsx",
+      "community": 30,
+      "norm_label": "developerpage.jsx"
+    },
+    {
+      "label": "DeveloperPage()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/DeveloperPage.jsx",
+      "source_location": "L7",
+      "id": "dashboard_developerpage_developerpage",
+      "community": 30,
+      "norm_label": "developerpage()"
+    },
+    {
+      "label": "SettingsPage.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/SettingsPage.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_settingspage_jsx",
+      "community": 31,
+      "norm_label": "settingspage.jsx"
+    },
+    {
+      "label": "SettingsPage()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/SettingsPage.jsx",
+      "source_location": "L7",
+      "id": "dashboard_settingspage_settingspage",
+      "community": 31,
+      "norm_label": "settingspage()"
+    },
+    {
+      "label": "SlideshowDetailPage.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/SlideshowDetailPage.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_slideshowdetailpage_jsx",
+      "community": 32,
+      "norm_label": "slideshowdetailpage.jsx"
+    },
+    {
+      "label": "SlideshowDetailPage()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/SlideshowDetailPage.jsx",
+      "source_location": "L4",
+      "id": "dashboard_slideshowdetailpage_slideshowdetailpage",
+      "community": 32,
+      "norm_label": "slideshowdetailpage()"
+    },
+    {
+      "label": "SlideshowsPage.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/SlideshowsPage.jsx",
+      "source_location": "L1",
+      "id": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_slideshowspage_jsx",
+      "community": 33,
+      "norm_label": "slideshowspage.jsx"
+    },
+    {
+      "label": "SlideshowsPage()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/dashboard/SlideshowsPage.jsx",
+      "source_location": "L3",
+      "id": "dashboard_slideshowspage_slideshowspage",
+      "community": 33,
+      "norm_label": "slideshowspage()"
+    },
+    {
       "label": "server.py",
       "file_type": "code",
       "source_file": "mcp_server/server.py",
@@ -394,7 +979,7 @@
       "label": "health()",
       "file_type": "code",
       "source_file": "mcp_server/server.py",
-      "source_location": "L21",
+      "source_location": "L25",
       "id": "mcp_server_server_health",
       "community": 0,
       "norm_label": "health()"
@@ -403,10 +988,37 @@
       "label": "search()",
       "file_type": "code",
       "source_file": "mcp_server/server.py",
-      "source_location": "L26",
+      "source_location": "L30",
       "id": "mcp_server_server_search",
       "community": 0,
       "norm_label": "search()"
+    },
+    {
+      "label": "RenderRequest",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L46",
+      "id": "mcp_server_server_renderrequest",
+      "community": 0,
+      "norm_label": "renderrequest"
+    },
+    {
+      "label": "BaseModel",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "basemodel",
+      "community": 0,
+      "norm_label": "basemodel"
+    },
+    {
+      "label": "render()",
+      "file_type": "code",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L52",
+      "id": "mcp_server_server_render",
+      "community": 0,
+      "norm_label": "render()"
     },
     {
       "label": "pinterest.py",
@@ -414,7 +1026,7 @@
       "source_file": "mcp_server/_lib/pinterest.py",
       "source_location": "L1",
       "id": "mcp_server_lib_pinterest_py",
-      "community": 6,
+      "community": 34,
       "norm_label": "pinterest.py"
     },
     {
@@ -423,7 +1035,7 @@
       "source_file": "mcp_server/_lib/pinterest.py",
       "source_location": "L24",
       "id": "lib_pinterest_proxy_dict",
-      "community": 6,
+      "community": 34,
       "norm_label": "_proxy_dict()"
     },
     {
@@ -432,7 +1044,7 @@
       "source_file": "mcp_server/_lib/pinterest.py",
       "source_location": "L30",
       "id": "lib_pinterest_search",
-      "community": 6,
+      "community": 34,
       "norm_label": "search()"
     },
     {
@@ -441,566 +1053,296 @@
       "source_file": "mcp_server/_lib/__init__.py",
       "source_location": "L1",
       "id": "mcp_server_lib_init_py",
-      "community": 44,
+      "community": 46,
       "norm_label": "__init__.py"
+    },
+    {
+      "label": "vite.config.js",
+      "file_type": "code",
+      "source_file": "vite.config.js",
+      "source_location": "L1",
+      "community": 47,
+      "norm_label": "vite.config.js",
+      "id": "vite_config_js"
     },
     {
       "label": "App.jsx",
       "file_type": "code",
       "source_file": "src/App.jsx",
       "source_location": "L1",
-      "id": "src_app_jsx",
-      "community": 12,
-      "norm_label": "app.jsx"
-    },
-    {
-      "label": "App()",
-      "file_type": "code",
-      "source_file": "src/App.jsx",
-      "source_location": "L15",
-      "id": "src_app_app",
-      "community": 12,
-      "norm_label": "app()"
+      "community": 7,
+      "norm_label": "app.jsx",
+      "id": "src_app_jsx"
     },
     {
       "label": "main.jsx",
       "file_type": "code",
       "source_file": "src/main.jsx",
       "source_location": "L1",
-      "id": "src_main_jsx",
-      "community": 45,
-      "norm_label": "main.jsx"
+      "community": 48,
+      "norm_label": "main.jsx",
+      "id": "src_main_jsx"
     },
     {
       "label": "Banner.jsx",
       "file_type": "code",
       "source_file": "src/components/Banner.jsx",
       "source_location": "L1",
-      "id": "src_components_banner_jsx",
-      "community": 13,
-      "norm_label": "banner.jsx"
-    },
-    {
-      "label": "Banner()",
-      "file_type": "code",
-      "source_file": "src/components/Banner.jsx",
-      "source_location": "L1",
-      "id": "components_banner_banner",
-      "community": 13,
-      "norm_label": "banner()"
+      "community": 8,
+      "norm_label": "banner.jsx",
+      "id": "src_components_banner_jsx"
     },
     {
       "label": "CTAStrip.jsx",
       "file_type": "code",
       "source_file": "src/components/CTAStrip.jsx",
       "source_location": "L1",
-      "id": "src_components_ctastrip_jsx",
-      "community": 14,
-      "norm_label": "ctastrip.jsx"
-    },
-    {
-      "label": "CTAStrip()",
-      "file_type": "code",
-      "source_file": "src/components/CTAStrip.jsx",
-      "source_location": "L1",
-      "id": "components_ctastrip_ctastrip",
-      "community": 14,
-      "norm_label": "ctastrip()"
+      "community": 9,
+      "norm_label": "ctastrip.jsx",
+      "id": "src_components_ctastrip_jsx"
     },
     {
       "label": "FAQ.jsx",
       "file_type": "code",
       "source_file": "src/components/FAQ.jsx",
       "source_location": "L1",
-      "id": "src_components_faq_jsx",
-      "community": 15,
-      "norm_label": "faq.jsx"
-    },
-    {
-      "label": "FAQ()",
-      "file_type": "code",
-      "source_file": "src/components/FAQ.jsx",
-      "source_location": "L24",
-      "id": "components_faq_faq",
-      "community": 15,
-      "norm_label": "faq()"
+      "community": 10,
+      "norm_label": "faq.jsx",
+      "id": "src_components_faq_jsx"
     },
     {
       "label": "Features.jsx",
       "file_type": "code",
       "source_file": "src/components/Features.jsx",
       "source_location": "L1",
-      "id": "src_components_features_jsx",
-      "community": 16,
-      "norm_label": "features.jsx"
-    },
-    {
-      "label": "Features()",
-      "file_type": "code",
-      "source_file": "src/components/Features.jsx",
-      "source_location": "L34",
-      "id": "components_features_features",
-      "community": 16,
-      "norm_label": "features()"
+      "community": 11,
+      "norm_label": "features.jsx",
+      "id": "src_components_features_jsx"
     },
     {
       "label": "Footer.jsx",
       "file_type": "code",
       "source_file": "src/components/Footer.jsx",
       "source_location": "L1",
-      "id": "src_components_footer_jsx",
-      "community": 17,
-      "norm_label": "footer.jsx"
-    },
-    {
-      "label": "Footer()",
-      "file_type": "code",
-      "source_file": "src/components/Footer.jsx",
-      "source_location": "L3",
-      "id": "components_footer_footer",
-      "community": 17,
-      "norm_label": "footer()"
+      "community": 12,
+      "norm_label": "footer.jsx",
+      "id": "src_components_footer_jsx"
     },
     {
       "label": "Hero.jsx",
       "file_type": "code",
       "source_file": "src/components/Hero.jsx",
       "source_location": "L1",
-      "id": "src_components_hero_jsx",
-      "community": 7,
-      "norm_label": "hero.jsx"
-    },
-    {
-      "label": "Phone()",
-      "file_type": "code",
-      "source_file": "src/components/Hero.jsx",
-      "source_location": "L9",
-      "id": "components_hero_phone",
-      "community": 7,
-      "norm_label": "phone()"
-    },
-    {
-      "label": "Hero()",
-      "file_type": "code",
-      "source_file": "src/components/Hero.jsx",
-      "source_location": "L35",
-      "id": "components_hero_hero",
-      "community": 7,
-      "norm_label": "hero()"
+      "community": 4,
+      "norm_label": "hero.jsx",
+      "id": "src_components_hero_jsx"
     },
     {
       "label": "HowItWorks.jsx",
       "file_type": "code",
       "source_file": "src/components/HowItWorks.jsx",
       "source_location": "L1",
-      "id": "src_components_howitworks_jsx",
-      "community": 18,
-      "norm_label": "howitworks.jsx"
-    },
-    {
-      "label": "HowItWorks()",
-      "file_type": "code",
-      "source_file": "src/components/HowItWorks.jsx",
-      "source_location": "L7",
-      "id": "components_howitworks_howitworks",
-      "community": 18,
-      "norm_label": "howitworks()"
+      "community": 13,
+      "norm_label": "howitworks.jsx",
+      "id": "src_components_howitworks_jsx"
     },
     {
       "label": "Navbar.jsx",
       "file_type": "code",
       "source_file": "src/components/Navbar.jsx",
       "source_location": "L1",
-      "id": "src_components_navbar_jsx",
-      "community": 19,
-      "norm_label": "navbar.jsx"
-    },
-    {
-      "label": "Navbar()",
-      "file_type": "code",
-      "source_file": "src/components/Navbar.jsx",
-      "source_location": "L4",
-      "id": "components_navbar_navbar",
-      "community": 19,
-      "norm_label": "navbar()"
+      "community": 14,
+      "norm_label": "navbar.jsx",
+      "id": "src_components_navbar_jsx"
     },
     {
       "label": "Pricing.jsx",
       "file_type": "code",
       "source_file": "src/components/Pricing.jsx",
       "source_location": "L1",
-      "id": "src_components_pricing_jsx",
-      "community": 8,
-      "norm_label": "pricing.jsx"
-    },
-    {
-      "label": "Check()",
-      "file_type": "code",
-      "source_file": "src/components/Pricing.jsx",
-      "source_location": "L1",
-      "id": "components_pricing_check",
-      "community": 8,
-      "norm_label": "check()"
-    },
-    {
-      "label": "Pricing()",
-      "file_type": "code",
-      "source_file": "src/components/Pricing.jsx",
-      "source_location": "L34",
-      "id": "components_pricing_pricing",
-      "community": 8,
-      "norm_label": "pricing()"
+      "community": 5,
+      "norm_label": "pricing.jsx",
+      "id": "src_components_pricing_jsx"
     },
     {
       "label": "ProtectedRoute.jsx",
       "file_type": "code",
       "source_file": "src/components/ProtectedRoute.jsx",
       "source_location": "L1",
-      "id": "src_components_protectedroute_jsx",
-      "community": 20,
-      "norm_label": "protectedroute.jsx"
-    },
-    {
-      "label": "ProtectedRoute()",
-      "file_type": "code",
-      "source_file": "src/components/ProtectedRoute.jsx",
-      "source_location": "L4",
-      "id": "components_protectedroute_protectedroute",
-      "community": 20,
-      "norm_label": "protectedroute()"
+      "community": 15,
+      "norm_label": "protectedroute.jsx",
+      "id": "src_components_protectedroute_jsx"
     },
     {
       "label": "ApiKeysCard.jsx",
       "file_type": "code",
       "source_file": "src/components/dashboard/ApiKeysCard.jsx",
       "source_location": "L1",
-      "id": "src_components_dashboard_apikeyscard_jsx",
-      "community": 21,
-      "norm_label": "apikeyscard.jsx"
-    },
-    {
-      "label": "ApiKeysCard()",
-      "file_type": "code",
-      "source_file": "src/components/dashboard/ApiKeysCard.jsx",
-      "source_location": "L4",
-      "id": "dashboard_apikeyscard_apikeyscard",
-      "community": 21,
-      "norm_label": "apikeyscard()"
+      "community": 16,
+      "norm_label": "apikeyscard.jsx",
+      "id": "src_components_dashboard_apikeyscard_jsx"
     },
     {
       "label": "CreateAlbumModal.jsx",
       "file_type": "code",
       "source_file": "src/components/dashboard/CreateAlbumModal.jsx",
       "source_location": "L1",
-      "id": "src_components_dashboard_createalbummodal_jsx",
-      "community": 22,
-      "norm_label": "createalbummodal.jsx"
-    },
-    {
-      "label": "CreateAlbumModal()",
-      "file_type": "code",
-      "source_file": "src/components/dashboard/CreateAlbumModal.jsx",
-      "source_location": "L4",
-      "id": "dashboard_createalbummodal_createalbummodal",
-      "community": 22,
-      "norm_label": "createalbummodal()"
+      "community": 17,
+      "norm_label": "createalbummodal.jsx",
+      "id": "src_components_dashboard_createalbummodal_jsx"
     },
     {
       "label": "EmptyState.jsx",
       "file_type": "code",
       "source_file": "src/components/dashboard/EmptyState.jsx",
       "source_location": "L1",
-      "id": "src_components_dashboard_emptystate_jsx",
-      "community": 23,
-      "norm_label": "emptystate.jsx"
-    },
-    {
-      "label": "EmptyState()",
-      "file_type": "code",
-      "source_file": "src/components/dashboard/EmptyState.jsx",
-      "source_location": "L1",
-      "id": "dashboard_emptystate_emptystate",
-      "community": 23,
-      "norm_label": "emptystate()"
+      "community": 18,
+      "norm_label": "emptystate.jsx",
+      "id": "src_components_dashboard_emptystate_jsx"
     },
     {
       "label": "PlanBadge.jsx",
       "file_type": "code",
       "source_file": "src/components/dashboard/PlanBadge.jsx",
       "source_location": "L1",
-      "id": "src_components_dashboard_planbadge_jsx",
-      "community": 24,
-      "norm_label": "planbadge.jsx"
-    },
-    {
-      "label": "PlanBadge()",
-      "file_type": "code",
-      "source_file": "src/components/dashboard/PlanBadge.jsx",
-      "source_location": "L1",
-      "id": "dashboard_planbadge_planbadge",
-      "community": 24,
-      "norm_label": "planbadge()"
+      "community": 19,
+      "norm_label": "planbadge.jsx",
+      "id": "src_components_dashboard_planbadge_jsx"
     },
     {
       "label": "Sidebar.jsx",
       "file_type": "code",
       "source_file": "src/components/dashboard/Sidebar.jsx",
       "source_location": "L1",
-      "id": "src_components_dashboard_sidebar_jsx",
-      "community": 25,
-      "norm_label": "sidebar.jsx"
-    },
-    {
-      "label": "Sidebar()",
-      "file_type": "code",
-      "source_file": "src/components/dashboard/Sidebar.jsx",
-      "source_location": "L48",
-      "id": "dashboard_sidebar_sidebar",
-      "community": 25,
-      "norm_label": "sidebar()"
+      "community": 20,
+      "norm_label": "sidebar.jsx",
+      "id": "src_components_dashboard_sidebar_jsx"
     },
     {
       "label": "TikTokConnectCard.jsx",
       "file_type": "code",
       "source_file": "src/components/dashboard/TikTokConnectCard.jsx",
       "source_location": "L1",
-      "id": "src_components_dashboard_tiktokconnectcard_jsx",
-      "community": 26,
-      "norm_label": "tiktokconnectcard.jsx"
-    },
-    {
-      "label": "TikTokConnectCard()",
-      "file_type": "code",
-      "source_file": "src/components/dashboard/TikTokConnectCard.jsx",
-      "source_location": "L1",
-      "id": "dashboard_tiktokconnectcard_tiktokconnectcard",
-      "community": 26,
-      "norm_label": "tiktokconnectcard()"
+      "community": 21,
+      "norm_label": "tiktokconnectcard.jsx",
+      "id": "src_components_dashboard_tiktokconnectcard_jsx"
     },
     {
       "label": "api.js",
       "file_type": "code",
       "source_file": "src/lib/api.js",
       "source_location": "L1",
-      "id": "src_lib_api_js",
-      "community": 27,
-      "norm_label": "api.js"
-    },
-    {
-      "label": "request()",
-      "file_type": "code",
-      "source_file": "src/lib/api.js",
-      "source_location": "L3",
-      "id": "lib_api_request",
-      "community": 27,
-      "norm_label": "request()"
+      "community": 22,
+      "norm_label": "api.js",
+      "id": "src_lib_api_js"
     },
     {
       "label": "auth-client.js",
       "file_type": "code",
       "source_file": "src/lib/auth-client.js",
       "source_location": "L1",
-      "id": "src_lib_auth_client_js",
-      "community": 46,
-      "norm_label": "auth-client.js"
+      "community": 49,
+      "norm_label": "auth-client.js",
+      "id": "src_lib_auth_client_js"
     },
     {
       "label": "Home.jsx",
       "file_type": "code",
       "source_file": "src/pages/Home.jsx",
       "source_location": "L1",
-      "id": "src_pages_home_jsx",
-      "community": 28,
-      "norm_label": "home.jsx"
-    },
-    {
-      "label": "Home()",
-      "file_type": "code",
-      "source_file": "src/pages/Home.jsx",
-      "source_location": "L11",
-      "id": "pages_home_home",
-      "community": 28,
-      "norm_label": "home()"
+      "community": 23,
+      "norm_label": "home.jsx",
+      "id": "src_pages_home_jsx"
     },
     {
       "label": "Login.jsx",
       "file_type": "code",
       "source_file": "src/pages/Login.jsx",
       "source_location": "L1",
-      "id": "src_pages_login_jsx",
-      "community": 29,
-      "norm_label": "login.jsx"
-    },
-    {
-      "label": "Login()",
-      "file_type": "code",
-      "source_file": "src/pages/Login.jsx",
-      "source_location": "L5",
-      "id": "pages_login_login",
-      "community": 29,
-      "norm_label": "login()"
+      "community": 24,
+      "norm_label": "login.jsx",
+      "id": "src_pages_login_jsx"
     },
     {
       "label": "Privacy.jsx",
       "file_type": "code",
       "source_file": "src/pages/Privacy.jsx",
       "source_location": "L1",
-      "id": "src_pages_privacy_jsx",
-      "community": 30,
-      "norm_label": "privacy.jsx"
-    },
-    {
-      "label": "Privacy()",
-      "file_type": "code",
-      "source_file": "src/pages/Privacy.jsx",
-      "source_location": "L5",
-      "id": "pages_privacy_privacy",
-      "community": 30,
-      "norm_label": "privacy()"
+      "community": 25,
+      "norm_label": "privacy.jsx",
+      "id": "src_pages_privacy_jsx"
     },
     {
       "label": "Signup.jsx",
       "file_type": "code",
       "source_file": "src/pages/Signup.jsx",
       "source_location": "L1",
-      "id": "src_pages_signup_jsx",
-      "community": 31,
-      "norm_label": "signup.jsx"
-    },
-    {
-      "label": "Signup()",
-      "file_type": "code",
-      "source_file": "src/pages/Signup.jsx",
-      "source_location": "L4",
-      "id": "pages_signup_signup",
-      "community": 31,
-      "norm_label": "signup()"
+      "community": 26,
+      "norm_label": "signup.jsx",
+      "id": "src_pages_signup_jsx"
     },
     {
       "label": "AlbumDetailPage.jsx",
       "file_type": "code",
       "source_file": "src/pages/dashboard/AlbumDetailPage.jsx",
       "source_location": "L1",
-      "id": "src_pages_dashboard_albumdetailpage_jsx",
-      "community": 32,
-      "norm_label": "albumdetailpage.jsx"
-    },
-    {
-      "label": "AlbumDetailPage()",
-      "file_type": "code",
-      "source_file": "src/pages/dashboard/AlbumDetailPage.jsx",
-      "source_location": "L8",
-      "id": "dashboard_albumdetailpage_albumdetailpage",
-      "community": 32,
-      "norm_label": "albumdetailpage()"
+      "community": 27,
+      "norm_label": "albumdetailpage.jsx",
+      "id": "src_pages_dashboard_albumdetailpage_jsx"
     },
     {
       "label": "CollectionsPage.jsx",
       "file_type": "code",
       "source_file": "src/pages/dashboard/CollectionsPage.jsx",
       "source_location": "L1",
-      "id": "src_pages_dashboard_collectionspage_jsx",
-      "community": 33,
-      "norm_label": "collectionspage.jsx"
-    },
-    {
-      "label": "CollectionsPage()",
-      "file_type": "code",
-      "source_file": "src/pages/dashboard/CollectionsPage.jsx",
-      "source_location": "L7",
-      "id": "dashboard_collectionspage_collectionspage",
-      "community": 33,
-      "norm_label": "collectionspage()"
+      "community": 28,
+      "norm_label": "collectionspage.jsx",
+      "id": "src_pages_dashboard_collectionspage_jsx"
     },
     {
       "label": "DashboardLayout.jsx",
       "file_type": "code",
       "source_file": "src/pages/dashboard/DashboardLayout.jsx",
       "source_location": "L1",
-      "id": "src_pages_dashboard_dashboardlayout_jsx",
-      "community": 34,
-      "norm_label": "dashboardlayout.jsx"
-    },
-    {
-      "label": "DashboardLayout()",
-      "file_type": "code",
-      "source_file": "src/pages/dashboard/DashboardLayout.jsx",
-      "source_location": "L4",
-      "id": "dashboard_dashboardlayout_dashboardlayout",
-      "community": 34,
-      "norm_label": "dashboardlayout()"
+      "community": 29,
+      "norm_label": "dashboardlayout.jsx",
+      "id": "src_pages_dashboard_dashboardlayout_jsx"
     },
     {
       "label": "DeveloperPage.jsx",
       "file_type": "code",
       "source_file": "src/pages/dashboard/DeveloperPage.jsx",
       "source_location": "L1",
-      "id": "src_pages_dashboard_developerpage_jsx",
-      "community": 35,
-      "norm_label": "developerpage.jsx"
-    },
-    {
-      "label": "DeveloperPage()",
-      "file_type": "code",
-      "source_file": "src/pages/dashboard/DeveloperPage.jsx",
-      "source_location": "L7",
-      "id": "dashboard_developerpage_developerpage",
-      "community": 35,
-      "norm_label": "developerpage()"
+      "community": 30,
+      "norm_label": "developerpage.jsx",
+      "id": "src_pages_dashboard_developerpage_jsx"
     },
     {
       "label": "SettingsPage.jsx",
       "file_type": "code",
       "source_file": "src/pages/dashboard/SettingsPage.jsx",
       "source_location": "L1",
-      "id": "src_pages_dashboard_settingspage_jsx",
-      "community": 36,
-      "norm_label": "settingspage.jsx"
-    },
-    {
-      "label": "SettingsPage()",
-      "file_type": "code",
-      "source_file": "src/pages/dashboard/SettingsPage.jsx",
-      "source_location": "L7",
-      "id": "dashboard_settingspage_settingspage",
-      "community": 36,
-      "norm_label": "settingspage()"
+      "community": 31,
+      "norm_label": "settingspage.jsx",
+      "id": "src_pages_dashboard_settingspage_jsx"
     },
     {
       "label": "SlideshowDetailPage.jsx",
       "file_type": "code",
       "source_file": "src/pages/dashboard/SlideshowDetailPage.jsx",
       "source_location": "L1",
-      "id": "src_pages_dashboard_slideshowdetailpage_jsx",
-      "community": 37,
-      "norm_label": "slideshowdetailpage.jsx"
-    },
-    {
-      "label": "SlideshowDetailPage()",
-      "file_type": "code",
-      "source_file": "src/pages/dashboard/SlideshowDetailPage.jsx",
-      "source_location": "L4",
-      "id": "dashboard_slideshowdetailpage_slideshowdetailpage",
-      "community": 37,
-      "norm_label": "slideshowdetailpage()"
+      "community": 32,
+      "norm_label": "slideshowdetailpage.jsx",
+      "id": "src_pages_dashboard_slideshowdetailpage_jsx"
     },
     {
       "label": "SlideshowsPage.jsx",
       "file_type": "code",
       "source_file": "src/pages/dashboard/SlideshowsPage.jsx",
       "source_location": "L1",
-      "id": "src_pages_dashboard_slideshowspage_jsx",
-      "community": 38,
-      "norm_label": "slideshowspage.jsx"
-    },
-    {
-      "label": "SlideshowsPage()",
-      "file_type": "code",
-      "source_file": "src/pages/dashboard/SlideshowsPage.jsx",
-      "source_location": "L3",
-      "id": "dashboard_slideshowspage_slideshowspage",
-      "community": 38,
-      "norm_label": "slideshowspage()"
+      "community": 33,
+      "norm_label": "slideshowspage.jsx",
+      "id": "src_pages_dashboard_slideshowspage_jsx"
     },
     {
       "label": "_uid()",
@@ -1232,7 +1574,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/storage.py",
       "source_location": "L1",
-      "community": 9,
+      "community": 35,
       "norm_label": "storage.py",
       "id": "mcp_server_lib_storage_py"
     },
@@ -1241,7 +1583,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/storage.py",
       "source_location": "L10",
-      "community": 9,
+      "community": 35,
       "norm_label": "upload_bytes()",
       "id": "lib_storage_upload_bytes"
     },
@@ -1250,7 +1592,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/storage.py",
       "source_location": "L26",
-      "community": 9,
+      "community": 35,
       "norm_label": "sign_view()",
       "id": "lib_storage_sign_view"
     },
@@ -1452,6 +1794,17 @@
       "target": "lib_storage_signview"
     },
     {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "api/albums.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "api_albums_js",
+      "target": "lib_storage_signviewbatch",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "api/albums.js",
@@ -1471,6 +1824,17 @@
       "weight": 1.0,
       "source": "api_albums_handler",
       "target": "lib_auth_getsessionuser"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "api/albums.js",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "api_albums_handler",
+      "target": "lib_storage_signviewbatch"
     },
     {
       "relation": "calls",
@@ -1544,9 +1908,9 @@
       "source_file": "api/mcp.js",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_mcp_js",
-      "target": "lib_storage_bucket",
-      "confidence_score": 1.0
+      "target": "lib_storage_bucket"
     },
     {
       "relation": "imports",
@@ -1566,9 +1930,9 @@
       "source_file": "api/mcp.js",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_mcp_js",
-      "target": "lib_storage_storageready",
-      "confidence_score": 1.0
+      "target": "lib_storage_storageready"
     },
     {
       "relation": "contains",
@@ -2318,6 +2682,16 @@
       "target": "lib_storage_signview"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/_lib/storage.js",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "api_lib_storage_js",
+      "target": "lib_storage_signviewbatch",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -2342,6 +2716,636 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "frontend_src_app_jsx",
+      "target": "src_app_app",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_jsx",
+      "target": "src_app_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/Banner.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "frontend_src_components_banner_jsx",
+      "target": "components_banner_banner",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Banner.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_banner_jsx",
+      "target": "components_banner_banner"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/CTAStrip.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "frontend_src_components_ctastrip_jsx",
+      "target": "components_ctastrip_ctastrip",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CTAStrip.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_ctastrip_jsx",
+      "target": "components_ctastrip_ctastrip"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/FAQ.jsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "frontend_src_components_faq_jsx",
+      "target": "components_faq_faq",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/FAQ.jsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_faq_jsx",
+      "target": "components_faq_faq"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/Features.jsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "frontend_src_components_features_jsx",
+      "target": "components_features_features",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Features.jsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_features_jsx",
+      "target": "components_features_features"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/Footer.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "frontend_src_components_footer_jsx",
+      "target": "components_footer_footer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_footer_jsx",
+      "target": "components_footer_footer"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/Hero.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "frontend_src_components_hero_jsx",
+      "target": "components_hero_phone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/Hero.jsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "frontend_src_components_hero_jsx",
+      "target": "components_hero_hero",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Hero.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_hero_jsx",
+      "target": "components_hero_phone"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Hero.jsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_hero_jsx",
+      "target": "components_hero_hero"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/HowItWorks.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "frontend_src_components_howitworks_jsx",
+      "target": "components_howitworks_howitworks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/HowItWorks.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_howitworks_jsx",
+      "target": "components_howitworks_howitworks"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/Navbar.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_components_navbar_jsx",
+      "target": "components_navbar_navbar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_navbar_jsx",
+      "target": "components_navbar_navbar"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/Pricing.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "frontend_src_components_pricing_jsx",
+      "target": "components_pricing_check",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/Pricing.jsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "frontend_src_components_pricing_jsx",
+      "target": "components_pricing_pricing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Pricing.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_pricing_jsx",
+      "target": "components_pricing_check"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Pricing.jsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_pricing_jsx",
+      "target": "components_pricing_pricing"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/ProtectedRoute.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_components_protectedroute_jsx",
+      "target": "components_protectedroute_protectedroute",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProtectedRoute.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_protectedroute_jsx",
+      "target": "components_protectedroute_protectedroute"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/dashboard/ApiKeysCard.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_apikeyscard_jsx",
+      "target": "dashboard_apikeyscard_apikeyscard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/ApiKeysCard.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_apikeyscard_jsx",
+      "target": "dashboard_apikeyscard_apikeyscard"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/dashboard/CreateAlbumModal.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_createalbummodal_jsx",
+      "target": "dashboard_createalbummodal_createalbummodal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/CreateAlbumModal.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_createalbummodal_jsx",
+      "target": "dashboard_createalbummodal_createalbummodal"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/dashboard/EmptyState.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_emptystate_jsx",
+      "target": "dashboard_emptystate_emptystate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/EmptyState.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_emptystate_jsx",
+      "target": "dashboard_emptystate_emptystate"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/dashboard/PlanBadge.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_planbadge_jsx",
+      "target": "dashboard_planbadge_planbadge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/PlanBadge.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_planbadge_jsx",
+      "target": "dashboard_planbadge_planbadge"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/dashboard/Sidebar.jsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_sidebar_jsx",
+      "target": "dashboard_sidebar_sidebar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/Sidebar.jsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_sidebar_jsx",
+      "target": "dashboard_sidebar_sidebar"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/dashboard/TikTokConnectCard.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_tiktokconnectcard_jsx",
+      "target": "dashboard_tiktokconnectcard_tiktokconnectcard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/dashboard/TikTokConnectCard.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_dashboard_tiktokconnectcard_jsx",
+      "target": "dashboard_tiktokconnectcard_tiktokconnectcard"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/lib/api.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_lib_api_js",
+      "target": "lib_api_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_lib_api_js",
+      "target": "lib_api_request"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Home.jsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "frontend_src_pages_home_jsx",
+      "target": "pages_home_home",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Home.jsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_home_jsx",
+      "target": "pages_home_home"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Login.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_pages_login_jsx",
+      "target": "pages_login_login",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Login.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_login_jsx",
+      "target": "pages_login_login"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Privacy.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "frontend_src_pages_privacy_jsx",
+      "target": "pages_privacy_privacy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Privacy.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_privacy_jsx",
+      "target": "pages_privacy_privacy"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Signup.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "frontend_src_pages_signup_jsx",
+      "target": "pages_signup_signup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Signup.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_signup_jsx",
+      "target": "pages_signup_signup"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Terms.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "frontend_src_pages_terms_jsx",
+      "target": "pages_terms_terms",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/dashboard/AlbumDetailPage.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_albumdetailpage_jsx",
+      "target": "dashboard_albumdetailpage_albumdetailpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/AlbumDetailPage.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_albumdetailpage_jsx",
+      "target": "dashboard_albumdetailpage_albumdetailpage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/dashboard/CollectionsPage.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_collectionspage_jsx",
+      "target": "dashboard_collectionspage_collectionspage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/CollectionsPage.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_collectionspage_jsx",
+      "target": "dashboard_collectionspage_collectionspage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/dashboard/DashboardLayout.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_dashboardlayout_jsx",
+      "target": "dashboard_dashboardlayout_dashboardlayout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/DashboardLayout.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_dashboardlayout_jsx",
+      "target": "dashboard_dashboardlayout_dashboardlayout"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/dashboard/DeveloperPage.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_developerpage_jsx",
+      "target": "dashboard_developerpage_developerpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/DeveloperPage.jsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_developerpage_jsx",
+      "target": "dashboard_developerpage_developerpage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/dashboard/SettingsPage.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_settingspage_jsx",
+      "target": "dashboard_settingspage_settingspage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/SettingsPage.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_settingspage_jsx",
+      "target": "dashboard_settingspage_settingspage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/dashboard/SlideshowDetailPage.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_slideshowdetailpage_jsx",
+      "target": "dashboard_slideshowdetailpage_slideshowdetailpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/SlideshowDetailPage.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_slideshowdetailpage_jsx",
+      "target": "dashboard_slideshowdetailpage_slideshowdetailpage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/dashboard/SlideshowsPage.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_slideshowspage_jsx",
+      "target": "dashboard_slideshowspage_slideshowspage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/dashboard/SlideshowsPage.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_slideshowspage_jsx",
+      "target": "dashboard_slideshowspage_slideshowspage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "mcp_server/server.py",
       "source_location": "L21",
       "weight": 1.0,
@@ -2358,6 +3362,26 @@
       "confidence_score": 1.0,
       "source": "mcp_server_server_py",
       "target": "mcp_server_server_search"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "mcp_server_server_py",
+      "target": "mcp_server_server_renderrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "mcp_server_server_py",
+      "target": "mcp_server_server_render",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -2440,6 +3464,16 @@
       "target": "mcp_server_server_add_album_images"
     },
     {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp_server/server.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "mcp_server_server_renderrequest",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "mcp_server/_lib/pinterest.py",
@@ -2469,316 +3503,6 @@
       "confidence_score": 1.0,
       "source": "lib_pinterest_search",
       "target": "lib_pinterest_proxy_dict"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/App.jsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_app_jsx",
-      "target": "src_app_app"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Banner.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_banner_jsx",
-      "target": "components_banner_banner"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/CTAStrip.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_ctastrip_jsx",
-      "target": "components_ctastrip_ctastrip"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/FAQ.jsx",
-      "source_location": "L24",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_faq_jsx",
-      "target": "components_faq_faq"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Features.jsx",
-      "source_location": "L34",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_features_jsx",
-      "target": "components_features_features"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Footer.jsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_footer_jsx",
-      "target": "components_footer_footer"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Hero.jsx",
-      "source_location": "L9",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_hero_jsx",
-      "target": "components_hero_phone"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Hero.jsx",
-      "source_location": "L35",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_hero_jsx",
-      "target": "components_hero_hero"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/HowItWorks.jsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_howitworks_jsx",
-      "target": "components_howitworks_howitworks"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Navbar.jsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_navbar_jsx",
-      "target": "components_navbar_navbar"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Pricing.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_pricing_jsx",
-      "target": "components_pricing_check"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Pricing.jsx",
-      "source_location": "L34",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_pricing_jsx",
-      "target": "components_pricing_pricing"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/ProtectedRoute.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_protectedroute_jsx",
-      "target": "components_protectedroute_protectedroute"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/ApiKeysCard.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_apikeyscard_jsx",
-      "target": "dashboard_apikeyscard_apikeyscard"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/CreateAlbumModal.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_createalbummodal_jsx",
-      "target": "dashboard_createalbummodal_createalbummodal"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/EmptyState.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_emptystate_jsx",
-      "target": "dashboard_emptystate_emptystate"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/PlanBadge.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_planbadge_jsx",
-      "target": "dashboard_planbadge_planbadge"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/Sidebar.jsx",
-      "source_location": "L48",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_sidebar_jsx",
-      "target": "dashboard_sidebar_sidebar"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/dashboard/TikTokConnectCard.jsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_components_dashboard_tiktokconnectcard_jsx",
-      "target": "dashboard_tiktokconnectcard_tiktokconnectcard"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/lib/api.js",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_lib_api_js",
-      "target": "lib_api_request"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/Home.jsx",
-      "source_location": "L11",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_home_jsx",
-      "target": "pages_home_home"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/Login.jsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_login_jsx",
-      "target": "pages_login_login"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/Privacy.jsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_privacy_jsx",
-      "target": "pages_privacy_privacy"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/Signup.jsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_signup_jsx",
-      "target": "pages_signup_signup"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/AlbumDetailPage.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_albumdetailpage_jsx",
-      "target": "dashboard_albumdetailpage_albumdetailpage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/CollectionsPage.jsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_collectionspage_jsx",
-      "target": "dashboard_collectionspage_collectionspage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/DashboardLayout.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_dashboardlayout_jsx",
-      "target": "dashboard_dashboardlayout_dashboardlayout"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/DeveloperPage.jsx",
-      "source_location": "L13",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_developerpage_jsx",
-      "target": "dashboard_developerpage_developerpage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/SettingsPage.jsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_settingspage_jsx",
-      "target": "dashboard_settingspage_settingspage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/SlideshowDetailPage.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_slideshowdetailpage_jsx",
-      "target": "dashboard_slideshowdetailpage_slideshowdetailpage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/pages/dashboard/SlideshowsPage.jsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_pages_dashboard_slideshowspage_jsx",
-      "target": "dashboard_slideshowspage_slideshowspage"
     },
     {
       "relation": "calls",
@@ -3214,5 +3938,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "2bae804aa972b023e3582b2fa09a79e924972064"
+  "built_at_commit": "69ce3f90b579d91724889e7236214b76cee29012"
 }
