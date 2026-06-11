@@ -9,6 +9,8 @@ import Onboarding from './pages/Onboarding'
 import DashboardLayout from './pages/dashboard/DashboardLayout'
 import CollectionsPage from './pages/dashboard/CollectionsPage'
 import AlbumDetailPage from './pages/dashboard/AlbumDetailPage'
+import ScriptsPage from './pages/dashboard/ScriptsPage'
+import ScriptCollectionDetailPage from './pages/dashboard/ScriptCollectionDetailPage'
 import SlideshowsPage from './pages/dashboard/SlideshowsPage'
 import SlideshowDetailPage from './pages/dashboard/SlideshowDetailPage'
 import SettingsPage from './pages/dashboard/SettingsPage'
@@ -32,6 +34,8 @@ export default function App() {
           <Route index element={<Navigate to="collections" replace />} />
           <Route path="collections" element={<CollectionsPage />} />
           <Route path="collections/:albumId" element={<AlbumDetailPage />} />
+          <Route path="scripts" element={<ScriptsPage />} />
+          <Route path="scripts/:collectionId" element={<ScriptCollectionDetailPage />} />
           <Route path="slideshows" element={<SlideshowsPage />} />
           <Route path="slideshows/:slideshowId" element={<SlideshowDetailPage />} />
           <Route path="settings" element={<SettingsPage />} />
