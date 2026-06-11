@@ -47,22 +47,6 @@
     "mtime": 1780863549.2314131,
     "hash": "5451cb78937fb4c6cc46dd57bf291727"
   },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\v1 copy\\albums.js": {
-    "mtime": 1780863549.2304146,
-    "hash": "5f1104b5bdc71e5200b95a9ce59f2a08"
-  },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\v1 copy\\me.js": {
-    "mtime": 1780863549.2314131,
-    "hash": "5451cb78937fb4c6cc46dd57bf291727"
-  },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\v1 copy\\v1\\albums.js": {
-    "mtime": 1780863549.2304146,
-    "hash": "5f1104b5bdc71e5200b95a9ce59f2a08"
-  },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\v1 copy\\v1\\me.js": {
-    "mtime": 1780863549.2314131,
-    "hash": "5451cb78937fb4c6cc46dd57bf291727"
-  },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\_lib\\apikey.js": {
     "mtime": 1780863549.2284186,
     "hash": "969a32e7adb0481a6c516aa38e843aff"
@@ -88,16 +72,16 @@
     "hash": "912fcf91dd80032498008ec4e3c87db9"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\App.jsx": {
-    "mtime": 1781193842.5124838,
-    "hash": "77adb83b7d48498fbc703514e9ba3453"
+    "mtime": 1781199984.0927753,
+    "hash": "c464775f1120ac79d1836d2f15fdec24"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\main.jsx": {
     "mtime": 1781193842.5271952,
     "hash": "1adc34596aa52f1d718a675669c988f5"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\Banner.jsx": {
-    "mtime": 1781193842.5138981,
-    "hash": "544d16d400cab36c8e78f35230c1fe97"
+    "mtime": 1781200240.1540313,
+    "hash": "819d616bb5443f49db2ab417398e7052"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\CTAStrip.jsx": {
     "mtime": 1781193842.5138981,
@@ -175,6 +159,10 @@
     "mtime": 1781193842.5291958,
     "hash": "0873371aff9c479a1fd4097901831433"
   },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\McpSetup.jsx": {
+    "mtime": 1781201283.8629246,
+    "hash": "5d9e89e96749222be1ff1de6bb670335"
+  },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\Privacy.jsx": {
     "mtime": 1781193842.5301952,
     "hash": "e860024eb9936cbb27d7b26d0b8b2f5b"
@@ -240,8 +228,8 @@
     "hash": "64cb673db416b6c954cf0d1ec581bd07"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\app_log\\progress.md": {
-    "mtime": 1781193842.5060241,
-    "hash": "0ece5d1fc197be22f4d140bc5769121b"
+    "mtime": 1781201283.8616662,
+    "hash": "ec922cdb7a17004fc340db3dd6811a48"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\docs\\dashboard-plan.md": {
     "mtime": 1780857322.3171747,
@@ -270,9 +258,5 @@
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\mcp_server\\requirements.txt": {
     "mtime": 1780950055.720175,
     "hash": "ef9b994ab42368d3b8ce91843594594c"
-  },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\IMG_1327.PNG": {
-    "mtime": 1779313949.7572076,
-    "hash": "65eea1f385bbd79b6557348f76f36eb4"
   }
 }
