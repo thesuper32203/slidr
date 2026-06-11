@@ -123,3 +123,7 @@
 ## 2026-06-11 — Redesign /mcp page to match vyral.farm/mcp
 - Files changed: frontend/src/pages/McpSetup.jsx (full rebuild), frontend/styles.css (mcp hero/section/clients/tools/band styles)
 - What changed and why: restructured /mcp into a marketing-style layout mirroring vyral.farm/mcp — hero with dual CTA, "Works with the clients you already use" chip grid, "Connect in three steps" (open connector settings → paste https://slidr.cloud/api/mcp → sign in with Google or API key), "What your agent can do" grouped tool list (verify_connection; list_albums/create_album/get_album_pictures/add_album_images; search_images; create_slideshow), and a closing CTA band. Uses Slidr's real MCP tools + dark/orange tokens. Build verified.
+
+## 2026-06-11 — Onboarding flow spec (draft)
+- Files changed: docs/onboarding-flow-spec.md (new)
+- Wrote a pages-only onboarding flow spec (7 screens) anchored on Goals/Niche, supporting both solo creators and teams. No code. Open questions on team invites, plan selection, OAuth, niche taxonomy.
