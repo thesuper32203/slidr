@@ -115,3 +115,7 @@
 ## 2026-06-11 — MCP setup page + banner link
 - Files changed: frontend/src/pages/McpSetup.jsx (new), frontend/src/App.jsx (route /mcp), frontend/src/components/Banner.jsx (Link → /mcp), frontend/styles.css (mcp page styles)
 - What changed and why: the home banner ("Automate your TikTok slideshows with AI") now links to a new /mcp page (resolves to slidr.cloud/mcp) with a 3-step guide to connect Slidr's MCP server to a coding agent: (1) get API key from /dashboard/developer, (2) add the http MCP config pointing to https://slidr.cloud/api/mcp with a Bearer token, (3) restart + verify via verify_connection. Internal react-router route, domain-agnostic. Build verified (vite build OK).
+
+## 2026-06-11 — Make entire banner clickable
+- Files changed: frontend/src/components/Banner.jsx (whole banner is now a Link to /mcp), frontend/styles.css (a.banner override: block, no underline, pointer)
+- What changed and why: previously only the banner text linked to /mcp; now clicking anywhere on the banner bar navigates to /mcp. Build verified.
