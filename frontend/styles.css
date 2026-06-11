@@ -1496,3 +1496,17 @@ img, svg { display: block; }
   .endpoint { flex-wrap: wrap; }
   .endpoint__desc { margin-left: 0; text-align: left; flex: 1 1 100%; }
 }
+
+/* MCP setup page */
+.mcp-sub { max-width: 620px; margin-top: 14px; color: var(--muted); line-height: 1.6; }
+.mcp-steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 18px; max-width: 760px; }
+.mcp-step { display: flex; gap: 18px; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,0.015); }
+.mcp-step__num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--accent); background: var(--accent-tint); border: 1px solid var(--accent-line); }
+.mcp-step__body { flex: 1; min-width: 0; }
+.mcp-step__body h2 { margin: 2px 0 8px; font-size: 18px; }
+.mcp-step__body p { margin: 0; color: var(--muted); line-height: 1.6; }
+.mcp-step__body a { color: var(--accent); }
+.mcp-step__body code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+.mcp-code { margin: 14px 0 0; padding: 16px; overflow-x: auto; border: 1px solid var(--border-2); border-radius: 10px; background: var(--bg); }
+.mcp-code code { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.55; color: var(--text); background: none; padding: 0; white-space: pre; }
+.mcp-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 64px; max-width: 760px; }
