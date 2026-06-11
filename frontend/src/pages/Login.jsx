@@ -7,6 +7,9 @@ export default function Login() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const isLocal = typeof window !== 'undefined' &&
+    /^(localhost|127\.0\.0\.1|\[::1\])/.test(window.location.hostname)
+
   if (isPending) return <div className="auth-loading">Loading…</div>
   if (session?.user) return <Navigate to="/dashboard" replace />
 
@@ -49,6 +52,16 @@ export default function Login() {
           )}
           {loading ? 'Redirecting…' : 'Continue with Google'}
         </button>
+
+        {isLocal && (
+          <button
+            className="btn btn--ghost"
+            style={{ marginTop: '12px', width: '100%' }}
+            onClick={() => { window.location.href = '/api/dev-login' }}
+          >
+            Dev login (skip OAuth)
+          </button>
+        )}
 
         <p className="auth-footer" style={{ marginTop: '1.5rem' }}>
           No account? One click and you're in.

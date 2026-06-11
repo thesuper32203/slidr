@@ -2,8 +2,13 @@ import { betterAuth } from 'better-auth'
 import { mcp } from 'better-auth/plugins'
 import { pool } from './db.js'
 
+export const devLoginEnabled =
+  (process.env.VERCEL_ENV === 'development' || !process.env.VERCEL_ENV) &&
+  process.env.DISABLE_DEV_LOGIN !== '1'
+
 export const auth = betterAuth({
   database: pool,
+  emailAndPassword: { enabled: devLoginEnabled },
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID,
