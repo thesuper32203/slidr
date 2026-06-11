@@ -1,26 +1,18 @@
 {
-  "name": "slidr",
+  "name": "slidr-backend",
   "private": true,
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev:frontend": "npm run dev --prefix frontend",
     "dev:full": "vercel dev --listen 4000",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "npm install --prefix frontend && npm run build --prefix frontend"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.26.0",
     "@supabase/supabase-js": "^2.107.0",
     "better-auth": "^1.6.14",
     "pg": "^8.21.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.0",
     "zod": "^3.23.8"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.1",
-    "vite": "^5.4.0"
   }
 }

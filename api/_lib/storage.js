@@ -22,3 +22,14 @@ export async function signView(path, expiresIn = 3600) {
   const { data } = await client.storage.from(BUCKET).createSignedUrl(path, expiresIn)
   return data?.signedUrl ?? null
 }
+
+// Returns a map of { path -> signedUrl } in one batch request
+export async function signViewBatch(paths, expiresIn = 3600) {
+  if (!client || !paths.length) return {}
+  const { data } = await client.storage.from(BUCKET).createSignedUrls(paths, expiresIn)
+  const map = {}
+  for (const entry of data ?? []) {
+    if (entry.signedUrl) map[entry.path] = entry.signedUrl
+  }
+  return map
+}

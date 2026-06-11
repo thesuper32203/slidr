@@ -138,7 +138,7 @@ export default function Privacy() {
             <section id="contact">
               <span className="legal__num">11</span>
               <h2>Contact us</h2>
-              <p>Questions about privacy or your data? Reach us at <a href="mailto:privacy@slidr.app">privacy@slidr.app</a>. You can also review our <Link to="#">Terms of Service</Link>.</p>
+              <p>Questions about privacy or your data? Reach us at <a href="mailto:privacy@slidr.app">privacy@slidr.app</a>. You can also review our <Link to="/terms">Terms of Service</Link>.</p>
             </section>
           </article>
 

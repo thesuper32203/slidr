@@ -1,7 +1,7 @@
 import { pool } from './_lib/db.js'
 import { getSessionUser } from './_lib/auth.js'
 import { readJson } from './_lib/http.js'
-import { signView } from './_lib/storage.js'
+import { signView, signViewBatch } from './_lib/storage.js'
 
 export default async function handler(req, res) {
   const user = await getSessionUser(req)
@@ -22,13 +22,15 @@ export default async function handler(req, res) {
         order by a.created_at desc`,
       [user.id]
     )
-    const albums = await Promise.all(rows.map(async (a) => ({
+    const paths = rows.map((a) => a.preview_path).filter(Boolean)
+    const signedMap = await signViewBatch(paths)
+    const albums = rows.map((a) => ({
       id: a.id,
       name: a.name,
       search_query: a.search_query,
       created_at: a.created_at,
-      preview: a.preview_path ? await signView(a.preview_path) : null,
-    })))
+      preview: a.preview_path ? signedMap[a.preview_path] ?? null : null,
+    }))
     res.status(200).json({ albums })
     return
   }
