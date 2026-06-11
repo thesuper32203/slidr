@@ -4,3 +4,8 @@ dist/
 .env.local
 .env
 *.local
+.env*
+
+.env.cloudrun
+mcp_server/.env.cloudrun
+mcp_server/env.yaml

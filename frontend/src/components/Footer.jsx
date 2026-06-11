@@ -43,7 +43,7 @@ export default function Footer() {
           <span>© 2026 Slidr. All rights reserved.</span>
           <div className="dots">
             <Link to="/privacy">Privacy</Link>
-            <a href="#">Terms</a>
+            <Link to="/terms">Terms</Link>
           </div>
         </div>
       </div>
