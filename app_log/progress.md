@@ -127,3 +127,7 @@
 ## 2026-06-11 — Onboarding flow spec (draft)
 - Files changed: docs/onboarding-flow-spec.md (new)
 - Wrote a pages-only onboarding flow spec (7 screens) anchored on Goals/Niche, supporting both solo creators and teams. No code. Open questions on team invites, plan selection, OAuth, niche taxonomy.
+
+## 2026-06-11 — Onboarding flow spec v2 (6-page founder flow)
+- Files changed: docs/onboarding-flow-spec.md
+- Rewrote spec as 6-page flow (goal, stage, marketing activity, frequency, bottleneck, recommendation). Marked Q1/3/5 multi-select, Q2/4 single-select, page 6 same copy for all. Added two-column layout (left: questions, right: blank graphic placeholder).
