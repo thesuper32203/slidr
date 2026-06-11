@@ -1510,3 +1510,6 @@ img, svg { display: block; }
 .mcp-code { margin: 14px 0 0; padding: 16px; overflow-x: auto; border: 1px solid var(--border-2); border-radius: 10px; background: var(--bg); }
 .mcp-code code { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.55; color: var(--text); background: none; padding: 0; white-space: pre; }
 .mcp-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 64px; max-width: 760px; }
+
+/* Banner is a full-width clickable link */
+a.banner { display: block; text-decoration: none; color: inherit; cursor: pointer; }
