@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 const phones = [
   { tone: '2', lift: '', slide: 1, hook: <>Morning routine<br />that <em>actually</em> works</>, body: 'Swipe for the full breakdown →' },
   { tone: '1', lift: 'phone--lift', slide: 2, hook: <>Step 1 — <em>Upload</em><br />your photos</>, body: 'Drag, drop, organize into collections' },
@@ -40,7 +42,7 @@ export default function Hero() {
         <h1>Your TikTok content<br />engine, <span className="hl">on autopilot</span></h1>
         <p className="hero__sub">Pick your photos, write your captions, and Slidr renders finished slideshows ready to post.</p>
         <div className="hero__cta">
-          <a className="btn btn--primary" href="#">Start free</a>
+          <Link className="btn btn--primary" to="/onboarding">Start free</Link>
           <a className="btn btn--ghost" href="#how">See how it works</a>
         </div>
       </div>

@@ -131,3 +131,7 @@
 ## 2026-06-11 — Onboarding flow spec v2 (6-page founder flow)
 - Files changed: docs/onboarding-flow-spec.md
 - Rewrote spec as 6-page flow (goal, stage, marketing activity, frequency, bottleneck, recommendation). Marked Q1/3/5 multi-select, Q2/4 single-select, page 6 same copy for all. Added two-column layout (left: questions, right: blank graphic placeholder).
+
+## 2026-06-11 — Onboarding flow pages (build)
+- Files changed: frontend/src/pages/Onboarding.jsx (new), frontend/src/App.jsx, frontend/styles.css, frontend/src/components/{Hero,CTAStrip,Pricing,Navbar,Footer}.jsx
+- Built 6-page onboarding flow at /onboarding: 5 question steps (Q1/3/5 multi-select, Q2/4 single-select) + recommendation page with Start button -> /login -> /dashboard/collections. Two-column layout (questions left, blank graphic placeholder right) with step indicator + progress bars. Wired all Get started / Start free CTAs (Hero, CTAStrip, Pricing x3, Navbar, Footer) to /onboarding. Verified via prod build (vite build OK, 107 modules).
