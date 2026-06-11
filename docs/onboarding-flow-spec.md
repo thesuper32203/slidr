@@ -103,6 +103,11 @@ visible online without spending hours creating content.
 
 **CTA:** Create Your First Automated Content Workflow
 
+**Start button flow:**
+- Page 6 has a **Start** button.
+- Clicking **Start** → prompts the sign-in / auth flow.
+- After the user fully signs in → redirect to `/dashboard/collections`.
+
 ---
 
 ## Entry point
