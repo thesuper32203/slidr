@@ -1,18 +1,13 @@
-# Graph Report - slidr  (2026-06-11)
+# Graph Report - .  (2026-06-11)
 
 ## Corpus Check
-- 54 files · ~20,997 words
+- 0 files · ~99,999 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 199 nodes · 217 edges · 36 communities detected
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.8)
-- Token cost: 0 input · 0 output
-
-## Graph Freshness
-- Built from commit: `26ac6d80`
-- Run `git rev-parse HEAD` and compare to check if the graph is stale.
-- Run `graphify update .` after code changes (no API cost).
+- 224 nodes · 248 edges · 37 communities detected
+- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 35 edges (avg confidence: 0.82)
+- Token cost: 30,000 input · 2,500 output
 
 ## Community Hubs (Navigation)
 - [[_COMMUNITY_Community 0|Community 0]]
@@ -51,6 +46,7 @@
 - [[_COMMUNITY_Community 33|Community 33]]
 - [[_COMMUNITY_Community 34|Community 34]]
 - [[_COMMUNITY_Community 35|Community 35]]
+- [[_COMMUNITY_Community 36|Community 36]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `getApiKeyUser()` - 13 edges
@@ -60,23 +56,23 @@
 5. `storageReady()` - 8 edges
 6. `bucket()` - 8 edges
 7. `_run()` - 8 edges
-8. `handler()` - 6 edges
-9. `_uid()` - 6 edges
-10. `handler()` - 5 edges
+8. `Route /onboarding` - 7 edges
+9. `handler()` - 6 edges
+10. `_uid()` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `handler()` --calls--> `readJson()`  [INFERRED]
-  api/albums.js → api/_lib/http.js
-- `handler()` --calls--> `getSessionUser()`  [INFERRED]
-  api/api-keys.js → api/_lib/auth.js
-- `handler()` --calls--> `readJson()`  [INFERRED]
-  api/albums/[id].js → api/_lib/http.js
-- `handler()` --calls--> `signView()`  [INFERRED]
-  api/albums/[id]/images.js → api/_lib/storage.js
-- `handler()` --calls--> `getSessionUser()`  [INFERRED]
-  api/api-keys/[id].js → api/_lib/auth.js
+- `Progress log: Onboarding flow build` --references--> `Onboarding Page (6-step)`  [INFERRED]
+  app_log/progress.md → frontend/src/pages/Onboarding.jsx
+- `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)` --references--> `Hero Start free CTA`  [INFERRED]
+  docs/onboarding-flow-spec.md → frontend/src/components/Hero.jsx
+- `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)` --references--> `CTAStrip Start free CTA`  [INFERRED]
+  docs/onboarding-flow-spec.md → frontend/src/components/CTAStrip.jsx
+- `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)` --references--> `Pricing tier Get started CTAs`  [INFERRED]
+  docs/onboarding-flow-spec.md → frontend/src/components/Pricing.jsx
+- `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)` --references--> `Navbar Get started CTA`  [INFERRED]
+  docs/onboarding-flow-spec.md → frontend/src/components/Navbar.jsx
 
-## Communities (52 total, 31 thin omitted)
+## Communities (54 total, 31 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.08
@@ -91,25 +87,29 @@ Cohesion: 0.26
 Nodes (10): handler(), handler(), handler(), handler(), handler(), getSessionUser(), rawBody(), bucket() (+2 more)
 
 ### Community 3 - "Community 3"
+Cohesion: 0.16
+Nodes (17): Route /dashboard/collections, Route /login, Route /onboarding, App Router (Routes), CTAStrip Start free CTA, Footer Start free link, Hero Start free CTA, Navbar Get started CTA (+9 more)
+
+### Community 4 - "Community 4"
 Cohesion: 0.42
 Nodes (8): add_image(), create_album(), get_album(), get_images(), get_user(), list_albums(), _run(), user_id_for_token()
 
-### Community 4 - "Community 4"
+### Community 5 - "Community 5"
 Cohesion: 0.53
 Nodes (4): bufferBody(), buildServer(), handler(), userIdFromToken()
 
 ## Knowledge Gaps
-- **14 isolated node(s):** `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive` (+9 more)
+- **17 isolated node(s):** `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive` (+12 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `signView()` connect `Community 1` to `Community 2`, `Community 4`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **Why does `signView()` connect `Community 1` to `Community 2`, `Community 5`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Why does `readJson()` connect `Community 1` to `Community 2`?**
-  _High betweenness centrality (0.011) - this node is a cross-community bridge._
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `getApiKeyUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getApiKeyUser()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
@@ -119,4 +119,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Are the 3 inferred relationships involving `storageReady()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`storageReady()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name` to the rest of the system?**
-  _14 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _17 weakly-connected nodes found - possible documentation gaps or missing edges._

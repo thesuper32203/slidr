@@ -72,8 +72,8 @@
     "hash": "912fcf91dd80032498008ec4e3c87db9"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\App.jsx": {
-    "mtime": 1781199984.0927753,
-    "hash": "c464775f1120ac79d1836d2f15fdec24"
+    "mtime": 1781207833.5497472,
+    "hash": "9376d1d92c9fda1c4c70bc265d2c8a18"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\main.jsx": {
     "mtime": 1781193842.5271952,
@@ -84,8 +84,8 @@
     "hash": "819d616bb5443f49db2ab417398e7052"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\CTAStrip.jsx": {
-    "mtime": 1781193842.5138981,
-    "hash": "9da010c36cce24c8fa32c53d321335df"
+    "mtime": 1781207833.5507486,
+    "hash": "a002c793e6d298e5a119a8db981ab5ea"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\FAQ.jsx": {
     "mtime": 1781193842.5151534,
@@ -96,24 +96,24 @@
     "hash": "1d2f314fe1576fae163f5ac430c9c788"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\Footer.jsx": {
-    "mtime": 1781193842.51657,
-    "hash": "3a33c960cf46ec96077e744cc870add6"
+    "mtime": 1781207833.5507486,
+    "hash": "56ca0f806dd728cc1254472cf09bc1c4"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\Hero.jsx": {
-    "mtime": 1781193842.517985,
-    "hash": "5893938d203c1147935c9f192fd4e0c0"
+    "mtime": 1781207833.552183,
+    "hash": "3512cdd3f633d461eeb4fdb14fbaabe2"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\HowItWorks.jsx": {
     "mtime": 1781193842.517985,
     "hash": "0473f225bf3a4fd7d25f6871f007990e"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\Navbar.jsx": {
-    "mtime": 1781193842.5192018,
-    "hash": "d7c507d9c997700b11b707f9b2b11d9c"
+    "mtime": 1781207833.5534227,
+    "hash": "fd5d2fc39f3ff164ca68763026ac9121"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\Pricing.jsx": {
-    "mtime": 1781193842.520195,
-    "hash": "4ea2c50937c1f43f44e89cbeae00b14b"
+    "mtime": 1781207833.5534227,
+    "hash": "fa42095627bda21c480c5f9597410cb9"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\ProtectedRoute.jsx": {
     "mtime": 1781193842.520195,
@@ -162,6 +162,10 @@
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\McpSetup.jsx": {
     "mtime": 1781201283.8629246,
     "hash": "5d9e89e96749222be1ff1de6bb670335"
+  },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\Onboarding.jsx": {
+    "mtime": 1781207833.5545592,
+    "hash": "327baf21eb67669d8997246c259b27e6"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\Privacy.jsx": {
     "mtime": 1781193842.5301952,
@@ -228,12 +232,16 @@
     "hash": "64cb673db416b6c954cf0d1ec581bd07"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\app_log\\progress.md": {
-    "mtime": 1781201283.8616662,
-    "hash": "ec922cdb7a17004fc340db3dd6811a48"
+    "mtime": 1781207833.5473146,
+    "hash": "becc37ac3a849bba67f0bd38f0ca7fc4"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\docs\\dashboard-plan.md": {
     "mtime": 1780857322.3171747,
     "hash": "db57a839186d491141d3fcdb5b2c9f0b"
+  },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\docs\\onboarding-flow-spec.md": {
+    "mtime": 1781207833.548309,
+    "hash": "1d03156a6e0a9cdac00da73dca7ffca3"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\docs\\vyral-mcp-spec.md": {
     "mtime": 1780926530.7744453,
