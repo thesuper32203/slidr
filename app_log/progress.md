@@ -107,3 +107,7 @@
 ## 2026-06-08 — Retire Vercel MCP handler
 - Files changed: api/mcp.py (deleted), vercel.json
 - Removed old Python MCP handler and its /mcp rewrite. Cloud Run (mcp_server/) is now the single MCP endpoint. Vercel keeps frontend + OAuth/auth + .well-known discovery untouched.
+
+## 2026-06-11 — Monorepo restructure (frontend/ + root api backend)
+- Files changed: moved src/, index.html, privacy.html, styles.css, vite.config.js, public/ → frontend/; new frontend/package.json (FE deps) + frontend/package-lock.json; root package.json slimmed to backend/api deps; vercel.json (installCommand/buildCommand/outputDirectory → frontend/)
+- What changed and why: reorganized into a monorepo layout while keeping a single Vercel project. Frontend (Vite SPA) now lives in frontend/ with its own package.json; the backend stays as Vercel serverless functions in /api at the repo root (Vercel requires functions at the build root, so no literal backend/ sibling). Vercel build redirected into frontend/; functions resolve deps from the root package.json. mcp_server/ (Python scraper on Cloud Run) and the api/mcp.js MCP endpoint left unchanged. Verified frontend builds (vite build OK) and TikTok verification txt files still emitted to dist root.
