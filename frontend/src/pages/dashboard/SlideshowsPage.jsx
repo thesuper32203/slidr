@@ -5,6 +5,11 @@ import EmptyState from '../../components/dashboard/EmptyState'
 let slideshowsCache = null
 const slideshowDetailsCache = {}
 
+export function prefetchSlideshows() {
+  if (slideshowsCache !== null) return
+  api.get('/slideshows').then((data) => { slideshowsCache = data.slideshows || [] }).catch(() => {})
+}
+
 export default function SlideshowsPage() {
   const [slideshows, setSlideshows] = useState(slideshowsCache || [])
   const [loading, setLoading] = useState(slideshowsCache === null)

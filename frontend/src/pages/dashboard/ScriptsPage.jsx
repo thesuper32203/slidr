@@ -8,6 +8,11 @@ import { FREE_LIMITS } from '../../lib/limits'
 
 let collectionsCache = null
 
+export function prefetchScripts() {
+  if (collectionsCache !== null) return
+  api.get('/scripts').then((data) => { collectionsCache = data.collections || [] }).catch(() => {})
+}
+
 export default function ScriptsPage() {
   const [collections, setCollections] = useState(collectionsCache || [])
   const [loading, setLoading] = useState(collectionsCache === null)

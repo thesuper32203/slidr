@@ -8,6 +8,11 @@ import { FREE_LIMITS } from '../../lib/limits'
 
 let albumsCache = null
 
+export function prefetchAlbums() {
+  if (albumsCache !== null) return
+  api.get('/albums').then((data) => { albumsCache = data.albums || [] }).catch(() => {})
+}
+
 export default function CollectionsPage() {
   const [albums, setAlbums] = useState(albumsCache || [])
   const [loading, setLoading] = useState(albumsCache === null)
