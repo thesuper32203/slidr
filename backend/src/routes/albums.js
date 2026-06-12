@@ -3,6 +3,7 @@ import express, { Router } from 'express'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
 import { bucket, signView, signViewBatch, storageReady } from '../lib/storage.js'
+import { FREE_LIMITS, limitResponse } from '../lib/limits.js'
 
 const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
 const MAX_BYTES = 4 * 1024 * 1024
@@ -62,6 +63,16 @@ albumsRouter.post('/', async (req, res, next) => {
     const name = (req.body?.name || '').trim()
     if (!name) return res.status(400).json({ error: 'Name is required' })
     const searchQuery = (req.body?.search_query || '').trim() || null
+
+    const { rows: countRows } = await pool.query(
+      'select count(*)::int as count from public.albums where user_id = $1',
+      [req.user.id]
+    )
+    if (countRows[0].count >= FREE_LIMITS.albums) {
+      return limitResponse(res, 'albums', FREE_LIMITS.albums,
+        `Free accounts can create up to ${FREE_LIMITS.albums} albums. Upgrade your account to get more space.`)
+    }
+
     const { rows } = await pool.query(
       `insert into public.albums (user_id, name, search_query)
        values ($1, $2, $3)
@@ -138,6 +149,15 @@ albumsRouter.post(
       const buf = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0)
       if (!buf.length) return res.status(400).json({ error: 'Empty file' })
       if (buf.length > MAX_BYTES) return res.status(413).json({ error: 'Image is larger than 4 MB.' })
+
+      const { rows: imgCountRows } = await pool.query(
+        'select count(*)::int as count from public.images where album_id = $1',
+        [req.params.id]
+      )
+      if (imgCountRows[0].count >= FREE_LIMITS.imagesPerAlbum) {
+        return limitResponse(res, 'images', FREE_LIMITS.imagesPerAlbum,
+          `Free accounts can store up to ${FREE_LIMITS.imagesPerAlbum} pictures per album. Upgrade your account to get more space.`)
+      }
 
       const path = `${req.user.id}/${req.params.id}/${randomUUID()}.${ext}`
       const { error: upErr } = await bucket().upload(path, buf, { contentType, upsert: false })

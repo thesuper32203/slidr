@@ -1244,6 +1244,19 @@ img, svg { display: block; }
   margin-top: 8px;
 }
 
+/* ---------- Upgrade (free-limit) modal ---------- */
+.upgrade-modal { text-align: center; }
+.upgrade-modal__mark {
+  width: 52px; height: 52px;
+  margin: 0 auto 18px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.upgrade-modal__mark svg { width: 26px; height: 26px; }
+.upgrade-modal .modal__actions { justify-content: center; }
+
 /* ---------- Editable title ---------- */
 .title-edit { cursor: text; border-bottom: 1px dashed transparent; }
 .title-edit:hover { border-bottom-color: var(--border-2); }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { api } from '../../lib/api'
 
-export default function CreateAlbumModal({ onClose, onCreated }) {
+export default function CreateAlbumModal({ onClose, onCreated, onLimit }) {
   const [name, setName] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
   const [saving, setSaving] = useState(false)
@@ -19,6 +19,7 @@ export default function CreateAlbumModal({ onClose, onCreated }) {
       })
       onCreated(album)
     } catch (err) {
+      if (err.code === 'LIMIT_REACHED' && onLimit) { onLimit(err.message); return }
       setError(err.message || 'Could not create album')
       setSaving(false)
     }

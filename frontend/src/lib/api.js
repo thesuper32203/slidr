@@ -7,8 +7,20 @@ async function request(path, options = {}) {
     ...options,
   })
   if (!res.ok) {
-    const msg = await res.text().catch(() => res.statusText)
-    throw new Error(msg || `Request failed (${res.status})`)
+    let msg = res.statusText
+    let code
+    const body = await res.text().catch(() => '')
+    if (body) {
+      try {
+        const parsed = JSON.parse(body)
+        msg = parsed.error || body
+        code = parsed.code
+      } catch { msg = body }
+    }
+    const err = new Error(msg || `Request failed (${res.status})`)
+    err.status = res.status
+    err.code = code
+    throw err
   }
   if (res.status === 204) return null
   return res.json()
@@ -28,8 +40,16 @@ export const api = {
     })
     if (!res.ok) {
       let msg = res.statusText
-      try { msg = (await res.json()).error || msg } catch { /* ignore */ }
-      throw new Error(msg)
+      let code
+      try {
+        const parsed = await res.json()
+        msg = parsed.error || msg
+        code = parsed.code
+      } catch { /* ignore */ }
+      const err = new Error(msg)
+      err.status = res.status
+      err.code = code
+      throw err
     }
     return res.json()
   },
