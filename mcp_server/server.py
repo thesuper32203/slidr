@@ -64,27 +64,25 @@ def render(
 
     w, h = img.size
 
-    # Composite RGBA scrim layer over bottom 40% of the image
-    scrim = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    scrim_draw = ImageDraw.Draw(scrim)
-    scrim_top = int(h * 0.6)
-    scrim_draw.rectangle([(0, scrim_top), (w, h)], fill=(0, 0, 0, 160))
-    img = Image.alpha_composite(img.convert("RGBA"), scrim).convert("RGB")
-
     draw = ImageDraw.Draw(img)
 
-    font_size = max(20, w // 20)
+    font_size = max(20, w // 18)
     try:
         font = ImageFont.truetype("DejaVuSans-Bold.ttf", font_size)
     except Exception:
         font = ImageFont.load_default()
 
-    # Word-wrap to 85% image width
+    # TikTok-style caption: bold white text with a thick black outline drawn
+    # straight onto the photo (no scrim bar). The stroke keeps it readable on
+    # any background.
+    stroke = max(2, font_size // 12)
+
+    # Word-wrap to 85% image width (account for the stroke widening each line).
     words = body.text.split()
     lines, line = [], []
     for word in words:
         test = " ".join(line + [word])
-        bbox = draw.textbbox((0, 0), test, font=font)
+        bbox = draw.textbbox((0, 0), test, font=font, stroke_width=stroke)
         if bbox[2] - bbox[0] > w * 0.85 and line:
             lines.append(" ".join(line))
             line = [word]
@@ -93,13 +91,18 @@ def render(
     if line:
         lines.append(" ".join(line))
 
-    line_h = font_size + 6
+    line_h = font_size + max(8, font_size // 5)
     total_h = line_h * len(lines)
-    y = scrim_top + (h - scrim_top - total_h) // 2
+    y = (h - total_h) // 2
     for ln in lines:
-        bbox = draw.textbbox((0, 0), ln, font=font)
+        bbox = draw.textbbox((0, 0), ln, font=font, stroke_width=stroke)
         x = (w - (bbox[2] - bbox[0])) // 2
-        draw.text((x, y), ln, fill=(255, 255, 255), font=font)
+        draw.text(
+            (x, y), ln, font=font,
+            fill=(255, 255, 255),
+            stroke_width=stroke,
+            stroke_fill=(0, 0, 0),
+        )
         y += line_h
 
     buf = io.BytesIO()

@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-12 — Slideshow caption style: outlined white text, no scrim bar
+- Files changed: mcp_server/server.py (/render endpoint)
+- User wants TikTok-style captions (bold white text with thick black outline drawn straight on the photo), not a black scrim bar over the bottom 40% with centered text.
+- Removed the RGBA scrim composite. Text now drawn with PIL stroke_width/stroke_fill (white fill, black stroke = max(2, font_size//12)), font bumped to w//18, word-wrap accounts for stroke width, whole block vertically centered over the full image.
+- Verified locally with a real Pinterest test image (Pillow 12.2) — preview matched the reference screenshot. NOTE: this is the Cloud Run render service; takes effect only after redeploying Cloud Run (separate from Railway/Vercel). Branch feat/slideshow-outlined-text.
+
 ## 2026-06-12 — Slideshows land in Slideshows section (not Collections)
 - Files changed: api/mcp.js (create_slideshow), backend/src/routes/slideshows.js (new), backend/src/index.js, vercel.json, frontend/src/pages/dashboard/SlideshowsPage.jsx, frontend/src/pages/dashboard/SlideshowDetailPage.jsx
 - Problem: create_slideshow wrote its output into albums/images, so rendered slideshows showed up in Collections next to source albums; the Slideshows section was a hardcoded empty state. The schema already had purpose-built slideshows + slides tables (0 rows) plus /dashboard/slideshows routes, unused.
