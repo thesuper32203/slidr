@@ -219,7 +219,7 @@ function buildServer(userId) {
 
   server.tool(
     'create_slideshow',
-    'Render a script onto album images and save as a new slideshow album. Each caption is overlaid on the matching background image (cycling if there are fewer images than captions). Returns the new album id.',
+    'Render a script onto album images and save it as a new slideshow (appears in the Slideshows section, separate from Collections). Each caption is overlaid on the matching background image (cycling if there are fewer images than captions). Returns the new slideshow id.',
     {
       album_id: z.string().describe('Source album whose images are used as slide backgrounds.'),
       captions: z
@@ -253,11 +253,14 @@ function buildServer(userId) {
       const images = imgRes.rows
 
       const outName = (name || '').trim() || `Slideshow — ${srcName}`
-      const newAlbum = await pool.query(
-        'insert into public.albums (user_id, name) values ($1, $2) returning id, name',
+      // A slideshow is its own entity (slideshows + slides), NOT an album — so
+      // it shows up in the Slideshows section, while the source pictures stay
+      // in Collections. Slides store the storage path (signed on read).
+      const showRes = await pool.query(
+        `insert into public.slideshows (user_id, name, status) values ($1, $2, 'ready') returning id`,
         [userId, outName]
       )
-      const newAlbumId = newAlbum.rows[0].id
+      const slideshowId = showRes.rows[0].id
       const renderBase = base.replace(/\/$/, '')
 
       // Render all slides in parallel — sequential rendering blew past the MCP
@@ -276,19 +279,30 @@ function buildServer(userId) {
           })
           if (!r.ok) throw new Error(`render HTTP ${r.status}`)
           const buf = Buffer.from(await r.arrayBuffer())
-          const path = `${userId}/${newAlbumId}/${randomUUID()}.png`
+          const path = `${userId}/${slideshowId}/${randomUUID()}.png`
           const { error: upErr } = await bucket().upload(path, buf, { contentType: 'image/png', upsert: false })
           if (upErr) throw new Error(upErr.message)
           await pool.query(
-            'insert into public.images (user_id, album_id, storage_path, position) values ($1, $2, $3, $4)',
-            [userId, newAlbumId, path, i]
+            'insert into public.slides (user_id, slideshow_id, image_url, caption, position) values ($1, $2, $3, $4, $5)',
+            [userId, slideshowId, path, caption, i]
           )
+          return { path, position: i }
         })
       )
-      const ok = results.filter((x) => x.status === 'fulfilled').length
+      const done = results.filter((x) => x.status === 'fulfilled').map((x) => x.value)
+      const ok = done.length
       const fail = results.length - ok
 
-      const summary = `✅ Created slideshow album "${outName}" [id: ${newAlbumId}] — ${ok} slide(s) rendered.${fail ? ` ${fail} failed.` : ''}`
+      // Thumbnail = first slide that rendered (lowest position).
+      const thumb = done.sort((a, b) => a.position - b.position)[0]
+      if (thumb) {
+        await pool.query(
+          'update public.slideshows set thumbnail_url = $1 where id = $2',
+          [thumb.path, slideshowId]
+        )
+      }
+
+      const summary = `✅ Created slideshow "${outName}" [id: ${slideshowId}] — ${ok} slide(s) rendered.${fail ? ` ${fail} failed.` : ''}`
       return text(summary)
     }
   )

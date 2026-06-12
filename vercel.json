@@ -9,6 +9,8 @@
     { "source": "/api/albums", "destination": "https://slidr-production.up.railway.app/api/albums" },
     { "source": "/api/albums/:path*", "destination": "https://slidr-production.up.railway.app/api/albums/:path*" },
     { "source": "/api/images/:path*", "destination": "https://slidr-production.up.railway.app/api/images/:path*" },
+    { "source": "/api/slideshows", "destination": "https://slidr-production.up.railway.app/api/slideshows" },
+    { "source": "/api/slideshows/:path*", "destination": "https://slidr-production.up.railway.app/api/slideshows/:path*" },
     { "source": "/api/auth/:path*", "destination": "/api/auth/[...all]" },
     { "source": "/.well-known/oauth-authorization-server", "destination": "/api/oauth-authorization-server" },
     { "source": "/.well-known/oauth-authorization-server/api/auth", "destination": "/api/oauth-authorization-server" },
