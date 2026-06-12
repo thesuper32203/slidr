@@ -9,3 +9,6 @@ dist/
 .env.cloudrun
 mcp_server/.env.cloudrun
 mcp_server/env.yaml
+
+# graphify AST cache — build artifact, not needed in repo
+graphify-out/cache/

@@ -1,13 +1,18 @@
-# Graph Report - .  (2026-06-11)
+# Graph Report - slidr  (2026-06-11)
 
 ## Corpus Check
-- 0 files · ~99,999 words
+- 66 files · ~25,468 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 224 nodes · 248 edges · 37 communities detected
-- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 35 edges (avg confidence: 0.82)
-- Token cost: 30,000 input · 2,500 output
+- 248 nodes · 273 edges · 39 communities detected
+- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.82)
+- Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `165ea5df`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - [[_COMMUNITY_Community 0|Community 0]]
@@ -47,11 +52,13 @@
 - [[_COMMUNITY_Community 34|Community 34]]
 - [[_COMMUNITY_Community 35|Community 35]]
 - [[_COMMUNITY_Community 36|Community 36]]
+- [[_COMMUNITY_Community 37|Community 37]]
+- [[_COMMUNITY_Community 38|Community 38]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `getApiKeyUser()` - 13 edges
-2. `getSessionUser()` - 13 edges
-3. `readJson()` - 13 edges
+1. `readJson()` - 19 edges
+2. `getSessionUser()` - 18 edges
+3. `getApiKeyUser()` - 13 edges
 4. `signView()` - 10 edges
 5. `storageReady()` - 8 edges
 6. `bucket()` - 8 edges
@@ -72,19 +79,19 @@
 - `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)` --references--> `Navbar Get started CTA`  [INFERRED]
   docs/onboarding-flow-spec.md → frontend/src/components/Navbar.jsx
 
-## Communities (54 total, 31 thin omitted)
+## Communities (60 total, 33 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.08
 Nodes (23): BaseHTTPMiddleware, BaseModel, add_album_images(), BearerAuthMiddleware, create_album(), get_album_pictures(), list_albums(), List all your slidr albums (image collections).      Returns each album's name (+15 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.2
-Nodes (8): handler(), getApiKeyUser(), readJson(), signView(), handler(), handler(), handler(), handler()
+Cohesion: 0.17
+Nodes (11): handler(), handler(), handler(), handler(), handler(), handler(), getSessionUser(), rawBody() (+3 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.26
-Nodes (10): handler(), handler(), handler(), handler(), handler(), getSessionUser(), rawBody(), bucket() (+2 more)
+Cohesion: 0.17
+Nodes (10): handler(), handler(), getApiKeyUser(), readJson(), signView(), handler(), handler(), handler() (+2 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.16
@@ -101,21 +108,21 @@ Nodes (4): bufferBody(), buildServer(), handler(), userIdFromToken()
 ## Knowledge Gaps
 - **17 isolated node(s):** `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive` (+12 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `signView()` connect `Community 1` to `Community 2`, `Community 5`?**
-  _High betweenness centrality (0.010) - this node is a cross-community bridge._
-- **Why does `readJson()` connect `Community 1` to `Community 2`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
-- **Are the 4 inferred relationships involving `getApiKeyUser()` (e.g. with `handler()` and `handler()`) actually correct?**
-  _`getApiKeyUser()` has 4 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `readJson()` connect `Community 2` to `Community 1`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Why does `getSessionUser()` connect `Community 1` to `Community 2`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **Are the 8 inferred relationships involving `readJson()` (e.g. with `handler()` and `handler()`) actually correct?**
+  _`readJson()` has 8 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getSessionUser()` has 6 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 5 inferred relationships involving `readJson()` (e.g. with `handler()` and `handler()`) actually correct?**
-  _`readJson()` has 5 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 4 inferred relationships involving `getApiKeyUser()` (e.g. with `handler()` and `handler()`) actually correct?**
+  _`getApiKeyUser()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 3 inferred relationships involving `storageReady()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`storageReady()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name` to the rest of the system?**
