@@ -3,7 +3,18 @@
 ## Project Overview
 TikTok slideshow automation landing page
 
-Tech stack: React + Vite + Vercel
+Tech stack: React + Vite (frontend on Vercel) + Express backend on Railway + Supabase (Postgres + storage) + better-auth
+
+## Backend — Express on Railway (Mandatory for new endpoints)
+Build ALL new backend endpoints as Express routes in `backend/` (deployed on Railway at `https://slidr-production.up.railway.app`). Do NOT add new Vercel serverless functions under `api/` — Vercel Hobby caps deployments at 12 functions and the project already migrated its data APIs (scripts, albums, images) to escape that limit.
+
+To add an endpoint:
+1. Add a router in `backend/src/routes/`, mount it in `backend/src/index.js`.
+2. Add `/api/<resource>` + `/api/<resource>/:path*` rewrites to `vercel.json` (so the untouched frontend reaches it same-origin).
+3. Auth = "checker" only: `getSessionUser(req)` validates the better-auth cookie via shared `BETTER_AUTH_SECRET` + `DATABASE_URL`. Login/cookie are still issued by better-auth on Vercel.
+4. Railway env vars (set in its dashboard): `DATABASE_URL`, `BETTER_AUTH_SECRET`, and for storage `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`.
+
+Still on Vercel intentionally (not migrated): `api/auth/[...all]`, `api/mcp`, `api/oauth-*`, `api/api-keys*`, `api/v1/*`.
 
 ## Git Workflow — Mandatory
 1. Create a branch before touching any code: `git checkout -b <type>/<description>`
@@ -47,7 +58,7 @@ Vault path: `C:\Users\Thesu\OneDrive\Documents\Obsidian Vaults\slidr Memory`
 3. Raw code files — only when editing or when layers 1–2 are insufficient
 
 ### Session End (before stopping)
-1. Run `graphify . --update` in the project root
+1. Run `graphify update .` in the project root
 2. Create a session log: vault `logs/YYYY-MM-DD-description.md` (YAML frontmatter + wikilinks)
 3. Commit + push if changes were made
 

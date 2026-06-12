@@ -84,8 +84,8 @@
     "hash": "1a86183017aa2c9c3902b843f9e60fa1"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\index.js": {
-    "mtime": 1781227108.7469633,
-    "hash": "9fdca76c5087a41b991246374eb9daa7"
+    "mtime": 1781229111.9601436,
+    "hash": "1e1b019629917fce90907d4be546a38c"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\lib\\auth.js": {
     "mtime": 1781227108.7479892,
@@ -94,6 +94,18 @@
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\lib\\db.js": {
     "mtime": 1781227108.7479892,
     "hash": "b7fcd043cfdc6df6f60620945c18e1fd"
+  },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\lib\\storage.js": {
+    "mtime": 1781229111.9611437,
+    "hash": "1a86183017aa2c9c3902b843f9e60fa1"
+  },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\routes\\albums.js": {
+    "mtime": 1781229111.962144,
+    "hash": "5810b6fb455d9c17775ce4a4e8f0c156"
+  },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\routes\\images.js": {
+    "mtime": 1781229111.962144,
+    "hash": "e8dec54e61fc191096baad9d029f42cd"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\routes\\scripts.js": {
     "mtime": 1781227108.749453,
@@ -264,8 +276,8 @@
     "hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\CLAUDE.md": {
-    "mtime": 1780608130.8946908,
-    "hash": "3376ee91ccc47e34c2c97bdb6b50daa2"
+    "mtime": 1781231648.1226616,
+    "hash": "39afe02bddc02170862a06418caacf04"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\requirements.txt": {
     "mtime": 1780927848.5720575,
@@ -276,8 +288,8 @@
     "hash": "64cb673db416b6c954cf0d1ec581bd07"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\app_log\\progress.md": {
-    "mtime": 1781228124.8749032,
-    "hash": "6c5fe34c53cb0389ce89ae02badacd44"
+    "mtime": 1781229175.8928032,
+    "hash": "e465009865491476c45a4dfec9c5405c"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\README.md": {
     "mtime": 1781227108.7427616,

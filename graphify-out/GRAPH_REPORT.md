@@ -1,16 +1,16 @@
 # Graph Report - slidr  (2026-06-11)
 
 ## Corpus Check
-- 66 files · ~25,468 words
+- 69 files · ~26,782 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 248 nodes · 273 edges · 39 communities detected
-- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.82)
+- 251 nodes · 282 edges · 39 communities detected
+- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `165ea5df`
+- Built from commit: `b7700dcf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -56,12 +56,12 @@
 - [[_COMMUNITY_Community 38|Community 38]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `readJson()` - 19 edges
-2. `getSessionUser()` - 18 edges
+1. `getSessionUser()` - 20 edges
+2. `readJson()` - 19 edges
 3. `getApiKeyUser()` - 13 edges
-4. `signView()` - 10 edges
-5. `storageReady()` - 8 edges
-6. `bucket()` - 8 edges
+4. `signView()` - 11 edges
+5. `storageReady()` - 10 edges
+6. `bucket()` - 10 edges
 7. `_run()` - 8 edges
 8. `Route /onboarding` - 7 edges
 9. `handler()` - 6 edges
@@ -86,12 +86,12 @@ Cohesion: 0.08
 Nodes (23): BaseHTTPMiddleware, BaseModel, add_album_images(), BearerAuthMiddleware, create_album(), get_album_pictures(), list_albums(), List all your slidr albums (image collections).      Returns each album's name (+15 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.17
-Nodes (11): handler(), handler(), handler(), handler(), handler(), handler(), getSessionUser(), rawBody() (+3 more)
+Cohesion: 0.19
+Nodes (11): handler(), handler(), handler(), handler(), handler(), getSessionUser(), rawBody(), bucket() (+3 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.17
-Nodes (10): handler(), handler(), getApiKeyUser(), readJson(), signView(), handler(), handler(), handler() (+2 more)
+Cohesion: 0.14
+Nodes (10): handler(), handler(), handler(), getApiKeyUser(), readJson(), handler(), handler(), handler() (+2 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.16
@@ -113,14 +113,14 @@ Nodes (4): bufferBody(), buildServer(), handler(), userIdFromToken()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
+- **Why does `getSessionUser()` connect `Community 1` to `Community 2`?**
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Why does `readJson()` connect `Community 2` to `Community 1`?**
   _High betweenness centrality (0.014) - this node is a cross-community bridge._
-- **Why does `getSessionUser()` connect `Community 1` to `Community 2`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
-- **Are the 8 inferred relationships involving `readJson()` (e.g. with `handler()` and `handler()`) actually correct?**
-  _`readJson()` has 8 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getSessionUser()` has 6 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 8 inferred relationships involving `readJson()` (e.g. with `handler()` and `handler()`) actually correct?**
+  _`readJson()` has 8 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 4 inferred relationships involving `getApiKeyUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getApiKeyUser()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 3 inferred relationships involving `storageReady()` (e.g. with `handler()` and `handler()`) actually correct?**

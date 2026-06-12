@@ -163,3 +163,7 @@
 ## 2026-06-11 — Migrate Albums to Express backend (step 2: cutover)
 - Files changed: vercel.json, .vercelignore, app_log/progress.md
 - vercel.json now rewrites /api/albums, /api/albums/*, /api/images/* to the Railway backend. .vercelignore excludes api/albums*, api/images/ (Vercel 12 -> 8 functions; api/v1/albums.js stays — separate public path). Railway already had albums routes live (verified 401) before flipping the proxy, so no albums downtime.
+
+## 2026-06-11 — Codify Express/Railway convention + close session
+- Files changed: CLAUDE.md, graphify-out/*
+- Added "Backend — Express on Railway" section to CLAUDE.md: all NEW endpoints go in backend/ Express routes (not new Vercel api/ functions); documented the add-endpoint steps + Railway env vars. Fixed session-end command to `graphify update .`. Migration frozen here by user decision (scripts/albums/images on Railway; auth/mcp/oauth/api-keys/v1 stay on Vercel — 8 functions). Rebuilt graph (251 nodes, 282 edges, 60 communities).

@@ -27,7 +27,7 @@
       "source_file": "api/api-keys.js",
       "source_location": "L1",
       "id": "api_api_keys_js",
-      "community": 1,
+      "community": 2,
       "norm_label": "api-keys.js"
     },
     {
@@ -36,7 +36,7 @@
       "source_file": "api/api-keys.js",
       "source_location": "L6",
       "id": "api_api_keys_handler",
-      "community": 1,
+      "community": 2,
       "norm_label": "handler()"
     },
     {
@@ -396,7 +396,7 @@
       "source_file": "api/_lib/http.js",
       "source_location": "L1",
       "id": "api_lib_http_js",
-      "community": 1,
+      "community": 2,
       "norm_label": "http.js"
     },
     {
@@ -420,7 +420,7 @@
     {
       "label": "storage.js",
       "file_type": "code",
-      "source_file": "api/_lib/storage.js",
+      "source_file": "backend/src/lib/storage.js",
       "source_location": "L1",
       "id": "api_lib_storage_js",
       "community": 1,
@@ -429,7 +429,7 @@
     {
       "label": "storageReady()",
       "file_type": "code",
-      "source_file": "api/_lib/storage.js",
+      "source_file": "backend/src/lib/storage.js",
       "source_location": "L12",
       "id": "lib_storage_storageready",
       "community": 1,
@@ -438,7 +438,7 @@
     {
       "label": "bucket()",
       "file_type": "code",
-      "source_file": "api/_lib/storage.js",
+      "source_file": "backend/src/lib/storage.js",
       "source_location": "L16",
       "id": "lib_storage_bucket",
       "community": 1,
@@ -447,16 +447,16 @@
     {
       "label": "signView()",
       "file_type": "code",
-      "source_file": "api/_lib/storage.js",
+      "source_file": "backend/src/lib/storage.js",
       "source_location": "L20",
       "id": "lib_storage_signview",
-      "community": 2,
+      "community": 1,
       "norm_label": "signview()"
     },
     {
       "label": "signViewBatch()",
       "file_type": "code",
-      "source_file": "api/_lib/storage.js",
+      "source_file": "backend/src/lib/storage.js",
       "source_location": "L27",
       "id": "lib_storage_signviewbatch",
       "community": 1,
@@ -488,6 +488,33 @@
       "id": "backend_src_lib_db_js",
       "community": 52,
       "norm_label": "db.js"
+    },
+    {
+      "label": "albums.js",
+      "file_type": "code",
+      "source_file": "backend/src/routes/albums.js",
+      "source_location": "L1",
+      "id": "backend_src_routes_albums_js",
+      "community": 1,
+      "norm_label": "albums.js"
+    },
+    {
+      "label": "loadAlbum()",
+      "file_type": "code",
+      "source_file": "backend/src/routes/albums.js",
+      "source_location": "L21",
+      "id": "routes_albums_loadalbum",
+      "community": 1,
+      "norm_label": "loadalbum()"
+    },
+    {
+      "label": "images.js",
+      "file_type": "code",
+      "source_file": "backend/src/routes/images.js",
+      "source_location": "L1",
+      "id": "backend_src_routes_images_js",
+      "community": 1,
+      "norm_label": "images.js"
     },
     {
       "label": "scripts.js",
@@ -2365,10 +2392,10 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "api/albums.js",
-      "source_location": "L26",
+      "source_location": "L39",
       "weight": 1.0,
       "source": "api_albums_handler",
-      "target": "lib_storage_signviewbatch"
+      "target": "lib_http_readjson"
     },
     {
       "relation": "calls",
@@ -2376,10 +2403,10 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "api/albums.js",
-      "source_location": "L39",
+      "source_location": "L26",
       "weight": 1.0,
       "source": "api_albums_handler",
-      "target": "lib_http_readjson"
+      "target": "lib_storage_signviewbatch"
     },
     {
       "relation": "calls",
@@ -2452,9 +2479,9 @@
       "source_file": "api/dev-login.js",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_dev_login_js",
-      "target": "api_dev_login_islocalhost",
-      "confidence_score": 1.0
+      "target": "api_dev_login_islocalhost"
     },
     {
       "relation": "contains",
@@ -2462,9 +2489,9 @@
       "source_file": "api/dev-login.js",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_dev_login_js",
-      "target": "api_dev_login_handler",
-      "confidence_score": 1.0
+      "target": "api_dev_login_handler"
     },
     {
       "relation": "calls",
@@ -2473,9 +2500,9 @@
       "source_file": "api/dev-login.js",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_dev_login_handler",
-      "target": "api_dev_login_islocalhost",
-      "confidence_score": 1.0
+      "target": "api_dev_login_islocalhost"
     },
     {
       "relation": "imports",
@@ -2620,9 +2647,9 @@
       "source_file": "api/scripts.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_scripts_js",
-      "target": "lib_auth_getsessionuser",
-      "confidence_score": 1.0
+      "target": "lib_auth_getsessionuser"
     },
     {
       "relation": "imports",
@@ -2631,9 +2658,9 @@
       "source_file": "api/scripts.js",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_scripts_js",
-      "target": "lib_http_readjson",
-      "confidence_score": 1.0
+      "target": "lib_http_readjson"
     },
     {
       "relation": "contains",
@@ -2641,9 +2668,9 @@
       "source_file": "api/scripts.js",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_scripts_js",
-      "target": "api_scripts_handler",
-      "confidence_score": 1.0
+      "target": "api_scripts_handler"
     },
     {
       "relation": "calls",
@@ -2836,10 +2863,10 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "api/albums/[id]/images.js",
-      "source_location": "L21",
+      "source_location": "L43",
       "weight": 1.0,
       "source": "id_images_handler",
-      "target": "lib_storage_storageready"
+      "target": "lib_http_rawbody"
     },
     {
       "relation": "calls",
@@ -2847,10 +2874,10 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "api/albums/[id]/images.js",
-      "source_location": "L43",
+      "source_location": "L21",
       "weight": 1.0,
       "source": "id_images_handler",
-      "target": "lib_http_rawbody"
+      "target": "lib_storage_storageready"
     },
     {
       "relation": "calls",
@@ -3031,9 +3058,9 @@
       "source_file": "api/scripts/[id].js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_scripts_id_js",
-      "target": "lib_auth_getsessionuser",
-      "confidence_score": 1.0
+      "target": "lib_auth_getsessionuser"
     },
     {
       "relation": "imports",
@@ -3042,9 +3069,9 @@
       "source_file": "api/scripts/[id].js",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_scripts_id_js",
-      "target": "lib_http_readjson",
-      "confidence_score": 1.0
+      "target": "lib_http_readjson"
     },
     {
       "relation": "contains",
@@ -3052,9 +3079,9 @@
       "source_file": "api/scripts/[id].js",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_scripts_id_js",
-      "target": "scripts_id_handler",
-      "confidence_score": 1.0
+      "target": "scripts_id_handler"
     },
     {
       "relation": "calls",
@@ -3074,9 +3101,9 @@
       "source_file": "api/scripts/[id]/pages.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_scripts_id_pages_js",
-      "target": "lib_auth_getsessionuser",
-      "confidence_score": 1.0
+      "target": "lib_auth_getsessionuser"
     },
     {
       "relation": "imports",
@@ -3085,9 +3112,9 @@
       "source_file": "api/scripts/[id]/pages.js",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_scripts_id_pages_js",
-      "target": "lib_http_readjson",
-      "confidence_score": 1.0
+      "target": "lib_http_readjson"
     },
     {
       "relation": "contains",
@@ -3095,9 +3122,9 @@
       "source_file": "api/scripts/[id]/pages.js",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_scripts_id_pages_js",
-      "target": "id_pages_handler",
-      "confidence_score": 1.0
+      "target": "id_pages_handler"
     },
     {
       "relation": "calls",
@@ -3351,7 +3378,29 @@
       "source_file": "backend/src/lib/auth.js",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "backend_src_lib_auth_js",
+      "target": "lib_auth_getsessionuser"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/routes/albums.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "backend_src_routes_albums_js",
+      "target": "lib_auth_getsessionuser",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/routes/images.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "backend_src_routes_images_js",
       "target": "lib_auth_getsessionuser",
       "confidence_score": 1.0
     },
@@ -3362,9 +3411,9 @@
       "source_file": "backend/src/routes/scripts.js",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "backend_src_routes_scripts_js",
-      "target": "lib_auth_getsessionuser",
-      "confidence_score": 1.0
+      "target": "lib_auth_getsessionuser"
     },
     {
       "relation": "contains",
@@ -3474,6 +3523,61 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "backend/src/routes/albums.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "backend_src_routes_albums_js",
+      "target": "lib_storage_storageready",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/routes/images.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "backend_src_routes_images_js",
+      "target": "lib_storage_storageready",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/routes/albums.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "backend_src_routes_albums_js",
+      "target": "lib_storage_bucket",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/routes/images.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "backend_src_routes_images_js",
+      "target": "lib_storage_bucket",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/routes/albums.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "backend_src_routes_albums_js",
+      "target": "lib_storage_signview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "api/v1 copy/v1/albums.js",
       "source_location": "L4",
       "weight": 1.0,
@@ -3504,14 +3608,35 @@
       "target": "api_v1_copy_albums_js"
     },
     {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/routes/albums.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "backend_src_routes_albums_js",
+      "target": "lib_storage_signviewbatch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/routes/albums.js",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "backend_src_routes_albums_js",
+      "target": "routes_albums_loadalbum",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/routes/scripts.js",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "backend_src_routes_scripts_js",
-      "target": "routes_scripts_loadcollection",
-      "confidence_score": 1.0
+      "target": "routes_scripts_loadcollection"
     },
     {
       "relation": "contains",
@@ -3749,9 +3874,9 @@
       "source_file": "frontend/src/components/Navbar.jsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_components_navbar_jsx",
-      "target": "components_navbar_navbar",
-      "confidence_score": 1.0
+      "target": "components_navbar_navbar"
     },
     {
       "relation": "contains",
@@ -3909,9 +4034,9 @@
       "source_file": "frontend/src/components/dashboard/CreateScriptCollectionModal.jsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_components_dashboard_createscriptcollectionmodal_jsx",
-      "target": "dashboard_createscriptcollectionmodal_createscriptcollectionmodal",
-      "confidence_score": 1.0
+      "target": "dashboard_createscriptcollectionmodal_createscriptcollectionmodal"
     },
     {
       "relation": "contains",
@@ -3959,9 +4084,9 @@
       "source_file": "frontend/src/components/dashboard/Sidebar.jsx",
       "source_location": "L58",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_components_dashboard_sidebar_jsx",
-      "target": "dashboard_sidebar_sidebar",
-      "confidence_score": 1.0
+      "target": "dashboard_sidebar_sidebar"
     },
     {
       "relation": "contains",
@@ -4049,9 +4174,9 @@
       "source_file": "frontend/src/pages/Login.jsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_login_jsx",
-      "target": "pages_login_login",
-      "confidence_score": 1.0
+      "target": "pages_login_login"
     },
     {
       "relation": "contains",
@@ -4089,9 +4214,9 @@
       "source_file": "frontend/src/pages/Onboarding.jsx",
       "source_location": "L71",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_onboarding_jsx",
-      "target": "pages_onboarding_onboarding",
-      "confidence_score": 1.0
+      "target": "pages_onboarding_onboarding"
     },
     {
       "relation": "contains",
@@ -4239,9 +4364,9 @@
       "source_file": "frontend/src/pages/dashboard/ScriptCollectionDetailPage.jsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_dashboard_scriptcollectiondetailpage_jsx",
-      "target": "dashboard_scriptcollectiondetailpage_scriptcollectiondetailpage",
-      "confidence_score": 1.0
+      "target": "dashboard_scriptcollectiondetailpage_scriptcollectiondetailpage"
     },
     {
       "relation": "contains",
@@ -4249,9 +4374,9 @@
       "source_file": "frontend/src/pages/dashboard/ScriptsPage.jsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_dashboard_scriptspage_jsx",
-      "target": "dashboard_scriptspage_scriptspage",
-      "confidence_score": 1.0
+      "target": "dashboard_scriptspage_scriptspage"
     },
     {
       "relation": "contains",
@@ -5128,5 +5253,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "165ea5df1b3921d15b0778179ffab8740ef6f471"
+  "built_at_commit": "b7700dcfd77e56dae38a0284aeaaa4c500b453a0"
 }
