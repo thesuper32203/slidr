@@ -10,6 +10,7 @@ dotenv.config({ path: resolve(__dirname, '../../.env.local') })
 const express = (await import('express')).default
 const cors = (await import('cors')).default
 const { pool } = await import('./lib/db.js')
+const { logError, describeError } = await import('./lib/logger.js')
 const { scriptsRouter } = await import('./routes/scripts.js')
 const { albumsRouter } = await import('./routes/albums.js')
 const { imagesRouter } = await import('./routes/images.js')
@@ -46,10 +47,26 @@ app.use('/api/images', imagesRouter)
 app.use('/api/slideshows', slideshowsRouter)
 app.use('/api/tiktok', tiktokRouter)
 
+// Central error handler. Every router forwards thrown/rejected errors here via
+// next(e). We log a structured line (with request + user context) and return a
+// consistent JSON body: { error: <message>, code: <stable string> }. The
+// top-level `error` string is kept for backwards compatibility with the
+// existing frontend; `code` is new and lets clients branch without parsing.
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
-  console.error(err)
-  res.status(500).json({ error: err?.message || 'Internal error' })
+  const d = describeError(err)
+  logError('request_failed', {
+    method: req.method,
+    path: req.originalUrl,
+    userId: req.user?.id || null,
+    code: d.code,
+    pgCode: d.pgCode,
+    status: d.status,
+    error: d.message,
+    stack: d.stack,
+  })
+  if (res.headersSent) return
+  res.status(d.status).json({ error: d.message, code: d.code })
 })
 
 const port = process.env.PORT || 8080
