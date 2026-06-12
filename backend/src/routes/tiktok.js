@@ -124,7 +124,7 @@ tiktokRouter.get('/callback', async (req, res, next) => {
       ]
     )
 
-    res.redirect('/dashboard/dashboard/settings?tiktok=connected')
+    res.redirect('/dashboard/settings?tiktok=connected')
   } catch (e) { next(e) }
 })
 
