@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-12 — Error logging/catching + agent-facing errors + tool docs
+- Files changed: api/mcp.js, backend/src/lib/logger.js (new), backend/src/index.js, app_log/progress.md
+- MCP: added fail() for expected failures, logToolError() (single-line JSON to stderr — the only durable sink on Vercel), and makeRegister() which wraps every tool handler in try/catch. Thrown errors are now caught, logged, and returned to the agent as a structured `{ isError: true }` text result prefixed with "❌" instead of crashing the request. Converted bare `throw new Error()` and config-failure `return text()` paths to fail(). Enriched tool descriptions + INSTRUCTIONS with "Returns:" docs and the error-format convention.
+- Backend: new lib/logger.js (logInfo/logError emit structured JSON; describeError maps Postgres codes → HTTP status + stable error code). Central error middleware now logs method/path/userId/code/stack and returns `{ error, code }` (kept `error` string for frontend compat).
+- Follow-up: converted search_images transient failures (HTTP non-2xx, timeout, network) from plain text() returns to fail() so they're logged + flagged isError; empty-result stays informational text(). Re-raise expected errors past the local catch. Fixed a latent shadowing bug: local `const fail` (failure counts in add_album_images/create_slideshow) collided with the new fail() helper and put it in the TDZ — renamed the counters to `failed`.
+
 ## 2026-06-12 — TikTok OAuth connection flow
 - Files changed: backend/src/routes/tiktok.js (new), backend/src/index.js, vercel.json, frontend/src/pages/dashboard/SettingsPage.jsx, frontend/src/components/dashboard/TikTokConnectCard.jsx
 - Added full TikTok OAuth 2.0 flow: /connect redirects to TikTok auth, /callback exchanges code + saves tokens, /status returns connection info, /disconnect removes it. DB tables tiktok_connections and tiktok_oauth_states created in Supabase. Frontend fetches status on mount and enables the Disconnect button.

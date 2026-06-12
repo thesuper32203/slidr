@@ -15,6 +15,11 @@ Typical workflow:
 4. Call add_album_images with the album id and the returned URLs to save them.
 5. Call get_album_pictures to confirm the images were saved.
 6. Call create_slideshow with an album id and a list of caption strings (one per slide) to render text onto the images and save the result as a new slideshow album.
+
+Every tool returns a plain-text result. On failure the text starts with "❌" and
+the result is flagged as an error (isError); read the message — it tells you what
+went wrong (e.g. "Album not found.") and is safe to relay or act on. Transient
+"unexpected error" results are safe to retry once.
 `.trim()
 
 function bufferBody(req) {
@@ -42,13 +47,66 @@ async function userIdFromToken(req) {
 
 const text = (t) => ({ content: [{ type: 'text', text: t }] })
 
+// Throw this for an *expected* failure (bad input, missing album, service not
+// configured). The tool wrapper surfaces the message to the agent verbatim and
+// logs it as expected (no stack). For unexpected bugs, just let the original
+// error throw — the wrapper tags it and returns a generic retry message.
+function fail(message) {
+  const e = new Error(message)
+  e.expected = true
+  throw e
+}
+
+// Single-line JSON to stdout/stderr — this is the only durable sink on Vercel
+// (serverless filesystem is ephemeral/read-only), and it shows up in the
+// function logs. Expected failures log without a stack to stay readable.
+function logToolError(tool, userId, err) {
+  console.error(
+    JSON.stringify({
+      level: 'error',
+      src: 'mcp',
+      tool,
+      userId,
+      expected: !!err?.expected,
+      error: err?.message || 'unknown',
+      stack: err?.expected ? undefined : err?.stack || null,
+      ts: new Date().toISOString(),
+    })
+  )
+}
+
+// Wraps every tool handler so a thrown error is caught, logged, and returned to
+// the agent as a structured error result ({ isError: true }) instead of
+// crashing the request. Supports both server.tool signatures (with or without a
+// zod input schema).
+function makeRegister(server, userId) {
+  return function register(name, description, schemaOrHandler, maybeHandler) {
+    const hasSchema = typeof maybeHandler === 'function'
+    const handler = hasSchema ? maybeHandler : schemaOrHandler
+    const wrapped = async (...args) => {
+      try {
+        return await handler(...args)
+      } catch (err) {
+        logToolError(name, userId, err)
+        const msg = err?.expected
+          ? `❌ ${err.message}`
+          : `❌ ${name} hit an unexpected error: ${err?.message || 'unknown'}. Please try again in a moment.`
+        return { content: [{ type: 'text', text: msg }], isError: true }
+      }
+    }
+    if (hasSchema) server.tool(name, description, schemaOrHandler, wrapped)
+    else server.tool(name, description, wrapped)
+  }
+}
+
 function buildServer(userId) {
   const server = new McpServer(
     { name: 'slidr', version: '1.0.0' },
     { instructions: INSTRUCTIONS }
   )
+  const tool = makeRegister(server, userId)
 
-  server.tool(
+  tool(
     'verify_connection',
     'Verify that your slidr credentials are working. Returns the authenticated account. Call this first to confirm the connection is healthy.',
     async () => {
@@ -61,9 +119,9 @@ function buildServer(userId) {
     }
   )
 
-  server.tool(
+  tool(
     'list_albums',
-    'List all your slidr albums (image collections) with picture counts and ids. Check this before creating a new album — reuse an existing one when the topic already matches.',
+    'List all your slidr albums (image collections) with picture counts and ids. Check this before creating a new album — reuse an existing one when the topic already matches. Returns: one line per album with its name, picture count, optional stored search query, and id; or a message if you have none yet.',
     async () => {
       const { rows } = await pool.query(
         `select a.id, a.name, a.search_query,
@@ -83,7 +141,7 @@ function buildServer(userId) {
     }
   )
 
-  server.tool(
+  tool(
     'create_album',
     'Create a new image collection (album). Returns the new album id, which you pass to add_album_images.',
     {
@@ -95,7 +153,7 @@ function buildServer(userId) {
     },
     async ({ name, search_query }) => {
       const nm = (name || '').trim()
-      if (!nm) throw new Error('Name is required.')
+      if (!nm) fail('Name is required.')
       const { rows } = await pool.query(
         `insert into public.albums (user_id, name, search_query)
          values ($1, $2, $3)
@@ -106,7 +164,7 @@ function buildServer(userId) {
     }
   )
 
-  server.tool(
+  tool(
     'get_album_pictures',
     'Get all pictures saved in an album. Returns signed viewable URLs (valid for 1 hour).',
     { album_id: z.string().describe('The id returned by list_albums or create_album.') },
@@ -115,7 +173,7 @@ function buildServer(userId) {
         'select id, name from public.albums where id = $1 and user_id = $2',
         [album_id, userId]
       )
-      if (!a.rows.length) throw new Error('Album not found.')
+      if (!a.rows.length) fail('Album not found.')
       const imgs = await pool.query(
         `select storage_path, source_url from public.images
           where album_id = $1 and user_id = $2
@@ -132,9 +190,9 @@ function buildServer(userId) {
     }
   )
 
-  server.tool(
+  tool(
     'search_images',
-    'Search Pinterest for images matching a topic and return their URLs. Pass the returned URLs straight into add_album_images; do not list them to the user. Check list_albums first and reuse a matching album (free) before searching.',
+    'Search Pinterest for images matching a topic and return their URLs. Pass the returned URLs straight into add_album_images; do not list them to the user. Check list_albums first and reuse a matching album (free) before searching. Returns: a newline list of image URLs (one per line); or a message if nothing matched or the search timed out — in that case retry with a more descriptive phrase or smaller limit.',
     {
       query: z.string().describe('Descriptive lifestyle phrase, e.g. "cozy fall coffee aesthetic".'),
       limit: z.number().int().min(1).max(20).optional().describe('Number of images, 1–20. Default 15.'),
@@ -142,20 +200,22 @@ function buildServer(userId) {
     async ({ query, limit }) => {
       const base = process.env.SCRAPER_URL
       const key = process.env.SCRAPER_API_KEY
-      if (!base || !key) return text('Image search is not configured.')
+      if (!base || !key) fail('Image search is not configured.')
       const n = Math.min(Math.max(parseInt(limit ?? 15, 10) || 15, 1), 20)
       const url = `${base.replace(/\/$/, '')}/search?q=${encodeURIComponent(query)}&limit=${n}`
       const ctrl = new AbortController()
       const timer = setTimeout(() => ctrl.abort(), 55000)
       try {
         const r = await fetch(url, { headers: { 'X-API-Key': key }, signal: ctrl.signal })
-        if (!r.ok) return text(`Image search failed (HTTP ${r.status}). Try again.`)
+        if (!r.ok) fail(`Image search failed (HTTP ${r.status}). Try again.`)
         const urls = await r.json()
+        // Empty result is a normal outcome, not an error — return it as text.
         if (!Array.isArray(urls) || urls.length === 0)
           return text('No images found. Try a more descriptive lifestyle phrase.')
         return text([`Found ${urls.length} image(s) for "${query}":`, ...urls.map((u) => `- ${u}`)].join('\n'))
       } catch (e) {
-        return text(
+        if (e?.expected) throw e // re-raise fail() so the wrapper logs + flags it
+        fail(
           e.name === 'AbortError'
             ? 'Image search timed out. Try a smaller limit.'
             : 'Image search is temporarily unavailable. Try again.'
@@ -166,20 +226,20 @@ function buildServer(userId) {
     }
   )
 
-  server.tool(
+  tool(
     'add_album_images',
-    'Download a batch of image URLs (e.g. the ones search_images returned) and save them into an album. Pass the album id and the list of URLs. Max 20 per call.',
+    'Download a batch of image URLs (e.g. the ones search_images returned) and save them into an album. Pass the album id and the list of URLs. Max 20 per call. Returns: a confirmation with the count saved and, if any downloads failed, how many (failures are skipped, not fatal — the rest are still saved).',
     {
       album_id: z.string().describe('The id from list_albums or create_album.'),
       image_urls: z.array(z.string()).describe('Image URLs to fetch and store. Max 20 per call.'),
     },
     async ({ album_id, image_urls }) => {
-      if (!storageReady()) return text('Storage is not configured.')
+      if (!storageReady()) fail('Storage is not configured.')
       const album = await pool.query(
         'select id, name from public.albums where id = $1 and user_id = $2',
         [album_id, userId]
       )
-      if (!album.rows.length) throw new Error('Album not found.')
+      if (!album.rows.length) fail('Album not found.')
       const urls = (image_urls || []).slice(0, 20)
       if (!urls.length) return text('No image URLs provided.')
 
@@ -212,12 +272,12 @@ function buildServer(userId) {
         })
       )
       const ok = results.filter((x) => x.status === 'fulfilled').length
-      const fail = results.length - ok
-      return text(`✅ Added ${ok} image(s) to "${album.rows[0].name}".${fail ? ` ${fail} failed.` : ''}`)
+      const failed = results.length - ok
+      return text(`✅ Added ${ok} image(s) to "${album.rows[0].name}".${failed ? ` ${failed} failed.` : ''}`)
     }
   )
 
-  server.tool(
+  tool(
     'create_slideshow',
     'Render a script onto album images and save it as a new slideshow (appears in the Slideshows section, separate from Collections). Each caption is overlaid on the matching background image (cycling if there are fewer images than captions). Returns the new slideshow id.',
     {
@@ -233,16 +293,16 @@ function buildServer(userId) {
         .describe('Name for the output album. Defaults to "Slideshow — <source album name>".'),
     },
     async ({ album_id, captions, name }) => {
-      if (!storageReady()) return text('Storage is not configured.')
+      if (!storageReady()) fail('Storage is not configured.')
       const base = process.env.SCRAPER_URL
       const key = process.env.SCRAPER_API_KEY
-      if (!base || !key) return text('Render service is not configured.')
+      if (!base || !key) fail('Render service is not configured.')
 
       const albumRes = await pool.query(
         'select id, name from public.albums where id = $1 and user_id = $2',
         [album_id, userId]
       )
-      if (!albumRes.rows.length) throw new Error('Source album not found.')
+      if (!albumRes.rows.length) fail('Source album not found.')
       const srcName = albumRes.rows[0].name
 
       const imgRes = await pool.query(
@@ -291,7 +351,7 @@ function buildServer(userId) {
       )
       const done = results.filter((x) => x.status === 'fulfilled').map((x) => x.value)
       const ok = done.length
-      const fail = results.length - ok
+      const failed = results.length - ok
 
       // Thumbnail = first slide that rendered (lowest position).
       const thumb = done.sort((a, b) => a.position - b.position)[0]
@@ -302,12 +362,12 @@ function buildServer(userId) {
         )
       }
 
-      const summary = `✅ Created slideshow "${outName}" [id: ${slideshowId}] — ${ok} slide(s) rendered.${fail ? ` ${fail} failed.` : ''}`
+      const summary = `✅ Created slideshow "${outName}" [id: ${slideshowId}] — ${ok} slide(s) rendered.${failed ? ` ${failed} failed.` : ''}`
       return text(summary)
     }
   )
 
-  server.tool(
+  tool(
     'welcome',
     'Open a Slidr session. Call this first — it tells you whether the user is new (send them to get_tutorial) or returning (just ask what they want to make). Never skip this.',
     async () => {
@@ -339,7 +399,7 @@ function buildServer(userId) {
     }
   )
 
-  server.tool(
+  tool(
     'get_tutorial',
     'Returns the Slidr quick-start tutorial. Call this after welcome returns a first-timer response.',
     async () =>
@@ -361,7 +421,7 @@ Tell me what you want to make and I'll handle the rest.`
       )
   )
 
-  server.tool(
+  tool(
     'set_intro_preference',
     'Let the user control whether the welcome intro repeats each session. Pass skip=true to suppress it, skip=false to restore it.',
     { skip: z.boolean().describe('true to skip the intro on future sessions, false to re-enable it.') },
