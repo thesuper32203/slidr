@@ -6,9 +6,11 @@ import CreateScriptCollectionModal from '../../components/dashboard/CreateScript
 import UpgradeModal from '../../components/dashboard/UpgradeModal'
 import { FREE_LIMITS } from '../../lib/limits'
 
+let collectionsCache = null
+
 export default function ScriptsPage() {
-  const [collections, setCollections] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [collections, setCollections] = useState(collectionsCache || [])
+  const [loading, setLoading] = useState(collectionsCache === null)
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
   const [upgrade, setUpgrade] = useState(false)
@@ -24,14 +26,23 @@ export default function ScriptsPage() {
   useEffect(() => {
     let active = true
     api.get('/scripts')
-      .then((data) => { if (active) setCollections(data.collections || []) })
-      .catch((e) => { if (active) setError(e.message) })
+      .then((data) => {
+        if (!active) return
+        const fresh = data.collections || []
+        collectionsCache = fresh
+        setCollections(fresh)
+      })
+      .catch((e) => { if (active && collectionsCache === null) setError(e.message) })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [])
 
   function handleCreated(collection) {
-    setCollections((prev) => [collection, ...prev])
+    setCollections((prev) => {
+      const next = [collection, ...prev]
+      collectionsCache = next
+      return next
+    })
     setCreating(false)
   }
 

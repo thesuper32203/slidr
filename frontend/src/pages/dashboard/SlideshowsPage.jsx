@@ -2,9 +2,11 @@ import { useEffect, useState, useCallback } from 'react'
 import { api } from '../../lib/api'
 import EmptyState from '../../components/dashboard/EmptyState'
 
+let slideshowsCache = null
+
 export default function SlideshowsPage() {
-  const [slideshows, setSlideshows] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [slideshows, setSlideshows] = useState(slideshowsCache || [])
+  const [loading, setLoading] = useState(slideshowsCache === null)
   const [error, setError] = useState('')
   const [confirm, setConfirm] = useState(null)
   const [deleting, setDeleting] = useState(false)
@@ -16,8 +18,13 @@ export default function SlideshowsPage() {
   useEffect(() => {
     let active = true
     api.get('/slideshows')
-      .then((data) => { if (active) setSlideshows(data.slideshows || []) })
-      .catch((e) => { if (active) setError(e.message) })
+      .then((data) => {
+        if (!active) return
+        const fresh = data.slideshows || []
+        slideshowsCache = fresh
+        setSlideshows(fresh)
+      })
+      .catch((e) => { if (active && slideshowsCache === null) setError(e.message) })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [])
@@ -66,7 +73,11 @@ export default function SlideshowsPage() {
     setDeleting(true)
     try {
       await api.del(`/slideshows/${confirm.id}`)
-      setSlideshows((prev) => prev.filter((s) => s.id !== confirm.id))
+      setSlideshows((prev) => {
+        const next = prev.filter((s) => s.id !== confirm.id)
+        slideshowsCache = next
+        return next
+      })
       setConfirm(null)
     } catch (e) {
       setError(e.message)
