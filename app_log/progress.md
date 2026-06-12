@@ -242,3 +242,14 @@
 - Backend returns 403 {code:LIMIT_REACHED} on the create endpoints; frontend api client now surfaces err.code/err.status.
 - Frontend pre-checks counts and shows a new UpgradeModal ("Upgrade your account to get more space") with a CTA to /#pricing; also falls back to the modal if a 403 LIMIT_REACHED slips through.
 - Slideshow cap (7) deferred: slideshows are only created via the MCP (api/mcp.js), which the user chose to handle later.
+
+## 2026-06-12 — Fix MCP OAuth login resume
+- Files changed: frontend/src/pages/Login.jsx, api/dev-login.js
+- MCP connect failed: better-auth redirects unauthenticated authorize requests to
+  /login?<oauth params>, but Login.jsx hardcoded callbackURL '/dashboard', so after
+  Google sign-in the user landed on the dashboard and the authorize flow never
+  resumed (no code issued, Claude connector never completed).
+- Fix: when OAuth params (client_id + response_type) are present in /login's URL,
+  set post-login destination to /api/auth/mcp/authorize?<same params> so better-auth
+  resumes and issues the code. Also handles the already-signed-in case via a full
+  redirect. dev-login now honors a same-origin ?next= for the same resume.
