@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-12 — ROOT CAUSE: DejaVu font missing on Cloud Run image
+- Files changed: mcp_server/Dockerfile, mcp_server/server.py
+- Symptom: caption font size changes (scrim→outline, 36px, w//18) had no visible effect — text always microscopic. Measured rendered glyph height = 6px regardless of font_size.
+- Cause: python:3.12-slim has no DejaVu fonts, so ImageFont.truetype("DejaVuSans-Bold.ttf") threw and the code fell back to ImageFont.load_default() — a fixed ~11px bitmap that IGNORES font_size. Every render since the outlined-text change used it.
+- Fix: (1) Dockerfile apt-get installs fonts-dejavu-core; (2) server.py tries the absolute path /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf then the bare name before load_default. Now w//18 actually applies. Branch fix/dejavu-font → Cloud Run rebuild.
+
 ## 2026-06-12 — Caption font back to proportional scaling
 - Files changed: mcp_server/server.py
 - Fixed 36px was unreadable on real Pinterest images (1024px+ wide → 36px = 3.5% of width). E2E test confirmed the whole MCP flow works but the caption was a tiny line.

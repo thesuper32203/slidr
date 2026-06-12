@@ -67,9 +67,20 @@ def render(
     draw = ImageDraw.Draw(img)
 
     font_size = max(28, w // 18)
-    try:
-        font = ImageFont.truetype("DejaVuSans-Bold.ttf", font_size)
-    except Exception:
+    # load_default() ignores font_size (fixed ~11px bitmap), so a fallback to it
+    # silently breaks sizing. Try the installed DejaVu bold by absolute path and
+    # by name before giving up.
+    font = None
+    for fp in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "DejaVuSans-Bold.ttf",
+    ):
+        try:
+            font = ImageFont.truetype(fp, font_size)
+            break
+        except Exception:
+            continue
+    if font is None:
         font = ImageFont.load_default()
 
     # TikTok-style caption: bold white text with a thick black outline drawn
