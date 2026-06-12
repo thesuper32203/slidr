@@ -66,7 +66,7 @@ def render(
 
     draw = ImageDraw.Draw(img)
 
-    font_size = 36
+    font_size = max(28, w // 18)
     try:
         font = ImageFont.truetype("DejaVuSans-Bold.ttf", font_size)
     except Exception:
