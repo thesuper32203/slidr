@@ -3,6 +3,19 @@ import { useSession, signOut } from '../../lib/auth-client'
 
 const NAV = [
   {
+    to: '/dashboard',
+    end: true,
+    label: 'Dashboard',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="4" rx="1" />
+        <rect x="14" y="11" width="7" height="10" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+      </svg>
+    ),
+  },
+  {
     to: '/dashboard/collections',
     label: 'Collections',
     icon: (
@@ -71,8 +84,8 @@ export default function Sidebar() {
       </Link>
 
       <nav className="dash__nav">
-        {NAV.map(({ to, label, icon }) => (
-          <NavLink key={to} to={to} className="dash__navlink">
+        {NAV.map(({ to, end, label, icon }) => (
+          <NavLink key={to} to={to} end={end} className="dash__navlink">
             <span className="dash__navicon">{icon}</span>
             {label}
           </NavLink>

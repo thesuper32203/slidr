@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-12 — Dashboard stats page (TikTok analytics)
+- Files changed: backend/src/routes/tiktok.js, frontend/src/pages/dashboard/DashboardPage.jsx (new), frontend/src/App.jsx, frontend/src/components/dashboard/Sidebar.jsx
+- Added `GET /api/tiktok/stats` backend endpoint with automatic access token refresh. Fetches follower_count, following_count, video_count, likes_count from TikTok v2 API using the already-granted user.info.stats scope.
+- Created DashboardPage at /dashboard (replaces old redirect to /dashboard/collections). Shows TikTok stat cards; shows connect prompt if not linked. Module-level cache prevents re-fetch on revisit.
+- Added "Dashboard" as first sidebar nav item (end-matched so it doesn't stay active on sub-routes). Structured for future social platform sections.
+
 ## 2026-06-12 — Slideshow preloading to eliminate preview load delay
 - Files changed: frontend/src/pages/dashboard/SlideshowsPage.jsx
 - Added module-level `slideshowDetailsCache`. On tab mount, background-fetches every slideshow's slides immediately after the list loads and preloads all images via `new Image()`. When user opens a preview, the cache is checked first — if warm, the overlay opens instantly with no loading spinner. Falls back to a fresh fetch if the user clicks before prefetch finishes.

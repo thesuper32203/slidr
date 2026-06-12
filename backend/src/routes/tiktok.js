@@ -129,6 +129,75 @@ tiktokRouter.get('/callback', async (req, res, next) => {
   } catch (e) { next(e) }
 })
 
+async function refreshAccessToken(conn) {
+  const tokenRes = await fetch('https://open.tiktokapis.com/v2/oauth/token/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_key: CLIENT_KEY,
+      client_secret: CLIENT_SECRET,
+      grant_type: 'refresh_token',
+      refresh_token: conn.refresh_token,
+    }),
+  })
+  const data = await tokenRes.json()
+  if (data.error) throw new Error(`TikTok token refresh failed: ${data.error}`)
+
+  const accessTokenExpiresAt = data.expires_in
+    ? new Date(Date.now() + data.expires_in * 1000)
+    : null
+  const refreshTokenExpiresAt = data.refresh_expires_in
+    ? new Date(Date.now() + data.refresh_expires_in * 1000)
+    : null
+
+  await pool.query(
+    `update public.tiktok_connections
+     set access_token = $1, refresh_token = $2,
+         access_token_expires_at = $3, refresh_token_expires_at = $4, updated_at = now()
+     where user_id = $5`,
+    [data.access_token, data.refresh_token ?? conn.refresh_token, accessTokenExpiresAt, refreshTokenExpiresAt, conn.user_id]
+  )
+  return data.access_token
+}
+
+// GET /api/tiktok/stats
+tiktokRouter.get('/stats', async (req, res, next) => {
+  try {
+    const user = await getSessionUser(req)
+    if (!user) return res.status(401).json({ error: 'Unauthorized' })
+
+    const { rows } = await pool.query(
+      `select user_id, access_token, refresh_token, access_token_expires_at
+       from public.tiktok_connections where user_id = $1`,
+      [user.id]
+    )
+    if (!rows.length) return res.json({ connected: false })
+
+    let conn = rows[0]
+    let token = conn.access_token
+    if (conn.access_token_expires_at && new Date(conn.access_token_expires_at) <= new Date()) {
+      token = await refreshAccessToken(conn)
+    }
+
+    const statsRes = await fetch(
+      'https://open.tiktokapis.com/v2/user/info/?fields=display_name,avatar_url,follower_count,following_count,video_count,likes_count',
+      { headers: { Authorization: `Bearer ${token}` } }
+    )
+    const statsData = await statsRes.json()
+    const u = statsData?.data?.user ?? {}
+
+    res.json({
+      connected: true,
+      username: u.display_name ?? null,
+      avatar_url: u.avatar_url ?? null,
+      follower_count: u.follower_count ?? null,
+      following_count: u.following_count ?? null,
+      video_count: u.video_count ?? null,
+      likes_count: u.likes_count ?? null,
+    })
+  } catch (e) { next(e) }
+})
+
 // GET /api/tiktok/status
 tiktokRouter.get('/status', async (req, res, next) => {
   try {

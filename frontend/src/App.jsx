@@ -15,6 +15,7 @@ import SlideshowsPage from './pages/dashboard/SlideshowsPage'
 import SlideshowDetailPage from './pages/dashboard/SlideshowDetailPage'
 import SettingsPage from './pages/dashboard/SettingsPage'
 import DeveloperPage from './pages/dashboard/DeveloperPage'
+import DashboardPage from './pages/dashboard/DashboardPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 export default function App() {
@@ -31,7 +32,7 @@ export default function App() {
         <Route path="/dashboard" element={
           <ProtectedRoute><DashboardLayout /></ProtectedRoute>
         }>
-          <Route index element={<Navigate to="collections" replace />} />
+          <Route index element={<DashboardPage />} />
           <Route path="collections" element={<CollectionsPage />} />
           <Route path="collections/:albumId" element={<AlbumDetailPage />} />
           <Route path="scripts" element={<ScriptsPage />} />
