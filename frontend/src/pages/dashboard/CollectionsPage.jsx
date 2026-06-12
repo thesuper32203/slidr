@@ -3,12 +3,23 @@ import { Link } from 'react-router-dom'
 import { api } from '../../lib/api'
 import EmptyState from '../../components/dashboard/EmptyState'
 import CreateAlbumModal from '../../components/dashboard/CreateAlbumModal'
+import UpgradeModal from '../../components/dashboard/UpgradeModal'
+import { FREE_LIMITS } from '../../lib/limits'
 
 export default function CollectionsPage() {
   const [albums, setAlbums] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
+  const [upgrade, setUpgrade] = useState('')
+
+  function startCreate() {
+    if (albums.length >= FREE_LIMITS.albums) {
+      setUpgrade(`Free accounts can create up to ${FREE_LIMITS.albums} albums. Upgrade your account to get more space.`)
+      return
+    }
+    setCreating(true)
+  }
 
   useEffect(() => {
     let active = true
@@ -31,7 +42,7 @@ export default function CollectionsPage() {
           <h1>Collections</h1>
           <p>Your albums. Each one holds the pictures from a search query.</p>
         </div>
-        <button className="btn btn--primary btn--sm" onClick={() => setCreating(true)}>
+        <button className="btn btn--primary btn--sm" onClick={startCreate}>
           + Create album
         </button>
       </header>
@@ -44,7 +55,7 @@ export default function CollectionsPage() {
           title="No albums yet"
           message="Create your first album to start collecting pictures."
         >
-          <button className="btn btn--primary btn--sm" onClick={() => setCreating(true)} style={{ marginTop: '18px' }}>
+          <button className="btn btn--primary btn--sm" onClick={startCreate} style={{ marginTop: '18px' }}>
             + Create album
           </button>
         </EmptyState>
@@ -65,8 +76,14 @@ export default function CollectionsPage() {
       )}
 
       {creating && (
-        <CreateAlbumModal onClose={() => setCreating(false)} onCreated={handleCreated} />
+        <CreateAlbumModal
+          onClose={() => setCreating(false)}
+          onCreated={handleCreated}
+          onLimit={(msg) => { setCreating(false); setUpgrade(msg) }}
+        />
       )}
+
+      {upgrade && <UpgradeModal message={upgrade} onClose={() => setUpgrade('')} />}
     </div>
   )
 }

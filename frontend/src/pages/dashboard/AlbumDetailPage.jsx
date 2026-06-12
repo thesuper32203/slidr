@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../../lib/api'
+import UpgradeModal from '../../components/dashboard/UpgradeModal'
+import { FREE_LIMITS } from '../../lib/limits'
 
 const ACCEPT = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_BYTES = 4 * 1024 * 1024
@@ -21,6 +23,7 @@ export default function AlbumDetailPage() {
   const [notice, setNotice] = useState('')
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [confirmImg, setConfirmImg] = useState(null)
+  const [upgrade, setUpgrade] = useState('')
 
   const fileInput = useRef(null)
   const folderInput = useRef(null)
@@ -68,22 +71,28 @@ export default function AlbumDetailPage() {
       setNotice(rejected ? 'No supported images (JPG, PNG, WEBP under 4 MB).' : '')
       return
     }
+    if (images.length >= FREE_LIMITS.imagesPerAlbum) {
+      setUpgrade(`Free accounts can store up to ${FREE_LIMITS.imagesPerAlbum} pictures per album. Upgrade your account to get more space.`)
+      return
+    }
     setNotice('')
     let done = 0
     const added = []
+    let hitLimit = false
     for (const file of valid) {
       setUploading({ done, total: valid.length })
       try {
         const { image } = await api.upload(`/albums/${albumId}/images`, file)
         added.push(image)
       } catch (e) {
+        if (e.code === 'LIMIT_REACHED') { hitLimit = true; setUpgrade(e.message); break }
         setNotice(`${file.name}: ${e.message}`)
       }
       done += 1
     }
     setImages((prev) => [...prev, ...added])
     setUploading(null)
-    if (rejected) setNotice(`${rejected} file(s) skipped — only JPG, PNG, WEBP under 4 MB.`)
+    if (!hitLimit && rejected) setNotice(`${rejected} file(s) skipped — only JPG, PNG, WEBP under 4 MB.`)
   }
 
   async function deleteImage(img) {
@@ -238,6 +247,8 @@ export default function AlbumDetailPage() {
           </div>
         </div>
       )}
+
+      {upgrade && <UpgradeModal message={upgrade} onClose={() => setUpgrade('')} />}
     </div>
   )
 }

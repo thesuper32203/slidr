@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { api } from '../../lib/api'
 
-export default function CreateScriptCollectionModal({ onClose, onCreated }) {
+export default function CreateScriptCollectionModal({ onClose, onCreated, onLimit }) {
   const [name, setName] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -15,6 +15,7 @@ export default function CreateScriptCollectionModal({ onClose, onCreated }) {
       const { collection } = await api.post('/scripts', { name: name.trim() })
       onCreated(collection)
     } catch (err) {
+      if (err.code === 'LIMIT_REACHED' && onLimit) { onLimit(err.message); return }
       setError(err.message || 'Could not create collection')
       setSaving(false)
     }

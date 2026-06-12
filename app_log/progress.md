@@ -235,3 +235,10 @@
 - create_slideshow now auto-saves its captions as a script (non-fatal if it errors; slideshow still succeeds) and notes the script id in its result.
 - Added a standalone create_script(name, pages[]) MCP tool so the agent can save a script without building a slideshow. One caption = one page.
 - Updated server INSTRUCTIONS to mention script persistence.
+
+## 2026-06-12 — Free-user limits
+- Files changed: backend/src/lib/limits.js (new), backend/src/routes/albums.js, backend/src/routes/scripts.js, frontend/src/lib/limits.js (new), frontend/src/lib/api.js, frontend/src/components/dashboard/UpgradeModal.jsx (new), frontend/src/pages/dashboard/CollectionsPage.jsx, frontend/src/pages/dashboard/ScriptsPage.jsx, frontend/src/pages/dashboard/AlbumDetailPage.jsx, frontend/src/components/dashboard/CreateAlbumModal.jsx, frontend/src/components/dashboard/CreateScriptCollectionModal.jsx, frontend/styles.css
+- Added lifetime free-tier caps enforced on the backend: 5 albums, 10 images/album, 3 script collections. All accounts are free for now, so caps apply to everyone (gate on plan when paid tiers land).
+- Backend returns 403 {code:LIMIT_REACHED} on the create endpoints; frontend api client now surfaces err.code/err.status.
+- Frontend pre-checks counts and shows a new UpgradeModal ("Upgrade your account to get more space") with a CTA to /#pricing; also falls back to the modal if a 403 LIMIT_REACHED slips through.
+- Slideshow cap (7) deferred: slideshows are only created via the MCP (api/mcp.js), which the user chose to handle later.

@@ -3,12 +3,23 @@ import { Link } from 'react-router-dom'
 import { api } from '../../lib/api'
 import EmptyState from '../../components/dashboard/EmptyState'
 import CreateScriptCollectionModal from '../../components/dashboard/CreateScriptCollectionModal'
+import UpgradeModal from '../../components/dashboard/UpgradeModal'
+import { FREE_LIMITS } from '../../lib/limits'
 
 export default function ScriptsPage() {
   const [collections, setCollections] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
+  const [upgrade, setUpgrade] = useState('')
+
+  function startCreate() {
+    if (collections.length >= FREE_LIMITS.scriptCollections) {
+      setUpgrade(`Free accounts can create up to ${FREE_LIMITS.scriptCollections} script collections. Upgrade your account to get more space.`)
+      return
+    }
+    setCreating(true)
+  }
 
   useEffect(() => {
     let active = true
@@ -31,7 +42,7 @@ export default function ScriptsPage() {
           <h1>Scripts</h1>
           <p>Your script collections. Each one holds the page-by-page script for a video.</p>
         </div>
-        <button className="btn btn--primary btn--sm" onClick={() => setCreating(true)}>
+        <button className="btn btn--primary btn--sm" onClick={startCreate}>
           + New collection
         </button>
       </header>
@@ -44,7 +55,7 @@ export default function ScriptsPage() {
           title="No script collections yet"
           message="Create your first collection to start writing video scripts."
         >
-          <button className="btn btn--primary btn--sm" onClick={() => setCreating(true)} style={{ marginTop: '18px' }}>
+          <button className="btn btn--primary btn--sm" onClick={startCreate} style={{ marginTop: '18px' }}>
             + New collection
           </button>
         </EmptyState>
@@ -67,8 +78,14 @@ export default function ScriptsPage() {
       )}
 
       {creating && (
-        <CreateScriptCollectionModal onClose={() => setCreating(false)} onCreated={handleCreated} />
+        <CreateScriptCollectionModal
+          onClose={() => setCreating(false)}
+          onCreated={handleCreated}
+          onLimit={(msg) => { setCreating(false); setUpgrade(msg) }}
+        />
       )}
+
+      {upgrade && <UpgradeModal message={upgrade} onClose={() => setUpgrade('')} />}
     </div>
   )
 }
