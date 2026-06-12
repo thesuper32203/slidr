@@ -15,3 +15,11 @@ api/scripts/
 # Dev-only login helper (404s in production); excluded to stay under the
 # Hobby plan's 12-function limit.
 api/dev-login.js
+
+# Albums + images are now served by the Express backend on Railway (via the
+# /api/albums and /api/images rewrites in vercel.json). Kept in the repo as
+# fallback, but excluded from Vercel's serverless function count.
+# (api/v1/albums.js is a separate public API path and stays on Vercel.)
+api/albums.js
+api/albums/
+api/images/

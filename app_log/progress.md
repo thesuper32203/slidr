@@ -159,3 +159,7 @@
 - Files changed: backend/package.json, backend/src/index.js, backend/src/lib/storage.js, backend/src/routes/albums.js, backend/src/routes/images.js
 - Ported albums + images endpoints to the Express backend: GET/POST /api/albums, GET/PATCH/DELETE /api/albums/:id, POST /api/albums/:id/images (binary upload via express.raw), DELETE /api/images/:id. Added Supabase storage helper (signed URLs, bucket upload/remove) and @supabase/supabase-js dep. Auth = session checker (getSessionUser), same as scripts.
 - Verified locally against live Supabase: list/create/upload(201 w/ signed URL)/detail/delete-image/delete-album all pass. Cutover (vercel rewrite + .vercelignore) is a separate step so Railway has the routes before traffic flips.
+
+## 2026-06-11 — Migrate Albums to Express backend (step 2: cutover)
+- Files changed: vercel.json, .vercelignore, app_log/progress.md
+- vercel.json now rewrites /api/albums, /api/albums/*, /api/images/* to the Railway backend. .vercelignore excludes api/albums*, api/images/ (Vercel 12 -> 8 functions; api/v1/albums.js stays — separate public path). Railway already had albums routes live (verified 401) before flipping the proxy, so no albums downtime.
