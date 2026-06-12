@@ -52,9 +52,9 @@ tiktokRouter.get('/callback', async (req, res, next) => {
   try {
     const { code, state, error } = req.query
 
-    if (error) return res.redirect('/settings?tiktok=denied')
+    if (error) return res.redirect('/dashboard/settings?tiktok=denied')
 
-    if (!state || !code) return res.redirect('/settings?tiktok=error')
+    if (!state || !code) return res.redirect('/dashboard/settings?tiktok=error')
 
     const { rows: stateRows } = await pool.query(
       `delete from public.tiktok_oauth_states
@@ -62,7 +62,7 @@ tiktokRouter.get('/callback', async (req, res, next) => {
         returning user_id`,
       [state]
     )
-    if (!stateRows.length) return res.redirect('/settings?tiktok=error')
+    if (!stateRows.length) return res.redirect('/dashboard/settings?tiktok=error')
     const userId = stateRows[0].user_id
 
     // Exchange code for tokens
@@ -78,7 +78,7 @@ tiktokRouter.get('/callback', async (req, res, next) => {
       }),
     })
     const tokenData = await tokenRes.json()
-    if (tokenData.error) return res.redirect('/settings?tiktok=error')
+    if (tokenData.error) return res.redirect('/dashboard/settings?tiktok=error')
 
     const { access_token, refresh_token, expires_in, refresh_expires_in, open_id, scope } = tokenData
 
@@ -125,7 +125,7 @@ tiktokRouter.get('/callback', async (req, res, next) => {
       ]
     )
 
-    res.redirect('/settings?tiktok=connected')
+    res.redirect('/dashboard/dashboard/settings?tiktok=connected')
   } catch (e) { next(e) }
 })
 
