@@ -39,8 +39,8 @@ export default function Hero() {
     <section className="hero">
       <div className="hero__inner">
         <div className="tag"><span className="dot" />Built for AI-native creators</div>
-        <h1>Your TikTok content<br />engine, <span className="hl">on autopilot</span></h1>
-        <p className="hero__sub">Pick your photos, write your captions, and Slidr renders finished slideshows ready to post.</p>
+        <h1>Your social media content<br />engine, <span className="hl">on autopilot</span></h1>
+        <p className="hero__sub">Get AI insight into making viral video.</p>
         <div className="hero__cta">
           <Link className="btn btn--primary" to="/onboarding">Start free</Link>
           <a className="btn btn--ghost" href="#how">See how it works</a>

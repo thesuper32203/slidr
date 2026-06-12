@@ -9,7 +9,7 @@ const Check = () => (
 const tiers = [
   {
     name: 'Starter',
-    price: '$19',
+    price: '$9',
     desc: 'For creators just getting started with consistent posting.',
     items: ['30 slideshows / month', '5 photo collections', 'AI caption assist', 'Standard rendering'],
     cta: 'Get started',
@@ -17,7 +17,7 @@ const tiers = [
   },
   {
     name: 'Growth',
-    price: '$49',
+    price: '$20',
     desc: 'For creators publishing daily and building a real audience.',
     items: ['Unlimited slideshows', 'Unlimited collections', 'AI caption assist', 'Batch rendering', 'MCP support', 'Analytics dashboard'],
     cta: 'Get started',
@@ -25,7 +25,7 @@ const tiers = [
   },
   {
     name: 'Scale',
-    price: '$99',
+    price: '$69',
     desc: 'For teams and power users managing multiple accounts.',
     items: ['Everything in Growth', 'Up to 5 team seats', 'Priority rendering queue', 'API access', 'Dedicated support'],
     cta: 'Get started',
