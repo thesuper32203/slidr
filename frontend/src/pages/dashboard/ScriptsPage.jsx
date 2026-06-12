@@ -29,8 +29,11 @@ export default function ScriptsPage() {
       .then((data) => {
         if (!active) return
         const fresh = data.collections || []
-        collectionsCache = fresh
-        setCollections(fresh)
+        const ids = fresh.map((c) => c.id).join(',')
+        if (!collectionsCache || collectionsCache.map((c) => c.id).join(',') !== ids) {
+          collectionsCache = fresh
+          setCollections(fresh)
+        }
       })
       .catch((e) => { if (active && collectionsCache === null) setError(e.message) })
       .finally(() => { if (active) setLoading(false) })

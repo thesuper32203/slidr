@@ -22,8 +22,11 @@ export default function SlideshowsPage() {
       .then((data) => {
         if (!active) return
         const fresh = data.slideshows || []
-        slideshowsCache = fresh
-        setSlideshows(fresh)
+        const ids = fresh.map((s) => s.id).join(',')
+        if (!slideshowsCache || slideshowsCache.map((s) => s.id).join(',') !== ids) {
+          slideshowsCache = fresh
+          setSlideshows(fresh)
+        }
         fresh.forEach((s) => {
           if (!slideshowDetailsCache[s.id]) {
             api.get(`/slideshows/${s.id}`).then((d) => {

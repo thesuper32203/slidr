@@ -29,8 +29,11 @@ export default function CollectionsPage() {
       .then((data) => {
         if (!active) return
         const fresh = data.albums || []
-        albumsCache = fresh
-        setAlbums(fresh)
+        const ids = fresh.map((a) => a.id).join(',')
+        if (!albumsCache || albumsCache.map((a) => a.id).join(',') !== ids) {
+          albumsCache = fresh
+          setAlbums(fresh)
+        }
       })
       .catch((e) => { if (active && albumsCache === null) setError(e.message) })
       .finally(() => { if (active) setLoading(false) })
