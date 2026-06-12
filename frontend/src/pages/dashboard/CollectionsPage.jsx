@@ -6,9 +6,11 @@ import CreateAlbumModal from '../../components/dashboard/CreateAlbumModal'
 import UpgradeModal from '../../components/dashboard/UpgradeModal'
 import { FREE_LIMITS } from '../../lib/limits'
 
+let albumsCache = null
+
 export default function CollectionsPage() {
-  const [albums, setAlbums] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [albums, setAlbums] = useState(albumsCache || [])
+  const [loading, setLoading] = useState(albumsCache === null)
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
   const [upgrade, setUpgrade] = useState(false)
@@ -24,14 +26,23 @@ export default function CollectionsPage() {
   useEffect(() => {
     let active = true
     api.get('/albums')
-      .then((data) => { if (active) setAlbums(data.albums || []) })
-      .catch((e) => { if (active) setError(e.message) })
+      .then((data) => {
+        if (!active) return
+        const fresh = data.albums || []
+        albumsCache = fresh
+        setAlbums(fresh)
+      })
+      .catch((e) => { if (active && albumsCache === null) setError(e.message) })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [])
 
   function handleCreated(album) {
-    setAlbums((prev) => [album, ...prev])
+    setAlbums((prev) => {
+      const next = [album, ...prev]
+      albumsCache = next
+      return next
+    })
     setCreating(false)
   }
 
