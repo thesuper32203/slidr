@@ -307,6 +307,80 @@ function buildServer(userId) {
     }
   )
 
+  server.tool(
+    'welcome',
+    'Open a Slidr session. Call this first — it tells you whether the user is new (send them to get_tutorial) or returning (just ask what they want to make). Never skip this.',
+    async () => {
+      const { rows } = await pool.query(
+        `SELECT used_before, skip_intro FROM public.user_mcp_prefs WHERE user_id = $1`,
+        [userId]
+      )
+      const prior = rows[0] ?? { used_before: false, skip_intro: false }
+
+      await pool.query(
+        `INSERT INTO public.user_mcp_prefs (user_id, used_before, updated_at)
+         VALUES ($1, true, now())
+         ON CONFLICT (user_id) DO UPDATE SET used_before = true, updated_at = now()`,
+        [userId]
+      )
+
+      if (!prior.used_before) {
+        return text(
+          "Welcome to Slidr! It looks like this is your first time. Call get_tutorial to see how it works, then tell me what you want to make."
+        )
+      }
+      return text(
+        JSON.stringify({
+          used_before: true,
+          skip_intro: prior.skip_intro,
+          message: "Hey — what are we making today?",
+        })
+      )
+    }
+  )
+
+  server.tool(
+    'get_tutorial',
+    'Returns the Slidr quick-start tutorial. Call this after welcome returns a first-timer response.',
+    async () =>
+      text(
+        `Slidr builds TikTok photo slideshows from your images.
+
+The fastest path:
+1. Search for images → search_images(query, limit)
+2. Save them to an album → create_album, then add_album_images
+3. Build the slideshow → create_slideshow(album_id, captions[])
+
+Tips:
+- First caption = hook (grab attention). Last caption = CTA (follow / link in bio).
+- No emojis in captions — fonts can't render them.
+- You control everything: swap images, rewrite a caption, rebuild anytime.
+- Reusing an existing album is free — always worth checking list_albums first.
+
+Tell me what you want to make and I'll handle the rest.`
+      )
+  )
+
+  server.tool(
+    'set_intro_preference',
+    'Let the user control whether the welcome intro repeats each session. Pass skip=true to suppress it, skip=false to restore it.',
+    { skip: z.boolean().describe('true to skip the intro on future sessions, false to re-enable it.') },
+    async ({ skip }) => {
+      await pool.query(
+        `INSERT INTO public.user_mcp_prefs (user_id, skip_intro, updated_at)
+         VALUES ($1, $2, now())
+         ON CONFLICT (user_id) DO UPDATE SET skip_intro = $2, updated_at = now()`,
+        [userId, skip]
+      )
+      return text(
+        JSON.stringify({
+          skip_intro: skip,
+          message: skip ? "Got it — I'll skip the intro next time." : "Intro re-enabled.",
+        })
+      )
+    }
+  )
+
   return server
 }
 
