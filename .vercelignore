@@ -5,3 +5,13 @@ api/v1 copy/
 mcp_server/
 graphify-out/
 app_log/
+
+# Scripts are now served by the Express backend on Railway (via the
+# /api/scripts rewrite in vercel.json). Kept in the repo as fallback, but
+# excluded from Vercel's serverless function count.
+api/scripts.js
+api/scripts/
+
+# Dev-only login helper (404s in production); excluded to stay under the
+# Hobby plan's 12-function limit.
+api/dev-login.js
