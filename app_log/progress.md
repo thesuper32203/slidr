@@ -228,3 +228,10 @@
 - Files changed: backend/src/routes/tiktok.js, frontend/src/components/dashboard/TikTokConnectCard.jsx, frontend/src/pages/dashboard/SettingsPage.jsx, frontend/styles.css; DB migration tiktok_connections_revert_single_account
 - Multi-account UX wasn't seamless (TikTok auto-reauthorizes the logged-in account), so reverted to one TikTok account per user.
 - DB: dropped unique(user_id, open_id), de-duped, restored unique(user_id). Backend: callback upserts on (user_id), status returns {connected, username, avatar_url}, disconnect deletes by user_id. Frontend: single-account card, removed connection count + add-account link and their styles.
+
+## 2026-06-12 — MCP saves agent scripts to Script section
+- Files changed: api/mcp.js
+- Added saveScript() helper that writes a script_collections row + one scripts page per caption (mirrors the manual Script tab model).
+- create_slideshow now auto-saves its captions as a script (non-fatal if it errors; slideshow still succeeds) and notes the script id in its result.
+- Added a standalone create_script(name, pages[]) MCP tool so the agent can save a script without building a slideshow. One caption = one page.
+- Updated server INSTRUCTIONS to mention script persistence.

@@ -14,7 +14,9 @@ Typical workflow:
 3. Call search_images to find Pinterest images for a topic.
 4. Call add_album_images with the album id and the returned URLs to save them.
 5. Call get_album_pictures to confirm the images were saved.
-6. Call create_slideshow with an album id and a list of caption strings (one per slide) to render text onto the images and save the result as a new slideshow album.
+6. Call create_slideshow with an album id and a list of caption strings (one per slide) to render text onto the images and save the result as a new slideshow album. This also saves the captions as a script in the Script section automatically.
+
+To save a script without building a slideshow, call create_script with a name and a list of pages (one caption per page).
 
 Every tool returns a plain-text result. On failure the text starts with "❌" and
 the result is flagged as an error (isError); read the message — it tells you what
@@ -46,6 +48,31 @@ async function userIdFromToken(req) {
 }
 
 const text = (t) => ({ content: [{ type: 'text', text: t }] })
+
+// Persist a list of caption/page strings as a script collection in the Script
+// section (script_collections + scripts), one page per string. Mirrors what the
+// frontend Script tab creates manually so agent-authored scripts show up there.
+// Returns the new collection id, or null if there were no non-empty pages.
+async function saveScript(userId, name, pages) {
+  const cleaned = (pages || []).map((p) => (p || '').trim()).filter(Boolean)
+  if (!cleaned.length) return null
+  const nm = (name || '').trim() || 'Untitled script'
+  const { rows } = await pool.query(
+    `insert into public.script_collections (user_id, name) values ($1, $2) returning id`,
+    [userId, nm]
+  )
+  const collectionId = rows[0].id
+  await Promise.all(
+    cleaned.map((content, i) =>
+      pool.query(
+        `insert into public.scripts (user_id, collection_id, position, content)
+         values ($1, $2, $3, $4)`,
+        [userId, collectionId, i + 1, content]
+      )
+    )
+  )
+  return collectionId
+}
 
 // Throw this for an *expected* failure (bad input, missing album, service not
 // configured). The tool wrapper surfaces the message to the agent verbatim and
@@ -278,6 +305,24 @@ function buildServer(userId) {
   )
 
   tool(
+    'create_script',
+    'Save a script to the Script section (a named collection of ordered pages, one caption per page). Use this to store a script you wrote for the user — it then appears in their Script tab to edit or reuse. Returns the new script id. Note: create_slideshow already saves its captions as a script automatically; only call this to save a standalone script that is not being turned into a slideshow right now.',
+    {
+      name: z.string().describe('A descriptive name for the script, e.g. "cozy fall coffee hook".'),
+      pages: z
+        .array(z.string())
+        .min(1)
+        .max(20)
+        .describe('Ordered list of page strings, one per slide/caption. Max 20.'),
+    },
+    async ({ name, pages }) => {
+      const collectionId = await saveScript(userId, name, pages)
+      if (!collectionId) fail('At least one non-empty page is required.')
+      return text(`✅ Saved script "${(name || '').trim() || 'Untitled script'}" [id: ${collectionId}]`)
+    }
+  )
+
+  tool(
     'create_slideshow',
     'Render a script onto album images and save it as a new slideshow (appears in the Slideshows section, separate from Collections). Each caption is overlaid on the matching background image (cycling if there are fewer images than captions). Returns the new slideshow id.',
     {
@@ -362,7 +407,17 @@ function buildServer(userId) {
         )
       }
 
-      const summary = `✅ Created slideshow "${outName}" [id: ${slideshowId}] — ${ok} slide(s) rendered.${failed ? ` ${failed} failed.` : ''}`
+      // Also persist the captions as a script in the Script section so the
+      // agent's script is editable there, mirroring a manually-built one.
+      let scriptNote = ''
+      try {
+        const scriptId = await saveScript(userId, outName, captions)
+        if (scriptId) scriptNote = ` Script saved [id: ${scriptId}].`
+      } catch {
+        // Non-fatal: the slideshow already rendered. Don't fail the tool.
+      }
+
+      const summary = `✅ Created slideshow "${outName}" [id: ${slideshowId}] — ${ok} slide(s) rendered.${failed ? ` ${failed} failed.` : ''}${scriptNote}`
       return text(summary)
     }
   )
