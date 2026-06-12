@@ -1422,6 +1422,16 @@ img, svg { display: block; }
 .connect-card__icon svg { width: 22px; height: 22px; }
 .connect-card h3 { font-size: 16px; margin-bottom: 4px; }
 .connect-card p { color: var(--muted); font-size: 14px; }
+img.connect-card__icon { object-fit: cover; }
+.connect-card + .connect-card { margin-top: 12px; }
+.connect-card__add {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--accent, var(--text));
+  text-decoration: none;
+}
+.connect-card__add:hover { text-decoration: underline; }
 
 /* ---------- API key table ---------- */
 .key-table {
