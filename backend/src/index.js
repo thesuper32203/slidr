@@ -11,6 +11,8 @@ const express = (await import('express')).default
 const cors = (await import('cors')).default
 const { pool } = await import('./lib/db.js')
 const { scriptsRouter } = await import('./routes/scripts.js')
+const { albumsRouter } = await import('./routes/albums.js')
+const { imagesRouter } = await import('./routes/images.js')
 
 const app = express()
 
@@ -37,6 +39,8 @@ app.get('/health', async (req, res) => {
 })
 
 app.use('/api/scripts', scriptsRouter)
+app.use('/api/albums', albumsRouter)
+app.use('/api/images', imagesRouter)
 
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {

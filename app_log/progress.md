@@ -154,3 +154,8 @@
 ## 2026-06-11 — Cut scripts traffic over to Railway
 - Files changed: vercel.json, .vercelignore, app_log/progress.md
 - Added vercel.json rewrites: /api/scripts and /api/scripts/* now proxy to https://slidr-production.up.railway.app (Express backend). Excluded api/scripts* and api/dev-login.js via .vercelignore (16 -> 12 functions, under Hobby cap; files kept in repo as fallback). Verified public Railway endpoints: /health 200 db up, /api/scripts 401 without cookie. Frontend untouched; same-origin proxy preserves the better-auth session cookie.
+
+## 2026-06-11 — Migrate Albums to Express backend (step 1: backend)
+- Files changed: backend/package.json, backend/src/index.js, backend/src/lib/storage.js, backend/src/routes/albums.js, backend/src/routes/images.js
+- Ported albums + images endpoints to the Express backend: GET/POST /api/albums, GET/PATCH/DELETE /api/albums/:id, POST /api/albums/:id/images (binary upload via express.raw), DELETE /api/images/:id. Added Supabase storage helper (signed URLs, bucket upload/remove) and @supabase/supabase-js dep. Auth = session checker (getSessionUser), same as scripts.
+- Verified locally against live Supabase: list/create/upload(201 w/ signed URL)/detail/delete-image/delete-album all pass. Cutover (vercel rewrite + .vercelignore) is a separate step so Railway has the routes before traffic flips.
