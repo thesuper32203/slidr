@@ -49,12 +49,17 @@ async function userIdFromToken(req) {
 
 const text = (t) => ({ content: [{ type: 'text', text: t }] })
 
+// Max pages per script collection — matches the frontend Script tab cap
+// (MAX_PAGES in backend/src/routes/scripts.js).
+const MAX_SCRIPT_PAGES = 10
+
 // Persist a list of caption/page strings as a script collection in the Script
 // section (script_collections + scripts), one page per string. Mirrors what the
 // frontend Script tab creates manually so agent-authored scripts show up there.
-// Returns the new collection id, or null if there were no non-empty pages.
+// Caps at MAX_SCRIPT_PAGES like the manual tab. Returns the new collection id,
+// or null if there were no non-empty pages.
 async function saveScript(userId, name, pages) {
-  const cleaned = (pages || []).map((p) => (p || '').trim()).filter(Boolean)
+  const cleaned = (pages || []).map((p) => (p || '').trim()).filter(Boolean).slice(0, MAX_SCRIPT_PAGES)
   if (!cleaned.length) return null
   const nm = (name || '').trim() || 'Untitled script'
   const { rows } = await pool.query(
@@ -312,8 +317,8 @@ function buildServer(userId) {
       pages: z
         .array(z.string())
         .min(1)
-        .max(20)
-        .describe('Ordered list of page strings, one per slide/caption. Max 20.'),
+        .max(MAX_SCRIPT_PAGES)
+        .describe('Ordered list of page strings, one per slide/caption. Max 10.'),
     },
     async ({ name, pages }) => {
       const collectionId = await saveScript(userId, name, pages)
