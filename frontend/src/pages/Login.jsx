@@ -10,15 +10,37 @@ export default function Login() {
   const isLocal = typeof window !== 'undefined' &&
     /^(localhost|127\.0\.0\.1|\[::1\])/.test(window.location.hostname)
 
+  // When an MCP client (e.g. Claude) starts the OAuth flow with no session,
+  // better-auth redirects here as /login?<original authorize params>. After
+  // sign-in we must send the user BACK to the authorize endpoint to resume the
+  // flow and issue the code — otherwise they just land on the dashboard and the
+  // connector never completes. Plain logins (no OAuth params) go to /dashboard.
+  const oauthResume = (() => {
+    if (typeof window === 'undefined') return null
+    const qs = window.location.search
+    const params = new URLSearchParams(qs)
+    if (params.get('client_id') && params.get('response_type')) {
+      return `/api/auth/mcp/authorize${qs}`
+    }
+    return null
+  })()
+  const postLogin = oauthResume || '/dashboard'
+
   if (isPending) return <div className="auth-loading">Loading…</div>
-  if (session?.user) return <Navigate to="/dashboard" replace />
+  if (session?.user) {
+    if (oauthResume) {
+      window.location.href = oauthResume
+      return <div className="auth-loading">Connecting…</div>
+    }
+    return <Navigate to="/dashboard" replace />
+  }
 
   async function handleGoogle() {
     setError('')
     setLoading(true)
     const { error: err } = await authClient.signIn.social({
       provider: 'google',
-      callbackURL: '/dashboard'
+      callbackURL: postLogin
     })
     if (err) {
       setError(err.message || 'Sign in failed')
@@ -57,7 +79,10 @@ export default function Login() {
           <button
             className="btn btn--ghost"
             style={{ marginTop: '12px', width: '100%' }}
-            onClick={() => { window.location.href = '/api/dev-login' }}
+            onClick={() => {
+              const next = encodeURIComponent(postLogin)
+              window.location.href = `/api/dev-login?next=${next}`
+            }}
           >
             Dev login (skip OAuth)
           </button>

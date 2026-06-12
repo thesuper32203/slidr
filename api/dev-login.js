@@ -32,7 +32,12 @@ export default async function handler(req, res) {
       : [response.headers.get('set-cookie')].filter(Boolean)
     if (cookies.length) res.setHeader('Set-Cookie', cookies)
 
-    res.writeHead(302, { Location: '/dashboard' })
+    // Honor ?next= for resuming an MCP OAuth flow, but only same-origin relative
+    // paths (must start with a single "/") to avoid an open redirect.
+    const nextParam = new URL(req.url, `http://${req.headers.host}`).searchParams.get('next')
+    const dest = nextParam && /^\/(?!\/)/.test(nextParam) ? nextParam : '/dashboard'
+
+    res.writeHead(302, { Location: dest })
     res.end()
   } catch (e) {
     res.status(500).json({ error: e?.message || 'Dev login failed' })
