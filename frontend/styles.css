@@ -1121,6 +1121,17 @@ img, svg { display: block; }
   font-size: 19px;
   font-weight: 600;
 }
+.dash-card__count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 .dash-card__note {
   color: var(--muted);
   font-size: 15px;
