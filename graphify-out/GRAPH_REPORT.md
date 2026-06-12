@@ -1,16 +1,16 @@
-# Graph Report - slidr  (2026-06-11)
+# Graph Report - slidr  (2026-06-12)
 
 ## Corpus Check
-- 69 files · ~26,782 words
+- 70 files · ~28,550 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 251 nodes · 282 edges · 39 communities detected
+- 254 nodes · 288 edges · 39 communities detected
 - Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b7700dcf`
+- Built from commit: `e2c9a80f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -56,12 +56,12 @@
 - [[_COMMUNITY_Community 38|Community 38]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `getSessionUser()` - 20 edges
+1. `getSessionUser()` - 21 edges
 2. `readJson()` - 19 edges
 3. `getApiKeyUser()` - 13 edges
-4. `signView()` - 11 edges
-5. `storageReady()` - 10 edges
-6. `bucket()` - 10 edges
+4. `storageReady()` - 11 edges
+5. `bucket()` - 11 edges
+6. `signView()` - 11 edges
 7. `_run()` - 8 edges
 8. `Route /onboarding` - 7 edges
 9. `handler()` - 6 edges
@@ -106,7 +106,7 @@ Cohesion: 0.53
 Nodes (4): bufferBody(), buildServer(), handler(), userIdFromToken()
 
 ## Knowledge Gaps
-- **17 isolated node(s):** `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive` (+12 more)
+- **16 isolated node(s):** `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive`, `Get all pictures saved in an album.      Args:         album_id: The id retur` (+11 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -125,5 +125,5 @@ _Questions this graph is uniquely positioned to answer:_
   _`getApiKeyUser()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 3 inferred relationships involving `storageReady()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`storageReady()` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name` to the rest of the system?**
-  _17 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Are the 3 inferred relationships involving `bucket()` (e.g. with `handler()` and `handler()`) actually correct?**
+  _`bucket()` has 3 INFERRED edges - model-reasoned connections that need verification._
