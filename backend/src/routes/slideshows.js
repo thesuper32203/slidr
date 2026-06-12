@@ -1,0 +1,67 @@
+import { Router } from 'express'
+import { pool } from '../lib/db.js'
+import { getSessionUser } from '../lib/auth.js'
+import { signViewBatch } from '../lib/storage.js'
+
+export const slideshowsRouter = Router()
+
+slideshowsRouter.use(async (req, res, next) => {
+  try {
+    const user = await getSessionUser(req)
+    if (!user) return res.status(401).json({ error: 'Unauthorized' })
+    req.user = user
+    next()
+  } catch (e) { next(e) }
+})
+
+slideshowsRouter.get('/', async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(
+      `select s.id, s.name, s.status, s.thumbnail_url, s.created_at,
+              (select count(*) from public.slides sl where sl.slideshow_id = s.id) as slide_count
+         from public.slideshows s
+        where s.user_id = $1
+        order by s.created_at desc`,
+      [req.user.id]
+    )
+    const paths = rows.map((s) => s.thumbnail_url).filter(Boolean)
+    const signedMap = await signViewBatch(paths)
+    const slideshows = rows.map((s) => ({
+      id: s.id,
+      name: s.name,
+      status: s.status,
+      slide_count: Number(s.slide_count),
+      created_at: s.created_at,
+      thumbnail: s.thumbnail_url ? signedMap[s.thumbnail_url] ?? null : null,
+    }))
+    res.json({ slideshows })
+  } catch (e) { next(e) }
+})
+
+slideshowsRouter.get('/:id', async (req, res, next) => {
+  try {
+    const showRes = await pool.query(
+      `select id, name, status, created_at
+         from public.slideshows where id = $1 and user_id = $2`,
+      [req.params.id, req.user.id]
+    )
+    if (!showRes.rows[0]) return res.status(404).json({ error: 'Slideshow not found' })
+
+    const slidesRes = await pool.query(
+      `select id, image_url, caption, position
+         from public.slides
+        where slideshow_id = $1 and user_id = $2
+        order by position asc, created_at asc`,
+      [req.params.id, req.user.id]
+    )
+    const paths = slidesRes.rows.map((s) => s.image_url).filter(Boolean)
+    const signedMap = await signViewBatch(paths)
+    const slides = slidesRes.rows.map((s) => ({
+      id: s.id,
+      caption: s.caption,
+      position: s.position,
+      image: s.image_url ? signedMap[s.image_url] ?? null : null,
+    }))
+    res.json({ slideshow: { ...showRes.rows[0], slides } })
+  } catch (e) { next(e) }
+})
