@@ -12,8 +12,8 @@
     "hash": "23dac5db0812efb8b7a83bb9eae09af9"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\mcp.js": {
-    "mtime": 1781262317.343033,
-    "hash": "76d19ca2eedec1150d0e2fc6f7c8f390"
+    "mtime": 1781295748.6513,
+    "hash": "22f4c5ae3063ad6926761d9a3536423d"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\oauth-authorization-server.js": {
     "mtime": 1780942058.7200403,
@@ -84,8 +84,8 @@
     "hash": "1a86183017aa2c9c3902b843f9e60fa1"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\index.js": {
-    "mtime": 1781262317.3440332,
-    "hash": "04dc74f6f235f4b7b57ca70f6d6f862a"
+    "mtime": 1781295748.6532948,
+    "hash": "49ba4cb6b06b1e89cb2c4fb3a4ae2453"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\lib\\auth.js": {
     "mtime": 1781227108.7479892,
@@ -94,6 +94,10 @@
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\lib\\db.js": {
     "mtime": 1781227108.7479892,
     "hash": "b7fcd043cfdc6df6f60620945c18e1fd"
+  },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\lib\\logger.js": {
+    "mtime": 1781295748.6546836,
+    "hash": "a5468e50c46ca54974e959bc8f24fdc9"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\lib\\storage.js": {
     "mtime": 1781229111.9611437,
@@ -114,6 +118,10 @@
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\routes\\slideshows.js": {
     "mtime": 1781287464.6359015,
     "hash": "1c959ea1b975a54cb50f4a091f8511fd"
+  },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\routes\\tiktok.js": {
+    "mtime": 1781296104.5261157,
+    "hash": "3849e3889ef2d69560df40a6350c2cc4"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\vite.config.js": {
     "mtime": 1781193842.5401955,
@@ -148,8 +156,8 @@
     "hash": "56ca0f806dd728cc1254472cf09bc1c4"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\Hero.jsx": {
-    "mtime": 1781207833.552183,
-    "hash": "3512cdd3f633d461eeb4fdb14fbaabe2"
+    "mtime": 1781290130.4695861,
+    "hash": "305c027c833e677c3060d2e65e72e6f7"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\HowItWorks.jsx": {
     "mtime": 1781193842.517985,
@@ -160,8 +168,8 @@
     "hash": "fd5d2fc39f3ff164ca68763026ac9121"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\Pricing.jsx": {
-    "mtime": 1781207833.5534227,
-    "hash": "fa42095627bda21c480c5f9597410cb9"
+    "mtime": 1781290256.777364,
+    "hash": "07a8d7584661d8ade56d5b457552f013"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\ProtectedRoute.jsx": {
     "mtime": 1781193842.520195,
@@ -192,8 +200,8 @@
     "hash": "8fd30e4a4e0bb43273fb00c70b36959c"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\dashboard\\TikTokConnectCard.jsx": {
-    "mtime": 1781193842.5251954,
-    "hash": "2cc799e42f0b961fbdb68bb70746db5a"
+    "mtime": 1781296104.5271156,
+    "hash": "403a01a55410441f347d4cbf5c7afb23"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\lib\\api.js": {
     "mtime": 1781193842.526195,
@@ -256,8 +264,8 @@
     "hash": "1d321828ff47c98b1fe8a74faf2cffee"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\SettingsPage.jsx": {
-    "mtime": 1781193842.536196,
-    "hash": "319fe3cb2d52babdd6b4a549db3f0f28"
+    "mtime": 1781296104.5281155,
+    "hash": "91cb4577291266310e08762b67ad453a"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\SlideshowDetailPage.jsx": {
     "mtime": 1781262317.346034,
@@ -292,8 +300,8 @@
     "hash": "64cb673db416b6c954cf0d1ec581bd07"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\app_log\\progress.md": {
-    "mtime": 1781288557.965413,
-    "hash": "058aa7252304a74898a994b4a5647ae3"
+    "mtime": 1781296104.5251157,
+    "hash": "ff1718145ee23515b47bcc7a39c48d8c"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\README.md": {
     "mtime": 1781227108.7427616,
@@ -312,8 +320,8 @@
     "hash": "7bca4f181734f831c6b6a9aa87ad9957"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\index.html": {
-    "mtime": 1781193842.507154,
-    "hash": "545dc35ffeb2d404b4baff5ac90d7d8a"
+    "mtime": 1781293356.5957837,
+    "hash": "a2e0b161594f6843003318735b9b9513"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\privacy.html": {
     "mtime": 1781193842.5093567,
@@ -330,5 +338,9 @@
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\mcp_server\\requirements.txt": {
     "mtime": 1780950055.720175,
     "hash": "ef9b994ab42368d3b8ce91843594594c"
+  },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\public\\slidr logo.png": {
+    "mtime": 1781121158.5103946,
+    "hash": "528cff03cadbffdd88c38a738c08c91b"
   }
 }
