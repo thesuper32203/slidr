@@ -207,13 +207,15 @@ function buildServer(userId) {
       const timer = setTimeout(() => ctrl.abort(), 55000)
       try {
         const r = await fetch(url, { headers: { 'X-API-Key': key }, signal: ctrl.signal })
-        if (!r.ok) return text(`Image search failed (HTTP ${r.status}). Try again.`)
+        if (!r.ok) fail(`Image search failed (HTTP ${r.status}). Try again.`)
         const urls = await r.json()
+        // Empty result is a normal outcome, not an error — return it as text.
         if (!Array.isArray(urls) || urls.length === 0)
           return text('No images found. Try a more descriptive lifestyle phrase.')
         return text([`Found ${urls.length} image(s) for "${query}":`, ...urls.map((u) => `- ${u}`)].join('\n'))
       } catch (e) {
-        return text(
+        if (e?.expected) throw e // re-raise fail() so the wrapper logs + flags it
+        fail(
           e.name === 'AbortError'
             ? 'Image search timed out. Try a smaller limit.'
             : 'Image search is temporarily unavailable. Try again.'
@@ -270,8 +272,8 @@ function buildServer(userId) {
         })
       )
       const ok = results.filter((x) => x.status === 'fulfilled').length
-      const fail = results.length - ok
-      return text(`✅ Added ${ok} image(s) to "${album.rows[0].name}".${fail ? ` ${fail} failed.` : ''}`)
+      const failed = results.length - ok
+      return text(`✅ Added ${ok} image(s) to "${album.rows[0].name}".${failed ? ` ${failed} failed.` : ''}`)
     }
   )
 
@@ -349,7 +351,7 @@ function buildServer(userId) {
       )
       const done = results.filter((x) => x.status === 'fulfilled').map((x) => x.value)
       const ok = done.length
-      const fail = results.length - ok
+      const failed = results.length - ok
 
       // Thumbnail = first slide that rendered (lowest position).
       const thumb = done.sort((a, b) => a.position - b.position)[0]
@@ -360,7 +362,7 @@ function buildServer(userId) {
         )
       }
 
-      const summary = `✅ Created slideshow "${outName}" [id: ${slideshowId}] — ${ok} slide(s) rendered.${fail ? ` ${fail} failed.` : ''}`
+      const summary = `✅ Created slideshow "${outName}" [id: ${slideshowId}] — ${ok} slide(s) rendered.${failed ? ` ${failed} failed.` : ''}`
       return text(summary)
     }
   )
