@@ -9,7 +9,6 @@ export default function SettingsPage() {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const [tiktokStatus, setTiktokStatus] = useState(null)
-  const tiktokCount = tiktokStatus?.accounts?.length ?? 0
 
   async function fetchTiktokStatus() {
     try {
@@ -50,11 +49,6 @@ export default function SettingsPage() {
       <section className="dash-card">
         <div className="dash-card__head">
           <h2>Connections</h2>
-          {tiktokCount > 0 && (
-            <span className="dash-card__count">
-              {tiktokCount} {tiktokCount === 1 ? 'connection' : 'connections'}
-            </span>
-          )}
         </div>
         <TikTokConnectCard connection={tiktokStatus} onDisconnect={fetchTiktokStatus} />
       </section>
