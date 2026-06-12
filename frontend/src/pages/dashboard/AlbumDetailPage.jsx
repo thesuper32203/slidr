@@ -23,7 +23,7 @@ export default function AlbumDetailPage() {
   const [notice, setNotice] = useState('')
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [confirmImg, setConfirmImg] = useState(null)
-  const [upgrade, setUpgrade] = useState('')
+  const [upgrade, setUpgrade] = useState(false)
 
   const fileInput = useRef(null)
   const folderInput = useRef(null)
@@ -72,7 +72,7 @@ export default function AlbumDetailPage() {
       return
     }
     if (images.length >= FREE_LIMITS.imagesPerAlbum) {
-      setUpgrade(`Free accounts can store up to ${FREE_LIMITS.imagesPerAlbum} pictures per album. Upgrade your account to get more space.`)
+      setUpgrade(true)
       return
     }
     setNotice('')
@@ -85,7 +85,7 @@ export default function AlbumDetailPage() {
         const { image } = await api.upload(`/albums/${albumId}/images`, file)
         added.push(image)
       } catch (e) {
-        if (e.code === 'LIMIT_REACHED') { hitLimit = true; setUpgrade(e.message); break }
+        if (e.code === 'LIMIT_REACHED') { hitLimit = true; setUpgrade(true); break }
         setNotice(`${file.name}: ${e.message}`)
       }
       done += 1
@@ -248,7 +248,7 @@ export default function AlbumDetailPage() {
         </div>
       )}
 
-      {upgrade && <UpgradeModal message={upgrade} onClose={() => setUpgrade('')} />}
+      {upgrade && <UpgradeModal onClose={() => setUpgrade(false)} />}
     </div>
   )
 }
