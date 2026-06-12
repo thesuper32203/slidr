@@ -3,6 +3,7 @@ import { api } from '../../lib/api'
 import EmptyState from '../../components/dashboard/EmptyState'
 
 let slideshowsCache = null
+const slideshowDetailsCache = {}
 
 export default function SlideshowsPage() {
   const [slideshows, setSlideshows] = useState(slideshowsCache || [])
@@ -23,19 +24,43 @@ export default function SlideshowsPage() {
         const fresh = data.slideshows || []
         slideshowsCache = fresh
         setSlideshows(fresh)
+        fresh.forEach((s) => {
+          if (!slideshowDetailsCache[s.id]) {
+            api.get(`/slideshows/${s.id}`).then((d) => {
+              slideshowDetailsCache[s.id] = d.slideshow
+              preloadImages(d.slideshow.slides || [])
+            }).catch(() => {})
+          }
+        })
       })
       .catch((e) => { if (active && slideshowsCache === null) setError(e.message) })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [])
 
+  function preloadImages(slides) {
+    slides.forEach((slide) => {
+      const img = new Image()
+      img.src = slide.image
+    })
+  }
+
   async function openPreview(s) {
+    const cached = slideshowDetailsCache[s.id]
+    if (cached) {
+      setPreview({ id: s.id, name: s.name, slides: cached.slides || [] })
+      setPreviewIdx(0)
+      preloadImages(cached.slides || [])
+      return
+    }
     setPreviewLoading(true)
     setPreview({ id: s.id, name: s.name, slides: [] })
     setPreviewIdx(0)
     try {
       const data = await api.get(`/slideshows/${s.id}`)
+      slideshowDetailsCache[s.id] = data.slideshow
       setPreview({ id: s.id, name: s.name, slides: data.slideshow.slides || [] })
+      preloadImages(data.slideshow.slides || [])
     } catch (e) {
       setError(e.message)
       setPreview(null)

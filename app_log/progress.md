@@ -1,5 +1,9 @@
 # Progress Log
 
+## 2026-06-12 — Slideshow preloading to eliminate preview load delay
+- Files changed: frontend/src/pages/dashboard/SlideshowsPage.jsx
+- Added module-level `slideshowDetailsCache`. On tab mount, background-fetches every slideshow's slides immediately after the list loads and preloads all images via `new Image()`. When user opens a preview, the cache is checked first — if warm, the overlay opens instantly with no loading spinner. Falls back to a fresh fetch if the user clicks before prefetch finishes.
+
 ## 2026-06-12 — TikTok preview overlay on Slideshows page
 - Files changed: frontend/src/pages/dashboard/SlideshowsPage.jsx, frontend/styles.css
 - Replaced <Link> card navigation with an onClick that fetches the slideshow's slides and opens a fullscreen 9:16 TikTok-style preview overlay. Left/right arrows navigate slides, Escape and backdrop click close it. Caption renders at the bottom with a gradient scrim. Keyboard bindings (ArrowLeft/Right/Escape) added via useEffect. CSS added for .tiktok-overlay, .tiktok-frame, .tiktok-arrow, .tiktok-close, .tiktok-frame__caption, .tiktok-frame__counter.
