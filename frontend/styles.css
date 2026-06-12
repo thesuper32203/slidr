@@ -1166,6 +1166,7 @@ img, svg { display: block; }
   width: 100%;
   padding: 0;
   display: block;
+  color: inherit;
 }
 .album-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
 .album-card-wrap { position: relative; }
