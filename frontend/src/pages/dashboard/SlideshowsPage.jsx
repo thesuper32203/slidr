@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState, useCallback } from 'react'
 import { api } from '../../lib/api'
 import EmptyState from '../../components/dashboard/EmptyState'
 
@@ -10,6 +9,10 @@ export default function SlideshowsPage() {
   const [confirm, setConfirm] = useState(null)
   const [deleting, setDeleting] = useState(false)
 
+  const [preview, setPreview] = useState(null)
+  const [previewIdx, setPreviewIdx] = useState(0)
+  const [previewLoading, setPreviewLoading] = useState(false)
+
   useEffect(() => {
     let active = true
     api.get('/slideshows')
@@ -18,6 +21,45 @@ export default function SlideshowsPage() {
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [])
+
+  async function openPreview(s) {
+    setPreviewLoading(true)
+    setPreview({ id: s.id, name: s.name, slides: [] })
+    setPreviewIdx(0)
+    try {
+      const data = await api.get(`/slideshows/${s.id}`)
+      setPreview({ id: s.id, name: s.name, slides: data.slideshow.slides || [] })
+    } catch (e) {
+      setError(e.message)
+      setPreview(null)
+    } finally {
+      setPreviewLoading(false)
+    }
+  }
+
+  function closePreview() {
+    setPreview(null)
+    setPreviewIdx(0)
+  }
+
+  const prevSlide = useCallback(() => {
+    setPreviewIdx((i) => Math.max(0, i - 1))
+  }, [])
+
+  const nextSlide = useCallback(() => {
+    setPreviewIdx((i) => preview ? Math.min(preview.slides.length - 1, i + 1) : i)
+  }, [preview])
+
+  useEffect(() => {
+    if (!preview) return
+    function onKey(e) {
+      if (e.key === 'ArrowLeft')  prevSlide()
+      if (e.key === 'ArrowRight') nextSlide()
+      if (e.key === 'Escape')     closePreview()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [preview, prevSlide, nextSlide])
 
   async function handleDelete() {
     if (!confirm) return
@@ -32,6 +74,8 @@ export default function SlideshowsPage() {
       setDeleting(false)
     }
   }
+
+  const currentSlide = preview?.slides[previewIdx]
 
   return (
     <div className="dash-page">
@@ -56,13 +100,13 @@ export default function SlideshowsPage() {
         <div className="album-grid">
           {slideshows.map((s) => (
             <div key={s.id} className="album-card-wrap">
-              <Link className="album-card" to={`/dashboard/slideshows/${s.id}`}>
+              <button className="album-card" onClick={() => openPreview(s)}>
                 <div className="album-card__cover" style={s.thumbnail ? { backgroundImage: `url(${s.thumbnail})` } : undefined} />
                 <div className="album-card__body">
                   <h3>{s.name}</h3>
                   <p>{s.slide_count} slide{s.slide_count === 1 ? '' : 's'}</p>
                 </div>
-              </Link>
+              </button>
               <button
                 className="album-card__delete"
                 title="Delete slideshow"
@@ -82,7 +126,7 @@ export default function SlideshowsPage() {
           <div className="modal__card" onMouseDown={(e) => e.stopPropagation()}>
             <h2 className="modal__title">Delete this slideshow?</h2>
             <p className="dash-card__note" style={{ marginBottom: '22px' }}>
-              “{confirm.name}” and all {confirm.slide_count} of its slides will be permanently removed.
+              "{confirm.name}" and all {confirm.slide_count} of its slides will be permanently removed.
             </p>
             <div className="modal__actions">
               <button className="btn btn--ghost btn--sm" disabled={deleting} onClick={() => setConfirm(null)}>Cancel</button>
@@ -90,6 +134,46 @@ export default function SlideshowsPage() {
                 {deleting ? 'Deleting…' : 'Delete'}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {preview && (
+        <div className="tiktok-overlay" onMouseDown={closePreview}>
+          <div className="tiktok-scene" onMouseDown={(e) => e.stopPropagation()}>
+            <button
+              className="tiktok-arrow tiktok-arrow--left"
+              disabled={previewIdx === 0}
+              onClick={prevSlide}
+            >‹</button>
+
+            <div className="tiktok-frame">
+              {previewLoading ? (
+                <div className="tiktok-frame__empty">Loading…</div>
+              ) : currentSlide ? (
+                <>
+                  <img className="tiktok-frame__img" src={currentSlide.image} alt="" />
+                  {currentSlide.caption && (
+                    <div className="tiktok-frame__caption">{currentSlide.caption}</div>
+                  )}
+                </>
+              ) : (
+                <div className="tiktok-frame__empty">No slides</div>
+              )}
+              {!previewLoading && preview.slides.length > 0 && (
+                <div className="tiktok-frame__counter">
+                  {previewIdx + 1} / {preview.slides.length}
+                </div>
+              )}
+            </div>
+
+            <button
+              className="tiktok-arrow tiktok-arrow--right"
+              disabled={previewIdx >= preview.slides.length - 1}
+              onClick={nextSlide}
+            >›</button>
+
+            <button className="tiktok-close" onClick={closePreview}>×</button>
           </div>
         </div>
       )}

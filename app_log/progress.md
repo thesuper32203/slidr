@@ -1,5 +1,9 @@
 # Progress Log
 
+## 2026-06-12 — TikTok preview overlay on Slideshows page
+- Files changed: frontend/src/pages/dashboard/SlideshowsPage.jsx, frontend/styles.css
+- Replaced <Link> card navigation with an onClick that fetches the slideshow's slides and opens a fullscreen 9:16 TikTok-style preview overlay. Left/right arrows navigate slides, Escape and backdrop click close it. Caption renders at the bottom with a gradient scrim. Keyboard bindings (ArrowLeft/Right/Escape) added via useEffect. CSS added for .tiktok-overlay, .tiktok-frame, .tiktok-arrow, .tiktok-close, .tiktok-frame__caption, .tiktok-frame__counter.
+
 ## 2026-06-12 — Error logging/catching + agent-facing errors + tool docs
 - Files changed: api/mcp.js, backend/src/lib/logger.js (new), backend/src/index.js, app_log/progress.md
 - MCP: added fail() for expected failures, logToolError() (single-line JSON to stderr — the only durable sink on Vercel), and makeRegister() which wraps every tool handler in try/catch. Thrown errors are now caught, logged, and returned to the agent as a structured `{ isError: true }` text result prefixed with "❌" instead of crashing the request. Converted bare `throw new Error()` and config-failure `return text()` paths to fail(). Enriched tool descriptions + INSTRUCTIONS with "Returns:" docs and the error-format convention.
