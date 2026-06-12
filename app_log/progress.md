@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-12 — Parallelize create_slideshow render (fix client timeout)
+- Files changed: api/mcp.js (create_slideshow tool)
+- Live MCP test of all 7 tools passed except create_slideshow, which rendered slides sequentially (sign → POST /render up to 20s → upload, per slide). 4 captions exceeded the MCP client request timeout; the client returned an error while the server kept rendering, and res.on('close') tore down the handler mid-render — leaving a partial album (3/4 slides) and no album id in the response.
+- Fix: replaced the sequential for-loop with Promise.allSettled over captions (mirrors add_album_images), position = caption index so concurrent inserts don't race on order. Wall-time now ~max(single render) instead of sum, keeping 4+ slide jobs under the timeout. ok/fail summary unchanged.
+- Branch fix/slideshow-parallel-render. Test albums from the live run still in account (MCP Live Test Slideshow, MCP Live Test — cozy fall coffee) — to be cleaned up.
+
 ## 2026-06-08 — Implement add_album_images (search → Supabase → album)
 - Files changed: api/mcp.js (un-stub add_album_images; remove MIGRATING const; INSTRUCTIONS full workflow)
 - Un-stubbed the Vercel MCP `add_album_images`: validates album ownership, fetches each URL server-side (`fetch`, 15s timeout), uploads the ORIGINAL bytes to Supabase Storage `slidr-media` at `${userId}/${albumId}/${uuid}.${ext}`, inserts `public.images` rows (storage_path, source_url, position). Mirrors the existing api/albums/[id]/images.js uploader (no re-encode/sharp — decision: store originals, matches the browser uploader). Batch runs in parallel via Promise.allSettled with pre-assigned positions (base = max(position)+1, then base+i) to avoid a race; caps at 20; returns an added/failed summary. Content types: jpg/png/webp; skips others; 10MB/image guard.

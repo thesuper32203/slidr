@@ -260,33 +260,33 @@ function buildServer(userId) {
       const newAlbumId = newAlbum.rows[0].id
       const renderBase = base.replace(/\/$/, '')
 
-      let ok = 0
-      let fail = 0
-      for (let i = 0; i < captions.length; i++) {
-        const img = images[i % images.length]
-        const bgUrl = await signView(img.storage_path)
-        if (!bgUrl) { fail++; continue }
-        try {
+      // Render all slides in parallel — sequential rendering blew past the MCP
+      // client's request timeout (each /render call can take ~20s). Positions
+      // are the caption index, so concurrent inserts never race on order.
+      const results = await Promise.allSettled(
+        captions.map(async (caption, i) => {
+          const img = images[i % images.length]
+          const bgUrl = await signView(img.storage_path)
+          if (!bgUrl) throw new Error('could not sign background')
           const r = await fetch(`${renderBase}/render`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
-            body: JSON.stringify({ image_url: bgUrl, text: captions[i] }),
+            body: JSON.stringify({ image_url: bgUrl, text: caption }),
             signal: AbortSignal.timeout(20000),
           })
-          if (!r.ok) { fail++; continue }
+          if (!r.ok) throw new Error(`render HTTP ${r.status}`)
           const buf = Buffer.from(await r.arrayBuffer())
           const path = `${userId}/${newAlbumId}/${randomUUID()}.png`
           const { error: upErr } = await bucket().upload(path, buf, { contentType: 'image/png', upsert: false })
-          if (upErr) { fail++; continue }
+          if (upErr) throw new Error(upErr.message)
           await pool.query(
             'insert into public.images (user_id, album_id, storage_path, position) values ($1, $2, $3, $4)',
             [userId, newAlbumId, path, i]
           )
-          ok++
-        } catch {
-          fail++
-        }
-      }
+        })
+      )
+      const ok = results.filter((x) => x.status === 'fulfilled').length
+      const fail = results.length - ok
 
       const summary = `✅ Created slideshow album "${outName}" [id: ${newAlbumId}] — ${ok} slide(s) rendered.${fail ? ` ${fail} failed.` : ''}`
       return text(summary)
