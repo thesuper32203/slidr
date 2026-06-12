@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-12 — Delete slideshow from the Slideshows grid
+- Files changed: backend/src/routes/slideshows.js, frontend/src/pages/dashboard/SlideshowsPage.jsx, frontend/styles.css
+- Added DELETE /api/slideshows/:id (ownership-checked): removes slide PNGs from storage (bucket().remove), deletes slides rows then the slideshow row. Mirrors the albums delete route.
+- SlideshowsPage: each card wrapped in .album-card-wrap with a hover-reveal trash button (.album-card__delete, top-right). Click opens a confirm modal; on confirm calls api.del and drops the card from state. Build passes.
+- Deploys: backend route → Railway; UI → Vercel. Branch feat/delete-slideshow.
+
 ## 2026-06-12 — Slideshow caption style: outlined white text, no scrim bar
 - Files changed: mcp_server/server.py (/render endpoint)
 - User wants TikTok-style captions (bold white text with thick black outline drawn straight on the photo), not a black scrim bar over the bottom 40% with centered text.

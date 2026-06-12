@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
-import { signViewBatch } from '../lib/storage.js'
+import { bucket, signViewBatch, storageReady } from '../lib/storage.js'
 
 export const slideshowsRouter = Router()
 
@@ -63,5 +63,27 @@ slideshowsRouter.get('/:id', async (req, res, next) => {
       image: s.image_url ? signedMap[s.image_url] ?? null : null,
     }))
     res.json({ slideshow: { ...showRes.rows[0], slides } })
+  } catch (e) { next(e) }
+})
+
+slideshowsRouter.delete('/:id', async (req, res, next) => {
+  try {
+    const owned = await pool.query(
+      'select id from public.slideshows where id = $1 and user_id = $2',
+      [req.params.id, req.user.id]
+    )
+    if (!owned.rows[0]) return res.status(404).json({ error: 'Slideshow not found' })
+
+    if (storageReady()) {
+      const { rows: slides } = await pool.query(
+        'select image_url from public.slides where slideshow_id = $1 and user_id = $2',
+        [req.params.id, req.user.id]
+      )
+      const paths = slides.map((s) => s.image_url).filter(Boolean)
+      if (paths.length) await bucket().remove(paths)
+    }
+    await pool.query('delete from public.slides where slideshow_id = $1 and user_id = $2', [req.params.id, req.user.id])
+    await pool.query('delete from public.slideshows where id = $1 and user_id = $2', [req.params.id, req.user.id])
+    res.status(204).end()
   } catch (e) { next(e) }
 })
