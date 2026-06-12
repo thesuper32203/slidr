@@ -1,18 +1,13 @@
-# Graph Report - slidr  (2026-06-12)
+# Graph Report - .  (2026-06-12)
 
 ## Corpus Check
-- 75 files · ~58,639 words
+- 0 files · ~99,999 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 276 nodes · 311 edges · 40 communities detected
-- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.82)
-- Token cost: 0 input · 0 output
-
-## Graph Freshness
-- Built from commit: `c29d5e6e`
-- Run `git rev-parse HEAD` and compare to check if the graph is stale.
-- Run `graphify update .` after code changes (no API cost).
+- 286 nodes · 323 edges · 41 communities detected
+- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 43 edges (avg confidence: 0.83)
+- Token cost: 0 input · 46,209 output
 
 ## Community Hubs (Navigation)
 - [[_COMMUNITY_Community 0|Community 0]]
@@ -55,6 +50,7 @@
 - [[_COMMUNITY_Community 37|Community 37]]
 - [[_COMMUNITY_Community 38|Community 38]]
 - [[_COMMUNITY_Community 39|Community 39]]
+- [[_COMMUNITY_Community 40|Community 40]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSessionUser()` - 22 edges
@@ -69,18 +65,18 @@
 10. `_uid()` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Progress log: Onboarding flow build` --references--> `Onboarding Page (6-step)`  [INFERRED]
-  app_log/progress.md → frontend/src/pages/Onboarding.jsx
-- `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)` --references--> `Hero Start free CTA`  [INFERRED]
-  docs/onboarding-flow-spec.md → frontend/src/components/Hero.jsx
-- `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)` --references--> `CTAStrip Start free CTA`  [INFERRED]
-  docs/onboarding-flow-spec.md → frontend/src/components/CTAStrip.jsx
-- `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)` --references--> `Pricing tier Get started CTAs`  [INFERRED]
-  docs/onboarding-flow-spec.md → frontend/src/components/Pricing.jsx
-- `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)` --references--> `Navbar Get started CTA`  [INFERRED]
-  docs/onboarding-flow-spec.md → frontend/src/components/Navbar.jsx
+- `Onboarding Page (6-step)` --references--> `Progress log: Onboarding flow build`  [INFERRED]
+  frontend/src/pages/Onboarding.jsx → app_log/progress.md
+- `Hero Start free CTA` --references--> `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)`  [INFERRED]
+  frontend/src/components/Hero.jsx → docs/onboarding-flow-spec.md
+- `CTAStrip Start free CTA` --references--> `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)`  [INFERRED]
+  frontend/src/components/CTAStrip.jsx → docs/onboarding-flow-spec.md
+- `Pricing tier Get started CTAs` --references--> `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)`  [INFERRED]
+  frontend/src/components/Pricing.jsx → docs/onboarding-flow-spec.md
+- `Navbar Get started CTA` --references--> `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)`  [INFERRED]
+  frontend/src/components/Navbar.jsx → docs/onboarding-flow-spec.md
 
-## Communities (63 total, 33 thin omitted)
+## Communities (64 total, 33 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.13
@@ -103,15 +99,19 @@ Cohesion: 0.29
 Nodes (5): bufferBody(), buildServer(), handler(), makeRegister(), userIdFromToken()
 
 ### Community 5 - "Community 5"
+Cohesion: 0.27
+Nodes (10): better-auth Session/OAuth, MCP OAuth Login Resume Flow, Dev Login API Handler, isLocalHost Gate, next Param Same-Origin Redirect, Login Page Component, Dev Login Button (local-only), handleGoogle Sign-In Handler (+2 more)
+
+### Community 6 - "Community 6"
 Cohesion: 0.42
 Nodes (8): add_image(), create_album(), get_album(), get_images(), get_user(), list_albums(), _run(), user_id_for_token()
 
-### Community 6 - "Community 6"
+### Community 7 - "Community 7"
 Cohesion: 0.6
 Nodes (3): emit(), logError(), logInfo()
 
 ## Knowledge Gaps
-- **17 isolated node(s):** `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive` (+12 more)
+- **21 isolated node(s):** `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive` (+16 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -119,11 +119,11 @@ Nodes (3): emit(), logError(), logInfo()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `getSessionUser()` connect `Community 0` to `Community 2`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Why does `readJson()` connect `Community 2` to `Community 0`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Why does `signView()` connect `Community 2` to `Community 0`, `Community 4`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getSessionUser()` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 8 inferred relationships involving `readJson()` (e.g. with `handler()` and `handler()`) actually correct?**
