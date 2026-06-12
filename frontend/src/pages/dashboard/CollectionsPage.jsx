@@ -11,11 +11,11 @@ export default function CollectionsPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
-  const [upgrade, setUpgrade] = useState('')
+  const [upgrade, setUpgrade] = useState(false)
 
   function startCreate() {
     if (albums.length >= FREE_LIMITS.albums) {
-      setUpgrade(`Free accounts can create up to ${FREE_LIMITS.albums} albums. Upgrade your account to get more space.`)
+      setUpgrade(true)
       return
     }
     setCreating(true)
@@ -79,11 +79,11 @@ export default function CollectionsPage() {
         <CreateAlbumModal
           onClose={() => setCreating(false)}
           onCreated={handleCreated}
-          onLimit={(msg) => { setCreating(false); setUpgrade(msg) }}
+          onLimit={() => { setCreating(false); setUpgrade(true) }}
         />
       )}
 
-      {upgrade && <UpgradeModal message={upgrade} onClose={() => setUpgrade('')} />}
+      {upgrade && <UpgradeModal onClose={() => setUpgrade(false)} />}
     </div>
   )
 }
