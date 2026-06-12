@@ -1,0 +1,50 @@
+import { fileURLToPath } from 'node:url'
+import { dirname, resolve } from 'node:path'
+import dotenv from 'dotenv'
+
+// Local dev: reuse the repo-root .env.local so secrets aren't duplicated.
+// On Railway there is no such file and env vars come from the dashboard.
+const __dirname = dirname(fileURLToPath(import.meta.url))
+dotenv.config({ path: resolve(__dirname, '../../.env.local') })
+
+const express = (await import('express')).default
+const cors = (await import('cors')).default
+const { pool } = await import('./lib/db.js')
+const { scriptsRouter } = await import('./routes/scripts.js')
+
+const app = express()
+
+const allowedOrigins = [
+  process.env.BETTER_AUTH_URL,
+  ...(process.env.CORS_ORIGINS || '').split(','),
+  'http://localhost:4000',
+  'http://localhost:5173',
+].map((o) => o?.trim()).filter(Boolean)
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true,
+}))
+app.use(express.json())
+
+app.get('/health', async (req, res) => {
+  try {
+    await pool.query('select 1')
+    res.json({ ok: true, db: 'up' })
+  } catch (e) {
+    res.status(500).json({ ok: false, db: 'down', error: e.message })
+  }
+})
+
+app.use('/api/scripts', scriptsRouter)
+
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  console.error(err)
+  res.status(500).json({ error: err?.message || 'Internal error' })
+})
+
+const port = process.env.PORT || 8080
+app.listen(port, () => {
+  console.log(`slidr-api listening on :${port}`)
+})

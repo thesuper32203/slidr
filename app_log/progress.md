@@ -144,3 +144,9 @@
 ## 2026-06-11 — Localhost dev login (skip OAuth)
 - Files changed: api/_lib/auth.js, api/dev-login.js, frontend/src/pages/Login.jsx
 - Added a localhost-only test login so the dashboard can be used without Google OAuth. Email/password is enabled in better-auth only when VERCEL_ENV is development/unset (and DISABLE_DEV_LOGIN != 1). /api/dev-login seeds + signs in a test account (dev@slidr.local) via better-auth and forwards the real session cookie, then redirects to /dashboard. Endpoint returns 404 on any deployed env and unless the request host is localhost. A "Dev login (skip OAuth)" button shows on /login only when hostname is localhost.
+
+## 2026-06-11 — Express backend (scripts), step 1 of Railway migration
+- Files changed: backend/package.json, backend/.gitignore, backend/README.md, backend/src/index.js, backend/src/lib/db.js, backend/src/lib/auth.js, backend/src/routes/scripts.js
+- Scaffolded an Express API in backend/ that ports the 3 scripts endpoints (list/create, get/rename/delete, add page with 10-page cap). better-auth runs as the session "checker" only (getSessionUser); login/cookie still issued by Vercel. db.js auto-disables SSL for localhost/sslmode=disable (fixes the local "server does not support SSL" error). Frontend untouched — reached later via a Vercel /api/scripts/* rewrite to Railway.
+- Verified locally against live Supabase: GET /health 200 (db up), GET /api/scripts 401 without cookie, and a full authenticated flow (list/create/add-page/get/delete) using a minted better-auth cookie — proving cross-instance cookie validation (the mechanism Railway will rely on).
+- Next: user creates Railway project (root dir backend/, env vars incl. matching BETTER_AUTH_SECRET + DATABASE_URL), then add the vercel.json rewrite and verify in prod. Existing Vercel api/scripts files kept as fallback until cutover.
