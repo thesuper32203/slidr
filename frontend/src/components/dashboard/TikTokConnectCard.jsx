@@ -1,5 +1,10 @@
-export default function TikTokConnectCard({ connection }) {
-  const connected = Boolean(connection?.username)
+export default function TikTokConnectCard({ connection, onDisconnect }) {
+  const connected = Boolean(connection?.connected)
+
+  async function handleDisconnect() {
+    await fetch('/api/tiktok/disconnect', { method: 'DELETE', credentials: 'include' })
+    onDisconnect?.()
+  }
 
   return (
     <div className="connect-card">
@@ -19,7 +24,7 @@ export default function TikTokConnectCard({ connection }) {
         </div>
       </div>
       {connected ? (
-        <button className="btn btn--ghost btn--sm" disabled>Disconnect</button>
+        <button className="btn btn--ghost btn--sm" onClick={handleDisconnect}>Disconnect</button>
       ) : (
         <a className="btn btn--primary btn--sm" href="/api/tiktok/connect">Connect TikTok</a>
       )}

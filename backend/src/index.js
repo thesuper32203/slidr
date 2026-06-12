@@ -14,6 +14,7 @@ const { scriptsRouter } = await import('./routes/scripts.js')
 const { albumsRouter } = await import('./routes/albums.js')
 const { imagesRouter } = await import('./routes/images.js')
 const { slideshowsRouter } = await import('./routes/slideshows.js')
+const { tiktokRouter } = await import('./routes/tiktok.js')
 
 const app = express()
 
@@ -43,6 +44,7 @@ app.use('/api/scripts', scriptsRouter)
 app.use('/api/albums', albumsRouter)
 app.use('/api/images', imagesRouter)
 app.use('/api/slideshows', slideshowsRouter)
+app.use('/api/tiktok', tiktokRouter)
 
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {

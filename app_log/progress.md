@@ -1,5 +1,9 @@
 # Progress Log
 
+## 2026-06-12 — TikTok OAuth connection flow
+- Files changed: backend/src/routes/tiktok.js (new), backend/src/index.js, vercel.json, frontend/src/pages/dashboard/SettingsPage.jsx, frontend/src/components/dashboard/TikTokConnectCard.jsx
+- Added full TikTok OAuth 2.0 flow: /connect redirects to TikTok auth, /callback exchanges code + saves tokens, /status returns connection info, /disconnect removes it. DB tables tiktok_connections and tiktok_oauth_states created in Supabase. Frontend fetches status on mount and enables the Disconnect button.
+
 ## 2026-06-12 — ROOT CAUSE: DejaVu font missing on Cloud Run image
 - Files changed: mcp_server/Dockerfile, mcp_server/server.py
 - Symptom: caption font size changes (scrim→outline, 36px, w//18) had no visible effect — text always microscopic. Measured rendered glyph height = 6px regardless of font_size.
@@ -203,3 +207,7 @@
 ## 2026-06-11 — Codify Express/Railway convention + close session
 - Files changed: CLAUDE.md, graphify-out/*
 - Added "Backend — Express on Railway" section to CLAUDE.md: all NEW endpoints go in backend/ Express routes (not new Vercel api/ functions); documented the add-endpoint steps + Railway env vars. Fixed session-end command to `graphify update .`. Migration frozen here by user decision (scripts/albums/images on Railway; auth/mcp/oauth/api-keys/v1 stay on Vercel — 8 functions). Rebuilt graph (251 nodes, 282 edges, 60 communities).
+
+## 2026-06-12 — MCP welcome/onboarding flow
+- Files changed: api/mcp.js
+- Added three MCP tools: welcome (first-timer detection), get_tutorial (static guide), set_intro_preference (skip flag). Backed by new public.user_mcp_prefs Supabase table (applied via migration).

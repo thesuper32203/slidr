@@ -1,4 +1,5 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useState, useEffect } from 'react'
 import { signOut } from '../../lib/auth-client'
 import PlanBadge from '../../components/dashboard/PlanBadge'
 import TikTokConnectCard from '../../components/dashboard/TikTokConnectCard'
@@ -6,6 +7,22 @@ import ApiKeysCard from '../../components/dashboard/ApiKeysCard'
 
 export default function SettingsPage() {
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [tiktokStatus, setTiktokStatus] = useState(null)
+
+  async function fetchTiktokStatus() {
+    try {
+      const res = await fetch('/api/tiktok/status', { credentials: 'include' })
+      if (res.ok) setTiktokStatus(await res.json())
+    } catch {}
+  }
+
+  useEffect(() => {
+    fetchTiktokStatus()
+    if (searchParams.get('tiktok') === 'connected') {
+      setSearchParams({}, { replace: true })
+    }
+  }, [])
 
   async function handleSignOut() {
     await signOut()
@@ -33,7 +50,7 @@ export default function SettingsPage() {
         <div className="dash-card__head">
           <h2>Connections</h2>
         </div>
-        <TikTokConnectCard />
+        <TikTokConnectCard connection={tiktokStatus} onDisconnect={fetchTiktokStatus} />
       </section>
 
       <ApiKeysCard />
