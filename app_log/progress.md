@@ -261,3 +261,7 @@
   set post-login destination to /api/auth/mcp/authorize?<same params> so better-auth
   resumes and issues the code. Also handles the already-signed-in case via a full
   redirect. dev-login now honors a same-origin ?next= for the same resume.
+
+## 2026-06-07 — Reverse-engineered Vyral MCP (core pipeline spec)
+- Files changed: docs/vyral-mcp-spec.md (new)
+- Inspected all 25 Vyral MCP tool schemas (read-only, no tool calls). Wrote a core-pipeline spec: reverse-engineered data model (collections/images/slideshows/slides), exact tool contracts (search_pinterest/create_collection/add_collection_image/build_slideshow/update_slide/download), the end-to-end loop, a mapping onto slidr's existing albums+images+Supabase model, the renderer gap (build_slideshow is not exposed — must be built; recommended @napi-rs/canvas), proposed slideshows/slides SQL + /api/v1 endpoints, and gotchas (no-emoji captions, reject baked-in-text images, slideshow-wide textPosition). Image sourcing is the swap point for the user's own image-search library.
