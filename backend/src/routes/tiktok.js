@@ -102,8 +102,7 @@ tiktokRouter.get('/callback', async (req, res, next) => {
          (user_id, open_id, username, avatar_url, access_token, refresh_token,
           access_token_expires_at, refresh_token_expires_at, scope, updated_at)
        values ($1,$2,$3,$4,$5,$6,$7,$8,$9,now())
-       on conflict (user_id) do update set
-         open_id = excluded.open_id,
+       on conflict (user_id, open_id) do update set
          username = excluded.username,
          avatar_url = excluded.avatar_url,
          access_token = excluded.access_token,
@@ -136,11 +135,11 @@ tiktokRouter.get('/status', async (req, res, next) => {
     if (!user) return res.status(401).json({ error: 'Unauthorized' })
 
     const { rows } = await pool.query(
-      `select username, avatar_url from public.tiktok_connections where user_id = $1`,
+      `select open_id, username, avatar_url from public.tiktok_connections
+        where user_id = $1 order by created_at asc`,
       [user.id]
     )
-    if (!rows.length) return res.json({ connected: false })
-    res.json({ connected: true, username: rows[0].username, avatar_url: rows[0].avatar_url })
+    res.json({ accounts: rows })
   } catch (e) { next(e) }
 })
 
@@ -150,7 +149,13 @@ tiktokRouter.delete('/disconnect', async (req, res, next) => {
     const user = await getSessionUser(req)
     if (!user) return res.status(401).json({ error: 'Unauthorized' })
 
-    await pool.query(`delete from public.tiktok_connections where user_id = $1`, [user.id])
+    const { open_id } = req.body ?? {}
+    if (!open_id) return res.status(400).json({ error: 'open_id required' })
+
+    await pool.query(
+      `delete from public.tiktok_connections where user_id = $1 and open_id = $2`,
+      [user.id, open_id]
+    )
     res.json({ ok: true })
   } catch (e) { next(e) }
 })

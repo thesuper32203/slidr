@@ -217,3 +217,9 @@
 ## 2026-06-12 — MCP welcome/onboarding flow
 - Files changed: api/mcp.js
 - Added three MCP tools: welcome (first-timer detection), get_tutorial (static guide), set_intro_preference (skip flag). Backed by new public.user_mcp_prefs Supabase table (applied via migration).
+
+## 2026-06-12 — TikTok multi-account support
+- Files changed: backend/src/routes/tiktok.js, frontend/src/components/dashboard/TikTokConnectCard.jsx, frontend/styles.css; DB migration tiktok_connections_multi_account
+- Dropped unique(user_id) on tiktok_connections, added unique(user_id, open_id) so one Slidr user can link multiple distinct TikTok accounts (no dupes of the same account).
+- callback upsert now conflicts on (user_id, open_id); status returns { accounts: [...] }; disconnect takes open_id in body and deletes by (user_id, open_id).
+- Card renders one row per connected account with its own Disconnect button plus an "Add another account" link to /api/tiktok/connect.
