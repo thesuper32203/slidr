@@ -97,7 +97,7 @@ export default function Onboarding() {
   }
 
   function start() {
-    navigate('/login')
+    navigate('/dashboard')
   }
 
   return (
