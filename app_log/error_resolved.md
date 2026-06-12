@@ -10,3 +10,6 @@
 
 ## Vercel search_images returns "not configured"/error after setting env vars
 **Error:** `search_images` returned the not-configured/temporarily-unavailable branch even though `vercel env add` reported success; `vercel env pull` showed `SCRAPER_URL=""`/`SCRAPER_API_KEY=""`. | **Cause:** piping a value to `vercel env add` from PowerShell (`"x" | vercel env add`) set empty values; separately, `vercel env pull` masks CLI-added "sensitive" vars as `""` so it can't be used to verify. | **Fix:** re-add via `cmd /c "echo <value>| vercel env add NAME production"`, then `vercel --prod`; verify by calling the tool, not by `env pull`. | **Files:** (Vercel project env: SCRAPER_URL, SCRAPER_API_KEY)
+
+## TikTok callback redirect double /dashboard
+**Error:** Post-connect redirect went to /dashboard/dashboard/settings?tiktok=connected (404) | **Cause:** Hardcoded double "dashboard" segment in callback redirect | **Fix:** Redirect to /dashboard/settings?tiktok=connected | **Files:** backend/src/routes/tiktok.js
