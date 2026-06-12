@@ -1,5 +1,10 @@
 # Progress Log
 
+## 2026-06-12 — Caption font back to proportional scaling
+- Files changed: mcp_server/server.py
+- Fixed 36px was unreadable on real Pinterest images (1024px+ wide → 36px = 3.5% of width). E2E test confirmed the whole MCP flow works but the caption was a tiny line.
+- font_size = max(28, w // 18): ~57px on a 1024px image, stays proportional across sizes, 28px floor for tiny images. Branch feat/caption-scale-w18 → Cloud Run.
+
 ## 2026-06-12 — Delete slideshow from the Slideshows grid
 - Files changed: backend/src/routes/slideshows.js, frontend/src/pages/dashboard/SlideshowsPage.jsx, frontend/styles.css
 - Added DELETE /api/slideshows/:id (ownership-checked): removes slide PNGs from storage (bucket().remove), deletes slides rows then the slideshow row. Mirrors the albums delete route.
