@@ -223,3 +223,8 @@
 - Dropped unique(user_id) on tiktok_connections, added unique(user_id, open_id) so one Slidr user can link multiple distinct TikTok accounts (no dupes of the same account).
 - callback upsert now conflicts on (user_id, open_id); status returns { accounts: [...] }; disconnect takes open_id in body and deletes by (user_id, open_id).
 - Card renders one row per connected account with its own Disconnect button plus an "Add another account" link to /api/tiktok/connect.
+
+## 2026-06-12 — Revert TikTok to single account
+- Files changed: backend/src/routes/tiktok.js, frontend/src/components/dashboard/TikTokConnectCard.jsx, frontend/src/pages/dashboard/SettingsPage.jsx, frontend/styles.css; DB migration tiktok_connections_revert_single_account
+- Multi-account UX wasn't seamless (TikTok auto-reauthorizes the logged-in account), so reverted to one TikTok account per user.
+- DB: dropped unique(user_id, open_id), de-duped, restored unique(user_id). Backend: callback upserts on (user_id), status returns {connected, username, avatar_url}, disconnect deletes by user_id. Frontend: single-account card, removed connection count + add-account link and their styles.

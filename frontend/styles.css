@@ -1121,17 +1121,6 @@ img, svg { display: block; }
   font-size: 19px;
   font-weight: 600;
 }
-.dash-card__count {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  border: 1px solid var(--accent-line);
-  padding: 4px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
 .dash-card__note {
   color: var(--muted);
   font-size: 15px;
@@ -1433,16 +1422,6 @@ img, svg { display: block; }
 .connect-card__icon svg { width: 22px; height: 22px; }
 .connect-card h3 { font-size: 16px; margin-bottom: 4px; }
 .connect-card p { color: var(--muted); font-size: 14px; }
-img.connect-card__icon { object-fit: cover; }
-.connect-card + .connect-card { margin-top: 12px; }
-.connect-card__add {
-  display: inline-block;
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--accent, var(--text));
-  text-decoration: none;
-}
-.connect-card__add:hover { text-decoration: underline; }
 
 /* ---------- API key table ---------- */
 .key-table {
