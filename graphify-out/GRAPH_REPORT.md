@@ -1,16 +1,16 @@
 # Graph Report - slidr  (2026-06-12)
 
 ## Corpus Check
-- 72 files · ~57,403 words
+- 75 files · ~58,639 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 266 nodes · 302 edges · 40 communities detected
-- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.82)
+- 276 nodes · 311 edges · 40 communities detected
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8d729eaa`
+- Built from commit: `c29d5e6e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -80,26 +80,26 @@
 - `CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)` --references--> `Navbar Get started CTA`  [INFERRED]
   docs/onboarding-flow-spec.md → frontend/src/components/Navbar.jsx
 
-## Communities (61 total, 33 thin omitted)
+## Communities (63 total, 33 thin omitted)
 
 ### Community 0 - "Community 0"
+Cohesion: 0.13
+Nodes (11): handler(), handler(), handler(), handler(), handler(), getSessionUser(), rawBody(), limitResponse() (+3 more)
+
+### Community 1 - "Community 1"
 Cohesion: 0.08
 Nodes (23): BaseHTTPMiddleware, BaseModel, add_album_images(), BearerAuthMiddleware, create_album(), get_album_pictures(), list_albums(), List all your slidr albums (image collections).      Returns each album's name (+15 more)
 
-### Community 1 - "Community 1"
-Cohesion: 0.14
-Nodes (12): handler(), handler(), handler(), handler(), getApiKeyUser(), readJson(), signView(), handler() (+4 more)
-
 ### Community 2 - "Community 2"
-Cohesion: 0.17
-Nodes (9): handler(), handler(), handler(), handler(), getSessionUser(), rawBody(), bucket(), signViewBatch() (+1 more)
+Cohesion: 0.16
+Nodes (11): handler(), handler(), handler(), getApiKeyUser(), readJson(), signView(), handler(), handler() (+3 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.16
 Nodes (17): Route /dashboard/collections, Route /login, Route /onboarding, App Router (Routes), CTAStrip Start free CTA, Footer Start free link, Hero Start free CTA, Navbar Get started CTA (+9 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.33
+Cohesion: 0.29
 Nodes (5): bufferBody(), buildServer(), handler(), makeRegister(), userIdFromToken()
 
 ### Community 5 - "Community 5"
@@ -118,12 +118,12 @@ Nodes (3): emit(), logError(), logInfo()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `getSessionUser()` connect `Community 2` to `Community 1`?**
+- **Why does `getSessionUser()` connect `Community 0` to `Community 2`?**
   _High betweenness centrality (0.018) - this node is a cross-community bridge._
-- **Why does `readJson()` connect `Community 1` to `Community 2`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
-- **Why does `signView()` connect `Community 1` to `Community 2`, `Community 4`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+- **Why does `readJson()` connect `Community 2` to `Community 0`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **Why does `signView()` connect `Community 2` to `Community 0`, `Community 4`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getSessionUser()` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 8 inferred relationships involving `readJson()` (e.g. with `handler()` and `handler()`) actually correct?**
