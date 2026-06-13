@@ -13,6 +13,7 @@
     { "source": "/api/slideshows/:path*", "destination": "https://slidr-production.up.railway.app/api/slideshows/:path*" },
     { "source": "/api/tiktok", "destination": "https://slidr-production.up.railway.app/api/tiktok" },
     { "source": "/api/tiktok/:path*", "destination": "https://slidr-production.up.railway.app/api/tiktok/:path*" },
+    { "source": "/api/tiktok-media/:path*", "destination": "https://slidr-production.up.railway.app/api/tiktok-media/:path*" },
     { "source": "/api/auth/:path*", "destination": "/api/auth/[...all]" },
     { "source": "/.well-known/oauth-authorization-server", "destination": "/api/oauth-authorization-server" },
     { "source": "/.well-known/oauth-authorization-server/api/auth", "destination": "/api/oauth-authorization-server" },

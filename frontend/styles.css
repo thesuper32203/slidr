@@ -1250,6 +1250,83 @@ img, svg { display: block; }
   margin-top: 8px;
 }
 
+/* ---------- Floating post-to-TikTok button ---------- */
+.fab {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 90;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0a0a0b;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: background 0.15s, transform 0.15s;
+}
+.fab:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.fab:active { background: var(--accent-press); }
+.fab svg { width: 26px; height: 26px; }
+
+/* ---------- Post to TikTok modal ---------- */
+.tiktok-post { max-width: 540px; }
+.tiktok-post__msg { color: var(--muted); margin-bottom: 22px; }
+.tiktok-post__error { color: #ff6b6b; font-size: 14px; margin: 12px 0 0; }
+.tiktok-post__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin-bottom: 18px;
+}
+.tiktok-post__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+}
+.tiktok-post__item.is-selected { border-color: var(--accent); }
+.tiktok-post__item img,
+.tiktok-post__placeholder {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.tiktok-post__name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tiktok-post__count { font-size: 12px; color: var(--faint); }
+.tiktok-post__caption { display: block; margin-bottom: 8px; }
+.tiktok-post__caption span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.tiktok-post__caption textarea {
+  width: 100%;
+  resize: vertical;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+}
+
 /* ---------- Upgrade (free-limit) modal ---------- */
 .upgrade-modal { text-align: center; }
 .upgrade-modal__mark {

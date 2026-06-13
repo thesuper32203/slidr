@@ -2,6 +2,9 @@ import { Router } from 'express'
 import { randomBytes } from 'node:crypto'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
+import { signMediaToken } from './tiktok-media.js'
+
+const PUBLIC_BASE_URL = process.env.TIKTOK_MEDIA_BASE_URL || 'https://slidr-production.up.railway.app'
 
 export const tiktokRouter = Router()
 
@@ -195,6 +198,79 @@ tiktokRouter.get('/stats', async (req, res, next) => {
       video_count: u.video_count ?? null,
       likes_count: u.likes_count ?? null,
     })
+  } catch (e) { next(e) }
+})
+
+// POST /api/tiktok/publish — upload a slideshow to the user's TikTok drafts
+tiktokRouter.post('/publish', async (req, res, next) => {
+  try {
+    const user = await getSessionUser(req)
+    if (!user) return res.status(401).json({ error: 'Unauthorized' })
+
+    const { slideshowId, caption } = req.body || {}
+    if (!slideshowId) return res.status(400).json({ error: 'slideshowId is required' })
+
+    const showRes = await pool.query(
+      'select id, name from public.slideshows where id = $1 and user_id = $2',
+      [slideshowId, user.id]
+    )
+    if (!showRes.rows[0]) return res.status(404).json({ error: 'Slideshow not found' })
+
+    const slidesRes = await pool.query(
+      `select id from public.slides
+        where slideshow_id = $1 and user_id = $2 and image_url is not null
+        order by position asc, created_at asc`,
+      [slideshowId, user.id]
+    )
+    if (!slidesRes.rows.length) return res.status(400).json({ error: 'Slideshow has no images' })
+
+    const { rows } = await pool.query(
+      `select user_id, access_token, refresh_token, access_token_expires_at
+       from public.tiktok_connections where user_id = $1`,
+      [user.id]
+    )
+    if (!rows.length) return res.status(400).json({ error: 'TikTok not connected', code: 'tiktok_not_connected' })
+
+    let conn = rows[0]
+    let token = conn.access_token
+    if (conn.access_token_expires_at && new Date(conn.access_token_expires_at) <= new Date()) {
+      token = await refreshAccessToken(conn)
+    }
+
+    const exp = Date.now() + 60 * 60 * 1000
+    const photoImages = slidesRes.rows.map(
+      (s) => `${PUBLIC_BASE_URL}/api/tiktok-media/${s.id}?exp=${exp}&sig=${signMediaToken(s.id, exp)}`
+    )
+
+    const initRes = await fetch('https://open.tiktokapis.com/v2/post/publish/content/init/', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+      body: JSON.stringify({
+        post_info: {
+          title: caption || showRes.rows[0].name || '',
+          privacy_level: 'SELF_ONLY',
+        },
+        source_info: {
+          source: 'PULL_FROM_URL',
+          photo_cover_index: 0,
+          photo_images: photoImages,
+        },
+        post_mode: 'MEDIA_UPLOAD',
+        media_type: 'PHOTO',
+      }),
+    })
+    const initData = await initRes.json()
+    if (initData?.error && initData.error.code && initData.error.code !== 'ok') {
+      return res.status(502).json({
+        error: initData.error.message || 'TikTok rejected the upload',
+        code: initData.error.code,
+      })
+    }
+
+    res.json({ ok: true, publish_id: initData?.data?.publish_id ?? null })
   } catch (e) { next(e) }
 })
 

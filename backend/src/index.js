@@ -16,6 +16,7 @@ const { albumsRouter } = await import('./routes/albums.js')
 const { imagesRouter } = await import('./routes/images.js')
 const { slideshowsRouter } = await import('./routes/slideshows.js')
 const { tiktokRouter } = await import('./routes/tiktok.js')
+const { tiktokMediaRouter } = await import('./routes/tiktok-media.js')
 
 const app = express()
 
@@ -46,6 +47,7 @@ app.use('/api/albums', albumsRouter)
 app.use('/api/images', imagesRouter)
 app.use('/api/slideshows', slideshowsRouter)
 app.use('/api/tiktok', tiktokRouter)
+app.use('/api/tiktok-media', tiktokMediaRouter)
 
 // Central error handler. Every router forwards thrown/rejected errors here via
 // next(e). We log a structured line (with request + user context) and return a
