@@ -1,5 +1,12 @@
 # Progress Log
 
+## 2026-06-13 — Renderer outputs JPEG instead of PNG
+- Files changed: mcp_server/server.py, api/mcp.js
+- Why: TikTok photo posts only accept JPEG/WebP; slides were rendered as PNG. Render JPEG at source so the tiktok-media transcode becomes a no-op for new slides and slides are smaller.
+- server.py /render: img.save(format="JPEG", quality=90), media_type image/jpeg. img is already .convert("RGB") so no alpha issue. Deploys to Cloud Run.
+- api/mcp.js create_slideshow: upload path .png→.jpg, contentType image/png→image/jpeg. Deploys to Vercel.
+- No-break verification (Explore sweep): album uploads derive ext from content-type (albums.js EXT map) — unaffected. slideshows.js serves via signViewBatch signed URLs — format-agnostic. thumbnail_url = slide storage path — format-agnostic. Frontend previews render via signed URLs; AlbumDetailPage download derives filename ext from blob.type. No hardcoded .png consumers. Existing PNG slides still render fine and TikTok transcode (tiktok-media.js) still covers them.
+
 ## 2026-06-13 — Fix TikTok photo_pull_failed: transcode PNG → JPEG
 - Files changed: backend/src/routes/tiktok-media.js, backend/package.json (+sharp)
 - Root cause (found via new Railway logs): status poll returned FAILED / "photo pull failed". Renderer saves slides as PNG (mcp_server/server.py:120), but TikTok's photo-post API only accepts JPEG/WebP — PNG → photo_pull_failed.
