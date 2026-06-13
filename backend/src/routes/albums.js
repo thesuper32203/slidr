@@ -3,7 +3,7 @@ import express, { Router } from 'express'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
 import { bucket, signView, signViewBatch, storageReady } from '../lib/storage.js'
-import { FREE_LIMITS, limitResponse } from '../lib/limits.js'
+import { getLimitsForUser, limitResponse } from '../lib/limits.js'
 
 const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
 const MAX_BYTES = 4 * 1024 * 1024
@@ -68,9 +68,10 @@ albumsRouter.post('/', async (req, res, next) => {
       'select count(*)::int as count from public.albums where user_id = $1',
       [req.user.id]
     )
-    if (countRows[0].count >= FREE_LIMITS.albums) {
-      return limitResponse(res, 'albums', FREE_LIMITS.albums,
-        `Free accounts can create up to ${FREE_LIMITS.albums} albums. Upgrade your account to get more space.`)
+    const limits = await getLimitsForUser(req.user.id)
+    if (countRows[0].count >= limits.albums) {
+      return limitResponse(res, 'albums', limits.albums,
+        `Your plan allows up to ${limits.albums} albums. Upgrade your plan to get more space.`)
     }
 
     const { rows } = await pool.query(
@@ -154,9 +155,10 @@ albumsRouter.post(
         'select count(*)::int as count from public.images where album_id = $1',
         [req.params.id]
       )
-      if (imgCountRows[0].count >= FREE_LIMITS.imagesPerAlbum) {
-        return limitResponse(res, 'images', FREE_LIMITS.imagesPerAlbum,
-          `Free accounts can store up to ${FREE_LIMITS.imagesPerAlbum} pictures per album. Upgrade your account to get more space.`)
+      const imgLimits = await getLimitsForUser(req.user.id)
+      if (imgCountRows[0].count >= imgLimits.imagesPerAlbum) {
+        return limitResponse(res, 'images', imgLimits.imagesPerAlbum,
+          `Your plan allows up to ${imgLimits.imagesPerAlbum} pictures per album. Upgrade your plan to get more space.`)
       }
 
       const path = `${req.user.id}/${req.params.id}/${randomUUID()}.${ext}`

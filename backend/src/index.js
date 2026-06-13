@@ -17,6 +17,7 @@ const { imagesRouter } = await import('./routes/images.js')
 const { slideshowsRouter } = await import('./routes/slideshows.js')
 const { tiktokRouter } = await import('./routes/tiktok.js')
 const { tiktokMediaRouter } = await import('./routes/tiktok-media.js')
+const { billingRouter, handleStripeWebhook } = await import('./routes/billing.js')
 
 const app = express()
 
@@ -31,6 +32,10 @@ app.use(cors({
   origin: allowedOrigins,
   credentials: true,
 }))
+// Stripe webhook needs the raw body for signature verification, so it must be
+// registered BEFORE the global JSON parser.
+app.post('/api/billing/webhook', express.raw({ type: 'application/json' }), handleStripeWebhook)
+
 app.use(express.json())
 
 // Serve static files (e.g. TikTok URL-prefix verification .txt) from backend/public
@@ -52,6 +57,7 @@ app.use('/api/images', imagesRouter)
 app.use('/api/slideshows', slideshowsRouter)
 app.use('/api/tiktok', tiktokRouter)
 app.use('/api/tiktok-media', tiktokMediaRouter)
+app.use('/api/billing', billingRouter)
 
 // Central error handler. Every router forwards thrown/rejected errors here via
 // next(e). We log a structured line (with request + user context) and return a

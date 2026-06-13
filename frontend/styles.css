@@ -1339,6 +1339,17 @@ img, svg { display: block; }
 }
 .upgrade-modal__mark svg { width: 26px; height: 26px; }
 .upgrade-modal .modal__actions { justify-content: center; }
+.upgrade-modal__plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px 0 8px;
+  text-align: left;
+}
+.upgrade-modal__plans .tier { padding: 16px; }
+@media (max-width: 640px) {
+  .upgrade-modal__plans { grid-template-columns: 1fr; }
+}
 
 /* ---------- Editable title ---------- */
 .title-edit { cursor: text; border-bottom: 1px dashed transparent; }

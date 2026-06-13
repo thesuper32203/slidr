@@ -4,6 +4,7 @@ import { signOut } from '../../lib/auth-client'
 import PlanBadge from '../../components/dashboard/PlanBadge'
 import TikTokConnectCard from '../../components/dashboard/TikTokConnectCard'
 import ApiKeysCard from '../../components/dashboard/ApiKeysCard'
+import UpgradeModal from '../../components/dashboard/UpgradeModal'
 
 let tiktokStatusCache = null
 
@@ -11,6 +12,28 @@ export default function SettingsPage() {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const [tiktokStatus, setTiktokStatus] = useState(tiktokStatusCache)
+  const [billing, setBilling] = useState(null)
+  const [showUpgrade, setShowUpgrade] = useState(false)
+  const [portalLoading, setPortalLoading] = useState(false)
+
+  async function fetchBilling() {
+    try {
+      const res = await fetch('/api/billing/status', { credentials: 'include' })
+      if (res.ok) setBilling(await res.json())
+    } catch {}
+  }
+
+  async function openPortal() {
+    setPortalLoading(true)
+    try {
+      const res = await fetch('/api/billing/portal', { method: 'POST', credentials: 'include' })
+      const data = await res.json()
+      if (res.ok && data.url) window.location.href = data.url
+      else setPortalLoading(false)
+    } catch {
+      setPortalLoading(false)
+    }
+  }
 
   async function fetchTiktokStatus({ force = false } = {}) {
     if (!force && tiktokStatusCache !== null) {
@@ -28,7 +51,8 @@ export default function SettingsPage() {
 
   useEffect(() => {
     fetchTiktokStatus()
-    if (searchParams.get('tiktok') === 'connected') {
+    fetchBilling()
+    if (searchParams.get('tiktok') === 'connected' || searchParams.get('billing')) {
       setSearchParams({}, { replace: true })
     }
   }, [])
@@ -50,9 +74,21 @@ export default function SettingsPage() {
       <section className="dash-card">
         <div className="dash-card__head">
           <h2>Plan</h2>
-          <button className="btn btn--ghost btn--sm" disabled>Upgrade</button>
+          {billing && billing.plan !== 'free' ? (
+            <button className="btn btn--ghost btn--sm" onClick={openPortal} disabled={portalLoading}>
+              {portalLoading ? 'Opening…' : 'Manage billing'}
+            </button>
+          ) : (
+            <button className="btn btn--ghost btn--sm" onClick={() => setShowUpgrade(true)}>Upgrade</button>
+          )}
         </div>
-        <PlanBadge plan="free" status="active" />
+        <PlanBadge
+          plan={billing?.plan || 'free'}
+          status={billing?.status || 'active'}
+          renewsAt={billing?.current_period_end
+            ? new Date(billing.current_period_end).toLocaleDateString()
+            : undefined}
+        />
       </section>
 
       <section className="dash-card">
@@ -70,6 +106,8 @@ export default function SettingsPage() {
         </div>
         <button className="btn btn--ghost btn--sm" onClick={handleSignOut}>Sign out</button>
       </section>
+
+      {showUpgrade && <UpgradeModal onClose={() => setShowUpgrade(false)} />}
     </div>
   )
 }
