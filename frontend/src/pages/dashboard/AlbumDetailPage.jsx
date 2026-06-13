@@ -25,10 +25,18 @@ export default function AlbumDetailPage() {
   const [confirmImg, setConfirmImg] = useState(null)
   const [upgrade, setUpgrade] = useState(false)
   const [downloadingAll, setDownloadingAll] = useState(false)
+  const [previewImg, setPreviewImg] = useState(null)
 
   const fileInput = useRef(null)
   const folderInput = useRef(null)
   const reached = useLimits()
+
+  useEffect(() => {
+    if (!previewImg) return
+    const onKey = (e) => { if (e.key === 'Escape') setPreviewImg(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [previewImg])
 
   useEffect(() => {
     let active = true
@@ -220,7 +228,7 @@ export default function AlbumDetailPage() {
           <div className="picture-grid">
             {images.map((img) => (
               <div key={img.id} className="picture">
-                <img src={img.url} alt="" loading="lazy" />
+                <img src={img.url} alt="" loading="lazy" onClick={() => setPreviewImg(img)} style={{ cursor: 'zoom-in' }} />
                 <div className="picture__overlay">
                   <button className="picture__btn" title="Download" onClick={() => downloadImage(img)}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -271,6 +279,40 @@ export default function AlbumDetailPage() {
       )}
 
       {upgrade && <UpgradeModal onClose={() => setUpgrade(false)} />}
+
+      {previewImg && (
+        <div
+          style={{
+            position: 'fixed', inset: 0, zIndex: 1000,
+            background: 'rgba(0,0,0,0.85)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}
+          onMouseDown={() => setPreviewImg(null)}
+        >
+          <button
+            onMouseDown={(e) => e.stopPropagation()}
+            onClick={() => setPreviewImg(null)}
+            style={{
+              position: 'absolute', top: '16px', right: '20px',
+              background: 'none', border: 'none', color: '#fff',
+              fontSize: '28px', cursor: 'pointer', lineHeight: 1, opacity: 0.8,
+            }}
+            title="Close"
+          >
+            ×
+          </button>
+          <img
+            src={previewImg.url}
+            alt=""
+            onMouseDown={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: '90vw', maxHeight: '90vh',
+              objectFit: 'contain', borderRadius: '8px',
+              boxShadow: '0 8px 40px rgba(0,0,0,0.6)',
+            }}
+          />
+        </div>
+      )}
     </div>
   )
 }
