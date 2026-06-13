@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-13 — TikTok media URL gets .jpg extension (sandbox photo_pull_failed)
+- Files changed: backend/src/routes/tiktok.js, backend/src/routes/tiktok-media.js
+- Context: confirmed sandbox "Slidr Test" key (sbawtqeymbj20fspa8) matches Railway envs, both domains verified under it, tester added, scopes ok. init returns ok but TikTok never fetches the media URL (no GET in http logs) and fails photo_pull_failed in ~1.6s on BOTH railway + slidr.cloud URLs.
+- Last code lever: TikTok docs example photo URLs all end in a real image extension; ours was extension-less w/ query string. Added .jpg to the photo_images URL; media route strips /\.jpe?g$/ before HMAC verify + DB lookup (sig still on bare id).
+- Diagnostic: if this works, extension was the cause. If it fails identically, it's a sandbox limitation (sandbox doesn't execute photo PULL_FROM_URL) and the real fix is submitting for Content Posting API audit.
+
 ## 2026-06-13 — Renderer outputs JPEG instead of PNG
 - Files changed: mcp_server/server.py, api/mcp.js
 - Why: TikTok photo posts only accept JPEG/WebP; slides were rendered as PNG. Render JPEG at source so the tiktok-media transcode becomes a no-op for new slides and slides are smaller.
