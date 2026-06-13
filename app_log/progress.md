@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-13 — Fix TikTok photo_pull_failed: transcode PNG → JPEG
+- Files changed: backend/src/routes/tiktok-media.js, backend/package.json (+sharp)
+- Root cause (found via new Railway logs): status poll returned FAILED / "photo pull failed". Renderer saves slides as PNG (mcp_server/server.py:120), but TikTok's photo-post API only accepts JPEG/WebP — PNG → photo_pull_failed.
+- Fix: tiktok-media endpoint now transcodes any non-JPEG to JPEG via sharp (flatten on black bg, quality 90) before streaming. Always serves Content-Type image/jpeg with correct Content-Length. Works for all existing PNG slides without re-rendering.
+- Deploy note: sharp pulls native binaries per-platform; Railway's npm install fetches the Linux build automatically.
+
 ## 2026-06-13 — TikTok publish logging to Railway console
 - Files changed: backend/src/routes/tiktok.js, backend/src/routes/tiktok-media.js
 - Problem: "Something went wrong" with no visibility into why. Routes made TikTok API calls but logged nothing.
