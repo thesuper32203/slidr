@@ -7,19 +7,31 @@ import ApiKeysCard from '../../components/dashboard/ApiKeysCard'
 import UpgradeModal from '../../components/dashboard/UpgradeModal'
 
 let tiktokStatusCache = null
+let billingCache = null
+
+export async function prefetchBilling() {
+  if (billingCache) return
+  try {
+    const res = await fetch('/api/billing/status', { credentials: 'include' })
+    if (res.ok) billingCache = await res.json()
+  } catch {}
+}
 
 export default function SettingsPage() {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const [tiktokStatus, setTiktokStatus] = useState(tiktokStatusCache)
-  const [billing, setBilling] = useState(null)
+  const [billing, setBilling] = useState(billingCache)
   const [showUpgrade, setShowUpgrade] = useState(false)
   const [portalLoading, setPortalLoading] = useState(false)
 
   async function fetchBilling() {
     try {
       const res = await fetch('/api/billing/status', { credentials: 'include' })
-      if (res.ok) setBilling(await res.json())
+      if (res.ok) {
+        billingCache = await res.json()
+        setBilling(billingCache)
+      }
     } catch {}
   }
 
@@ -74,21 +86,25 @@ export default function SettingsPage() {
       <section className="dash-card">
         <div className="dash-card__head">
           <h2>Plan</h2>
-          {billing && billing.plan !== 'free' ? (
+          {billing && (billing.plan !== 'free' ? (
             <button className="btn btn--ghost btn--sm" onClick={openPortal} disabled={portalLoading}>
               {portalLoading ? 'Opening…' : 'Manage billing'}
             </button>
           ) : (
             <button className="btn btn--ghost btn--sm" onClick={() => setShowUpgrade(true)}>Upgrade</button>
-          )}
+          ))}
         </div>
-        <PlanBadge
-          plan={billing?.plan || 'free'}
-          status={billing?.status || 'active'}
-          renewsAt={billing?.current_period_end
-            ? new Date(billing.current_period_end).toLocaleDateString()
-            : undefined}
-        />
+        {billing ? (
+          <PlanBadge
+            plan={billing.plan}
+            status={billing.status}
+            renewsAt={billing.current_period_end
+              ? new Date(billing.current_period_end).toLocaleDateString()
+              : undefined}
+          />
+        ) : (
+          <p className="muted">Loading…</p>
+        )}
       </section>
 
       <section className="dash-card">

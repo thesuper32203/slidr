@@ -5,6 +5,7 @@ import PostToTikTokModal from '../../components/dashboard/PostToTikTokModal'
 import { prefetchAlbums } from './CollectionsPage'
 import { prefetchScripts } from './ScriptsPage'
 import { prefetchSlideshows } from './SlideshowsPage'
+import { prefetchBilling } from './SettingsPage'
 
 export default function DashboardLayout() {
   const [postOpen, setPostOpen] = useState(false)
@@ -13,6 +14,7 @@ export default function DashboardLayout() {
     prefetchAlbums()
     prefetchScripts()
     prefetchSlideshows()
+    prefetchBilling()
   }, [])
 
   return (

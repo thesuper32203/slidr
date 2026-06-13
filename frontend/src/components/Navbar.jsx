@@ -1,15 +1,6 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { useSession, signOut } from '../lib/auth-client'
+import { Link } from 'react-router-dom'
 
 export default function Navbar() {
-  const { data: session, isPending } = useSession()
-  const navigate = useNavigate()
-
-  async function handleSignOut() {
-    await signOut()
-    navigate('/')
-  }
-
   return (
     <header className="nav">
       <div className="wrap nav__inner">
@@ -23,19 +14,8 @@ export default function Navbar() {
           <a href="/#faq">FAQ</a>
         </nav>
         <div className="nav__right">
-          {!isPending && (
-            session?.user ? (
-              <>
-                <Link className="nav__signin" to="/dashboard">{session.user.email}</Link>
-                <button className="btn btn--primary btn--sm" onClick={handleSignOut}>Sign out</button>
-              </>
-            ) : (
-              <>
-                <Link className="nav__signin" to="/login">Sign in</Link>
-                <Link className="btn btn--primary btn--sm" to="/onboarding">Get started</Link>
-              </>
-            )
-          )}
+          <Link className="nav__signin" to="/login">Sign in</Link>
+          <Link className="btn btn--primary btn--sm" to="/onboarding">Get started</Link>
         </div>
       </div>
     </header>
