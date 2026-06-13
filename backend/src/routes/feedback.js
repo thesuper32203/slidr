@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer'
+import { Resend } from 'resend'
 
 // In-memory rate limit: 1 submission per 60 seconds per IP or user ID
 const lastSubmit = new Map()
@@ -33,24 +33,25 @@ feedbackRouter.post('/', async (req, res, next) => {
     }
     lastSubmit.set(key, now)
 
-    const transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 587,
-      secure: false,
-      auth: {
-        user: process.env.FEEDBACK_EMAIL_USER,
-        pass: process.env.FEEDBACK_EMAIL_PASS,
-      },
-    })
+    if (!process.env.RESEND_API_KEY) {
+      console.error('Feedback email failed: RESEND_API_KEY is not set')
+      return res.status(500).json({ error: 'Email service is not configured.' })
+    }
 
+    const resend = new Resend(process.env.RESEND_API_KEY)
     const userLabel = req.user?.email || req.user?.id || key
-    await transporter.sendMail({
-      from: `"Slidr Feedback" <${process.env.FEEDBACK_EMAIL_USER}>`,
+    const { error } = await resend.emails.send({
+      from: process.env.FEEDBACK_EMAIL_FROM || 'Slidr Feedback <onboarding@resend.dev>',
       to: 'thesuper2021@gmail.com',
       subject: 'Slidr Feedback',
       text: `From: ${userLabel}\n\n${message.trim()}`,
       html: `<p><strong>From:</strong> ${userLabel}</p><p>${message.trim().replace(/\n/g, '<br>')}</p>`,
     })
+
+    if (error) {
+      console.error('Feedback email failed:', error)
+      return res.status(502).json({ error: 'Could not deliver feedback email.' })
+    }
 
     res.json({ ok: true })
   } catch (e) {

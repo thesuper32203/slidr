@@ -13,3 +13,6 @@
 
 ## TikTok callback redirect double /dashboard
 **Error:** Post-connect redirect went to /dashboard/dashboard/settings?tiktok=connected (404) | **Cause:** Hardcoded double "dashboard" segment in callback redirect | **Fix:** Redirect to /dashboard/settings?tiktok=connected | **Files:** backend/src/routes/tiktok.js
+
+## Feedback button stuck on "Sending…", no email received
+**Error:** POST /api/feedback never returns; UI spinner hangs indefinitely | **Cause:** nodemailer Gmail SMTP transport had no connection/socket timeout and FEEDBACK_EMAIL_USER/PASS were unset on Railway, so the SMTP handshake hung forever | **Fix:** Switched to Resend API with explicit env-var guard and fast error responses | **Files:** backend/src/routes/feedback.js

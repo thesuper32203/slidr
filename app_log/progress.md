@@ -298,3 +298,7 @@
 ## 2026-06-13 — Feedback button
 - Files changed: backend/src/routes/feedback.js (new), backend/src/index.js, backend/package.json, frontend/src/components/FeedbackButton.jsx (new), frontend/src/App.jsx, frontend/styles.css, vercel.json
 - Floating feedback button top-right (all pages). Modal with textarea → POST /api/feedback → nodemailer Gmail SMTP → thesuper2021@gmail.com. In-memory rate limit 1/min per IP/user.
+
+## 2026-06-13 — Switch feedback email from Gmail SMTP to Resend
+- Files changed: backend/src/routes/feedback.js, backend/package.json, backend/package-lock.json
+- Gmail SMTP via nodemailer hung with no timeout (missing/invalid FEEDBACK_EMAIL_* env vars on Railway), so /api/feedback never responded and the UI stuck on "Sending…". Replaced with Resend API: fast failure, explicit 500 if RESEND_API_KEY missing, 502 on send error. Removed nodemailer dep. New env vars on Railway: RESEND_API_KEY (required), FEEDBACK_EMAIL_FROM (optional, defaults to onboarding@resend.dev).
