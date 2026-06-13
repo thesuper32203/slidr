@@ -1,3 +1,4 @@
+import JSZip from 'jszip'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../../lib/api'
@@ -136,8 +137,26 @@ export default function AlbumDetailPage() {
   async function downloadAll() {
     if (!images.length || downloadingAll) return
     setDownloadingAll(true)
-    for (const img of images) {
-      await downloadImage(img)
+    try {
+      const zip = new JSZip()
+      const folder = zip.folder(album.name)
+      await Promise.all(images.map(async (img) => {
+        const res = await fetch(img.url)
+        const blob = await res.blob()
+        const ext = blob.type.split('/')[1] || 'jpg'
+        folder.file(`${img.id}.${ext}`, blob)
+      }))
+      const content = await zip.generateAsync({ type: 'blob' })
+      const url = URL.createObjectURL(content)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `${album.name}.zip`
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(url)
+    } catch {
+      setNotice('Download failed')
     }
     setDownloadingAll(false)
   }
