@@ -49,6 +49,15 @@ export default async function handler(req, res) {
       return
     }
     const searchQuery = (body?.search_query || '').trim() || null
+    const { rows: rateRows } = await pool.query(
+      `select count(*)::int as cnt from public.albums
+       where user_id = $1 and created_at > now() - interval '1 minute'`,
+      [user.id]
+    )
+    if (rateRows[0].cnt >= 3) {
+      res.status(429).json({ error: 'Rate limit reached. Wait 60 seconds before creating more albums.', code: 'RATE_LIMIT' })
+      return
+    }
     const { rows } = await pool.query(
       `insert into public.albums (user_id, name, search_query)
        values ($1, $2, $3)

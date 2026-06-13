@@ -56,7 +56,14 @@ export default function ApiKeysCard() {
     <section className="dash-card">
       <div className="dash-card__head">
         <h2>API keys</h2>
-        <button className="btn btn--primary btn--sm" onClick={() => setNaming(true)}>Create key</button>
+        <span title={keys.length >= 4 ? 'You created too many keys, delete one to get a new key' : undefined} style={{ display: 'inline-block' }}>
+          <button
+            className="btn btn--primary btn--sm"
+            onClick={() => setNaming(true)}
+            disabled={keys.length >= 4}
+            style={keys.length >= 4 ? { pointerEvents: 'none', opacity: 0.4 } : undefined}
+          >Create key</button>
+        </span>
       </div>
       <p className="dash-card__note" style={{ marginBottom: '18px' }}>
         Authenticate requests to the slidr API with a key sent as <code>Authorization: Bearer sk_…</code>

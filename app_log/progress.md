@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-13 — Rate limiting for albums, scripts, and API keys
+- Files changed: api/albums.js, api/scripts.js, api/api-keys.js, frontend/src/components/dashboard/CreateAlbumModal.jsx, frontend/src/components/dashboard/CreateScriptCollectionModal.jsx, frontend/src/pages/dashboard/CollectionsPage.jsx, frontend/src/pages/dashboard/ScriptsPage.jsx, frontend/src/components/dashboard/ApiKeysCard.jsx
+- Albums: 3 per minute limit (DB count check, 429 + RATE_LIMIT code); Scripts: 2 per minute; API keys: hard cap of 4 total (409 + KEY_LIMIT)
+- Frontend modals propagate RATE_LIMIT via new onRateLimit prop; pages show "Slow down a bit" modal with the server message
+- API keys Create key button greyed out (opacity 0.4, pointerEvents none) with tooltip when at 4 keys
+
 ## 2026-06-12 — Dashboard stats page (TikTok analytics)
 - Files changed: backend/src/routes/tiktok.js, frontend/src/pages/dashboard/DashboardPage.jsx (new), frontend/src/App.jsx, frontend/src/components/dashboard/Sidebar.jsx
 - Added `GET /api/tiktok/stats` backend endpoint with automatic access token refresh. Fetches follower_count, following_count, video_count, likes_count from TikTok v2 API using the already-granted user.info.stats scope.

@@ -30,6 +30,15 @@ export default async function handler(req, res) {
       res.status(400).json({ error: 'Invalid JSON' })
       return
     }
+    const { rows: countRows } = await pool.query(
+      `select count(*)::int as cnt from public.api_keys
+       where user_id = $1 and revoked_at is null`,
+      [user.id]
+    )
+    if (countRows[0].cnt >= 4) {
+      res.status(409).json({ error: 'Maximum of 4 API keys reached. Delete one to create a new key.', code: 'KEY_LIMIT' })
+      return
+    }
     const name = (body?.name || '').trim() || 'Default'
     const key = `sk_live_${randomBytes(24).toString('base64url')}`
     const prefix = key.slice(0, 12)

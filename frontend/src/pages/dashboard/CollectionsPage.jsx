@@ -19,6 +19,7 @@ export default function CollectionsPage() {
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
   const [upgrade, setUpgrade] = useState(false)
+  const [rateLimitMsg, setRateLimitMsg] = useState('')
   const reached = useLimits()
 
   function startCreate() {
@@ -100,10 +101,23 @@ export default function CollectionsPage() {
           onClose={() => setCreating(false)}
           onCreated={handleCreated}
           onLimit={() => { setCreating(false); setUpgrade(true) }}
+          onRateLimit={(msg) => { setCreating(false); setRateLimitMsg(msg) }}
         />
       )}
 
       {upgrade && <UpgradeModal onClose={() => setUpgrade(false)} />}
+
+      {rateLimitMsg && (
+        <div className="modal" onMouseDown={() => setRateLimitMsg('')}>
+          <div className="modal__card" onMouseDown={(e) => e.stopPropagation()}>
+            <h2 className="modal__title">Slow down a bit</h2>
+            <p className="dash-card__note" style={{ marginBottom: '20px' }}>{rateLimitMsg}</p>
+            <div className="modal__actions">
+              <button className="btn btn--primary btn--sm" onClick={() => setRateLimitMsg('')}>Got it</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

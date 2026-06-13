@@ -35,6 +35,15 @@ export default async function handler(req, res) {
       res.status(400).json({ error: 'Name is required' })
       return
     }
+    const { rows: rateRows } = await pool.query(
+      `select count(*)::int as cnt from public.script_collections
+       where user_id = $1 and created_at > now() - interval '1 minute'`,
+      [user.id]
+    )
+    if (rateRows[0].cnt >= 2) {
+      res.status(429).json({ error: 'Rate limit reached. Wait 60 seconds before creating more collections.', code: 'RATE_LIMIT' })
+      return
+    }
     const { rows } = await pool.query(
       `insert into public.script_collections (user_id, name)
        values ($1, $2)
