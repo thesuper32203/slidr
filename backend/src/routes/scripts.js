@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
-import { FREE_LIMITS, limitResponse } from '../lib/limits.js'
+import { getLimitsForUser, limitResponse } from '../lib/limits.js'
 
 const MAX_PAGES = 10
 
@@ -53,9 +53,10 @@ scriptsRouter.post('/', async (req, res, next) => {
       'select count(*)::int as count from public.script_collections where user_id = $1',
       [req.user.id]
     )
-    if (countRows[0].count >= FREE_LIMITS.scriptCollections) {
-      return limitResponse(res, 'scriptCollections', FREE_LIMITS.scriptCollections,
-        `Free accounts can create up to ${FREE_LIMITS.scriptCollections} script collections. Upgrade your account to get more space.`)
+    const limits = await getLimitsForUser(req.user.id)
+    if (countRows[0].count >= limits.scriptCollections) {
+      return limitResponse(res, 'scriptCollections', limits.scriptCollections,
+        `Your plan allows up to ${limits.scriptCollections} script collections. Upgrade your plan to get more space.`)
     }
 
     const { rows } = await pool.query(
