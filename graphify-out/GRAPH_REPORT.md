@@ -1,16 +1,16 @@
 # Graph Report - slidr  (2026-06-13)
 
 ## Corpus Check
-- 84 files · ~65,108 words
+- 84 files · ~65,937 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 427 nodes · 524 edges · 47 communities detected
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 58 edges (avg confidence: 0.83)
+- 427 nodes · 529 edges · 46 communities detected
+- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 59 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d900e384`
+- Built from commit: `bac3d7ba`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -54,14 +54,13 @@
 - [[_COMMUNITY_Community 36|Community 36]]
 - [[_COMMUNITY_Community 37|Community 37]]
 - [[_COMMUNITY_Community 38|Community 38]]
-- [[_COMMUNITY_Community 39|Community 39]]
+- [[_COMMUNITY_Community 40|Community 40]]
 - [[_COMMUNITY_Community 41|Community 41]]
-- [[_COMMUNITY_Community 42|Community 42]]
-- [[_COMMUNITY_Community 44|Community 44]]
-- [[_COMMUNITY_Community 58|Community 58]]
+- [[_COMMUNITY_Community 43|Community 43]]
+- [[_COMMUNITY_Community 57|Community 57]]
+- [[_COMMUNITY_Community 68|Community 68]]
 - [[_COMMUNITY_Community 69|Community 69]]
 - [[_COMMUNITY_Community 70|Community 70]]
-- [[_COMMUNITY_Community 71|Community 71]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSessionUser()` - 23 edges
@@ -95,7 +94,7 @@
 - **Slideshows Feature Set** — progress_slideshows_section, progress_parallel_render, progress_tiktok_preview_overlay, progress_delete_slideshow, file_frontend_slideshowspage, file_frontend_slideshowdetailpage, file_backend_slideshows [EXTRACTED 0.90]
 - **Free-Tier Limit Enforcement** — progress_free_user_limits, file_backend_limits, file_frontend_limits, file_frontend_upgrademodal, concept_free_tier_limits [EXTRACTED 0.95]
 
-## Communities (72 total, 32 thin omitted)
+## Communities (71 total, 32 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.11
@@ -103,15 +102,15 @@ Nodes (21): handler(), handler(), handler(), handler(), handler(), handler(), ha
 
 ### Community 1 - "Community 1"
 Cohesion: 0.06
-Nodes (39): Better Auth Session Checker, MCP OAuth 2.1 Authorization Server, Promise.allSettled Parallel Render Pattern, Railway Express Backend Convention, Supabase Storage (slidr-media bucket), Vercel Hobby 12-Function Cap, api/dev-login.js, api/_lib/auth.js (+31 more)
+Nodes (35): Better Auth Session Checker, Promise.allSettled Parallel Render Pattern, Railway Express Backend Convention, TikTok OAuth 2.0 Flow, Vercel Hobby 12-Function Cap, api/mcp.js, api/oauth-authorization-server.js, api/oauth-protected-resource.js (+27 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.08
 Nodes (11): AlbumDetailPage(), CollectionsPage(), prefetchAlbums(), DashboardLayout(), prefetchScripts(), ScriptsPage(), prefetchBilling(), SettingsPage() (+3 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.09
-Nodes (19): Free-Tier Caps (5 albums, 10 images, 3 scripts), TikTok OAuth 2.0 Flow, backend/src/lib/limits.js, backend/src/routes/slideshows.js, backend/src/routes/tiktok.js, frontend/src/lib/api.js, frontend/src/lib/limits.js, Make Entire Banner Clickable (+11 more)
+Cohesion: 0.08
+Nodes (23): Free-Tier Caps (5 albums, 10 images, 3 scripts), MCP OAuth 2.1 Authorization Server, Supabase Storage (slidr-media bucket), api/dev-login.js, api/_lib/auth.js, api/_lib/db.js, api/_lib/storage.js, backend/src/routes/albums.js (+15 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.08
@@ -130,47 +129,41 @@ Cohesion: 0.31
 Nodes (5): _connect(), get_user(), get_user_id(), handler, BaseHTTPRequestHandler
 
 ### Community 8 - "Community 8"
+Cohesion: 0.27
+Nodes (6): emit(), logError(), logInfo(), signMediaToken(), pollPublishStatus(), sleep()
+
+### Community 9 - "Community 9"
 Cohesion: 0.21
 Nodes (10): better-auth Session/OAuth, MCP OAuth Login Resume Flow, Dev Login API Handler, isLocalHost Gate, next Param Same-Origin Redirect, Login Page Component, Dev Login Button (local-only), handleGoogle Sign-In Handler (+2 more)
 
-### Community 9 - "Community 9"
+### Community 10 - "Community 10"
 Cohesion: 0.24
 Nodes (11): Cloud Run Pinterest Scraper Service, mcp_server/_lib/pinterest.py, mcp_server/requirements.txt, mcp_server/Dockerfile, mcp_server/server.py, Caption Font Proportional Scaling, DejaVu Font Missing on Cloud Run Image Fix, Serve Public OAuth Protected-Resource Metadata on Cloud Run MCP (+3 more)
 
-### Community 10 - "Community 10"
+### Community 11 - "Community 11"
 Cohesion: 0.29
 Nodes (5): bufferBody(), buildServer(), handler(), makeRegister(), userIdFromToken()
 
-### Community 11 - "Community 11"
+### Community 12 - "Community 12"
 Cohesion: 0.42
 Nodes (8): add_image(), create_album(), get_album(), get_images(), get_user(), list_albums(), _run(), user_id_for_token()
 
-### Community 12 - "Community 12"
-Cohesion: 0.33
-Nodes (3): signMediaToken(), pollPublishStatus(), sleep()
-
-### Community 13 - "Community 13"
-Cohesion: 0.6
-Nodes (3): emit(), logError(), logInfo()
-
-### Community 44 - "Community 44"
+### Community 43 - "Community 43"
 Cohesion: 0.67
 Nodes (3): docs/onboarding-flow-spec.md, Onboarding Flow Spec (Draft), Onboarding Flow Spec v2 (6-page Founder Flow)
 
 ## Knowledge Gaps
-- **48 isolated node(s):** `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive` (+43 more)
+- **48 isolated node(s):** `BaseHTTPRequestHandler`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive` (+43 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `getSessionUser()` connect `Community 0` to `Community 8`, `Community 12`, `Community 6`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
-- **Why does `Onboarding Flow Pages (Build)` connect `Community 5` to `Community 3`?**
+- **Why does `getSessionUser()` connect `Community 0` to `Community 8`, `Community 9`, `Community 6`?**
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `Onboarding Flow Pages (Build)` connect `Community 5` to `Community 1`, `Community 3`?**
   _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **Why does `Slideshows Land in Slideshows Section (not Collections)` connect `Community 3` to `Community 1`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getSessionUser()` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 8 inferred relationships involving `readJson()` (e.g. with `handler()` and `handler()`) actually correct?**
@@ -179,3 +172,5 @@ _Questions this graph is uniquely positioned to answer:_
   _`getApiKeyUser()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 3 inferred relationships involving `storageReady()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`storageReady()` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `BaseHTTPRequestHandler`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name` to the rest of the system?**
+  _48 weakly-connected nodes found - possible documentation gaps or missing edges._
