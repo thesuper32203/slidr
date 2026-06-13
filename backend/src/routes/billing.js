@@ -7,7 +7,13 @@ import { PLANS, planForPriceId } from '../lib/plans.js'
 export const billingRouter = Router()
 
 const APP_URL = process.env.APP_URL || process.env.BETTER_AUTH_URL || 'http://localhost:4000'
-const SETTINGS_URL = `${APP_URL.replace(/\/$/, '')}/dashboard/settings`
+
+// Prefer the origin the request came from (the site the user is actually on)
+// so Checkout/Portal return them to the same domain still authenticated.
+function settingsUrl(req) {
+  const base = (req.headers.origin || APP_URL).replace(/\/$/, '')
+  return `${base}/dashboard/settings`
+}
 
 billingRouter.use(async (req, res, next) => {
   try {
@@ -70,8 +76,8 @@ billingRouter.post('/checkout', async (req, res, next) => {
       customer: customerId,
       client_reference_id: req.user.id,
       line_items: [{ price: cfg.priceId, quantity: 1 }],
-      success_url: `${SETTINGS_URL}?billing=success`,
-      cancel_url: `${SETTINGS_URL}?billing=cancelled`,
+      success_url: `${settingsUrl(req)}?billing=success`,
+      cancel_url: `${settingsUrl(req)}?billing=cancelled`,
     })
     res.json({ url: session.url })
   } catch (e) { next(e) }
@@ -90,7 +96,7 @@ billingRouter.post('/portal', async (req, res, next) => {
 
     const session = await stripe().billingPortal.sessions.create({
       customer: customerId,
-      return_url: SETTINGS_URL,
+      return_url: settingsUrl(req),
     })
     res.json({ url: session.url })
   } catch (e) { next(e) }
