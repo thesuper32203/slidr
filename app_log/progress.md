@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-06-13 — TikTok publish logging to Railway console
+- Files changed: backend/src/routes/tiktok.js, backend/src/routes/tiktok-media.js
+- Problem: "Something went wrong" with no visibility into why. Routes made TikTok API calls but logged nothing.
+- tiktok.js: logInfo/logError around init request+response (logs tiktokCode/message/log_id/publishId), per-attempt status poll, failure, and success. All single-line JSON via lib/logger.js → Railway indexes them.
+- tiktok-media.js: logs each pull request (with user-agent so we can confirm TikTok's fetcher reached us), and every failure branch (bad token/sig, not found, sign failed, upstream failed) plus a served line with byte count.
+- Central error middleware (index.js) already logs request_failed with stack — unhandled 500s were already covered.
+- To debug: open Railway → service logs, filter for "tiktok.". Search by log_id at TikTok's side if needed.
+
 ## 2026-06-13 — Fix TikTok publish: drafts never appeared
 - Files changed: backend/src/routes/tiktok-media.js, backend/src/routes/tiktok.js
 - Root cause: PULL_FROM_URL pull failed silently. (1) tiktok-media 302-redirected TikTok's fetcher to an unverified *.supabase.co host; (2) /publish reported success the moment init returned a publish_id, before the async image pull ran, so failures were invisible.

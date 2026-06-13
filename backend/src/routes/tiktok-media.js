@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { createHmac } from 'node:crypto'
 import { pool } from '../lib/db.js'
 import { signView } from '../lib/storage.js'
+import { logInfo, logError } from '../lib/logger.js'
 
 export const tiktokMediaRouter = Router()
 
@@ -25,20 +26,43 @@ tiktokMediaRouter.get('/:slideId', async (req, res, next) => {
     const exp = Number(req.query.exp)
     const sig = String(req.query.sig || '')
 
-    if (!exp || !sig || exp < Date.now()) return res.status(403).end()
-    if (sig !== signMediaToken(slideId, exp)) return res.status(403).end()
+    // Who's pulling — TikTok's fetcher has a distinctive UA. Logged so we can
+    // confirm in Railway that TikTok actually reached this endpoint at all.
+    logInfo('tiktok.media.request', {
+      slideId,
+      ua: req.get('user-agent') || null,
+      ip: req.ip,
+    })
+
+    if (!exp || !sig || exp < Date.now()) {
+      logError('tiktok.media.bad_token', { slideId, hasExp: !!exp, hasSig: !!sig, expired: exp < Date.now() })
+      return res.status(403).end()
+    }
+    if (sig !== signMediaToken(slideId, exp)) {
+      logError('tiktok.media.bad_sig', { slideId })
+      return res.status(403).end()
+    }
 
     const { rows } = await pool.query(
       'select image_url from public.slides where id = $1',
       [slideId]
     )
-    if (!rows.length || !rows[0].image_url) return res.status(404).end()
+    if (!rows.length || !rows[0].image_url) {
+      logError('tiktok.media.not_found', { slideId, hasRow: !!rows.length })
+      return res.status(404).end()
+    }
 
     const url = await signView(rows[0].image_url, 3600)
-    if (!url) return res.status(404).end()
+    if (!url) {
+      logError('tiktok.media.sign_failed', { slideId, imageUrl: rows[0].image_url })
+      return res.status(404).end()
+    }
 
     const upstream = await fetch(url)
-    if (!upstream.ok || !upstream.body) return res.status(502).end()
+    if (!upstream.ok || !upstream.body) {
+      logError('tiktok.media.upstream_failed', { slideId, upstreamStatus: upstream.status })
+      return res.status(502).end()
+    }
 
     const contentType = upstream.headers.get('content-type') || 'image/jpeg'
     const contentLength = upstream.headers.get('content-length')
@@ -47,6 +71,7 @@ tiktokMediaRouter.get('/:slideId', async (req, res, next) => {
     res.setHeader('Cache-Control', 'public, max-age=3600')
 
     const buf = Buffer.from(await upstream.arrayBuffer())
+    logInfo('tiktok.media.served', { slideId, contentType, bytes: buf.length })
     res.end(buf)
   } catch (e) { next(e) }
 })
