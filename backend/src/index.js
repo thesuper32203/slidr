@@ -33,6 +33,10 @@ app.use(cors({
 }))
 app.use(express.json())
 
+// Serve static files (e.g. TikTok URL-prefix verification .txt) from backend/public
+// at the Railway domain root, e.g. https://slidr-production.up.railway.app/<file>.txt
+app.use(express.static(resolve(__dirname, '../public')))
+
 app.get('/health', async (req, res) => {
   try {
     await pool.query('select 1')
