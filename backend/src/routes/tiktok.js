@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
 import { signMediaToken } from './tiktok-media.js'
+import { logInfo, logError } from '../lib/logger.js'
 
 const PUBLIC_BASE_URL = process.env.TIKTOK_MEDIA_BASE_URL || 'https://slidr-production.up.railway.app'
 
@@ -167,7 +168,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 // Poll TikTok's publish status. For PULL_FROM_URL photo posts a draft is ready
 // once status reaches SEND_TO_USER_INBOX. FAILED carries a fail_reason we relay.
-async function pollPublishStatus(token, publishId, { attempts = 6, intervalMs = 1500 } = {}) {
+async function pollPublishStatus(token, publishId, { attempts = 6, intervalMs = 1500, userId = null } = {}) {
   for (let i = 0; i < attempts; i++) {
     const r = await fetch('https://open.tiktokapis.com/v2/post/publish/status/fetch/', {
       method: 'POST',
@@ -179,6 +180,17 @@ async function pollPublishStatus(token, publishId, { attempts = 6, intervalMs = 
     })
     const data = await r.json()
     const st = data?.data?.status
+    logInfo('tiktok.publish.status.poll', {
+      userId,
+      publishId,
+      attempt: i + 1,
+      httpStatus: r.status,
+      status: st ?? null,
+      failReason: data?.data?.fail_reason ?? null,
+      tiktokCode: data?.error?.code ?? null,
+      tiktokMessage: data?.error?.message ?? null,
+      logId: data?.error?.log_id ?? null,
+    })
     if (st === 'FAILED') {
       return { failed: true, reason: data?.data?.fail_reason || 'FAILED', status: st }
     }
@@ -270,6 +282,13 @@ tiktokRouter.post('/publish', async (req, res, next) => {
       (s) => `${PUBLIC_BASE_URL}/api/tiktok-media/${s.id}?exp=${exp}&sig=${signMediaToken(s.id, exp)}`
     )
 
+    logInfo('tiktok.publish.init.request', {
+      userId: user.id,
+      slideshowId,
+      slideCount: photoImages.length,
+      firstImageUrl: photoImages[0] ?? null,
+    })
+
     const initRes = await fetch('https://open.tiktokapis.com/v2/post/publish/content/init/', {
       method: 'POST',
       headers: {
@@ -291,7 +310,23 @@ tiktokRouter.post('/publish', async (req, res, next) => {
       }),
     })
     const initData = await initRes.json()
+    logInfo('tiktok.publish.init.response', {
+      userId: user.id,
+      slideshowId,
+      httpStatus: initRes.status,
+      tiktokCode: initData?.error?.code ?? null,
+      tiktokMessage: initData?.error?.message ?? null,
+      logId: initData?.error?.log_id ?? null,
+      publishId: initData?.data?.publish_id ?? null,
+    })
     if (initData?.error && initData.error.code && initData.error.code !== 'ok') {
+      logError('tiktok.publish.init.rejected', {
+        userId: user.id,
+        slideshowId,
+        tiktokCode: initData.error.code,
+        tiktokMessage: initData.error.message,
+        logId: initData.error.log_id ?? null,
+      })
       return res.status(502).json({
         error: initData.error.message || 'TikTok rejected the upload',
         code: initData.error.code,
@@ -300,14 +335,22 @@ tiktokRouter.post('/publish', async (req, res, next) => {
 
     const publishId = initData?.data?.publish_id ?? null
     if (!publishId) {
+      logError('tiktok.publish.init.no_publish_id', { userId: user.id, slideshowId, initData })
       return res.status(502).json({ error: 'TikTok did not return a publish id' })
     }
 
     // PULL_FROM_URL is async — init success only means "accepted". Poll the
     // status endpoint so we confirm the draft actually landed (or surface the
     // real failure) instead of falsely reporting success.
-    const status = await pollPublishStatus(token, publishId)
+    const status = await pollPublishStatus(token, publishId, { userId: user.id })
     if (status.failed) {
+      logError('tiktok.publish.failed', {
+        userId: user.id,
+        slideshowId,
+        publishId,
+        reason: status.reason,
+        status: status.status,
+      })
       return res.status(502).json({
         error: status.reason || 'TikTok failed to download the slideshow images',
         code: status.reason || 'pull_failed',
@@ -315,6 +358,7 @@ tiktokRouter.post('/publish', async (req, res, next) => {
       })
     }
 
+    logInfo('tiktok.publish.ok', { userId: user.id, slideshowId, publishId, status: status.status })
     res.json({ ok: true, publish_id: publishId, status: status.status })
   } catch (e) { next(e) }
 })
