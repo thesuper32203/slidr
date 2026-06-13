@@ -1413,10 +1413,16 @@ img, svg { display: block; }
 
 /* ---------- Picture grid ---------- */
 .picture-section { margin-top: 40px; }
+.picture-section__head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.picture-section__head-row .picture-section__head { margin-bottom: 0; }
 .picture-section__head {
   font-size: 18px;
   font-weight: 600;
-  margin-bottom: 20px;
   display: flex;
   align-items: center;
   gap: 10px;

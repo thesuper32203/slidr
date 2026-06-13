@@ -24,6 +24,7 @@ export default function AlbumDetailPage() {
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [confirmImg, setConfirmImg] = useState(null)
   const [upgrade, setUpgrade] = useState(false)
+  const [downloadingAll, setDownloadingAll] = useState(false)
 
   const fileInput = useRef(null)
   const folderInput = useRef(null)
@@ -124,6 +125,15 @@ export default function AlbumDetailPage() {
     }
   }
 
+  async function downloadAll() {
+    if (!images.length || downloadingAll) return
+    setDownloadingAll(true)
+    for (const img of images) {
+      await downloadImage(img)
+    }
+    setDownloadingAll(false)
+  }
+
   function onDrop(e) {
     e.preventDefault()
     setDragOver(false)
@@ -192,7 +202,18 @@ export default function AlbumDetailPage() {
       {notice && <p className="auth-error" style={{ marginTop: '14px' }}>{notice}</p>}
 
       <div className="picture-section">
-        <h2 className="picture-section__head">Pictures <span>{images.length}</span></h2>
+        <div className="picture-section__head-row">
+          <h2 className="picture-section__head">Pictures <span>{images.length}</span></h2>
+          {images.length > 0 && (
+            <button
+              className="btn btn--ghost btn--sm"
+              onClick={downloadAll}
+              disabled={downloadingAll}
+            >
+              {downloadingAll ? 'Downloading…' : 'Download all'}
+            </button>
+          )}
+        </div>
         {images.length === 0 ? (
           <p className="dash-card__note">No pictures yet. Upload some above to fill this album.</p>
         ) : (
