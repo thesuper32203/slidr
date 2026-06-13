@@ -34,19 +34,22 @@ billingRouter.get('/status', async (req, res, next) => {
 // Find an existing Stripe customer id for the user, or create one.
 async function ensureCustomer(user) {
   const { rows } = await pool.query(
-    `select stripe_customer_id from public.subscriptions where user_id = $1`,
+    `select provider_customer_id from public.subscriptions where user_id = $1`,
     [user.id]
   )
-  if (rows[0]?.stripe_customer_id) return rows[0].stripe_customer_id
+  if (rows[0]?.provider_customer_id) return rows[0].provider_customer_id
 
   const customer = await stripe().customers.create({
     email: user.email || undefined,
     metadata: { userId: user.id },
   })
   await pool.query(
-    `insert into public.subscriptions (user_id, stripe_customer_id)
-       values ($1, $2)
-     on conflict (user_id) do update set stripe_customer_id = excluded.stripe_customer_id`,
+    `insert into public.subscriptions (user_id, provider, provider_customer_id)
+       values ($1, 'stripe', $2)
+     on conflict (user_id) do update set
+       provider = 'stripe',
+       provider_customer_id = excluded.provider_customer_id,
+       updated_at = now()`,
     [user.id, customer.id]
   )
   return customer.id
@@ -79,10 +82,10 @@ billingRouter.post('/portal', async (req, res, next) => {
   try {
     if (!stripeReady()) return res.status(503).json({ error: 'Billing is not configured' })
     const { rows } = await pool.query(
-      `select stripe_customer_id from public.subscriptions where user_id = $1`,
+      `select provider_customer_id from public.subscriptions where user_id = $1`,
       [req.user.id]
     )
-    const customerId = rows[0]?.stripe_customer_id
+    const customerId = rows[0]?.provider_customer_id
     if (!customerId) return res.status(400).json({ error: 'No billing account found' })
 
     const session = await stripe().billingPortal.sessions.create({
@@ -102,9 +105,9 @@ async function upsertFromSubscription(sub) {
     : null
   await pool.query(
     `update public.subscriptions
-       set stripe_subscription_id = $1, plan = $2, status = $3,
+       set provider = 'stripe', provider_subscription_id = $1, plan = $2, status = $3,
            current_period_end = $4, updated_at = now()
-     where stripe_customer_id = $5`,
+     where provider_customer_id = $5`,
     [sub.id, plan, sub.status, periodEnd, sub.customer]
   )
 }
