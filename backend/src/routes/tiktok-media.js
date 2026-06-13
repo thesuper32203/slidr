@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { createHmac } from 'node:crypto'
+import sharp from 'sharp'
 import { pool } from '../lib/db.js'
 import { signView } from '../lib/storage.js'
 import { logInfo, logError } from '../lib/logger.js'
@@ -64,14 +65,27 @@ tiktokMediaRouter.get('/:slideId', async (req, res, next) => {
       return res.status(502).end()
     }
 
-    const contentType = upstream.headers.get('content-type') || 'image/jpeg'
-    const contentLength = upstream.headers.get('content-length')
-    res.setHeader('Content-Type', contentType)
-    if (contentLength) res.setHeader('Content-Length', contentLength)
+    const sourceType = upstream.headers.get('content-type') || 'image/png'
+    const sourceBuf = Buffer.from(await upstream.arrayBuffer())
+
+    // TikTok's photo-post API rejects PNG (only JPEG/WebP), and the renderer
+    // saves slides as PNG — that's the "photo_pull_failed" cause. Transcode any
+    // non-JPEG to JPEG so the pulled bytes are always an accepted format.
+    let outBuf = sourceBuf
+    if (sourceType !== 'image/jpeg') {
+      outBuf = await sharp(sourceBuf).flatten({ background: '#000000' }).jpeg({ quality: 90 }).toBuffer()
+    }
+
+    res.setHeader('Content-Type', 'image/jpeg')
+    res.setHeader('Content-Length', outBuf.length)
     res.setHeader('Cache-Control', 'public, max-age=3600')
 
-    const buf = Buffer.from(await upstream.arrayBuffer())
-    logInfo('tiktok.media.served', { slideId, contentType, bytes: buf.length })
-    res.end(buf)
+    logInfo('tiktok.media.served', {
+      slideId,
+      sourceType,
+      transcoded: sourceType !== 'image/jpeg',
+      bytes: outBuf.length,
+    })
+    res.end(outBuf)
   } catch (e) { next(e) }
 })
