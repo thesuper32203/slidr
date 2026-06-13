@@ -1273,6 +1273,45 @@ img, svg { display: block; }
 .fab:active { background: var(--accent-press); }
 .fab svg { width: 26px; height: 26px; }
 
+/* ---------- Feedback button ---------- */
+.feedback-fab {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.feedback-fab:hover { background: var(--surface); border-color: var(--border-2); color: var(--text); }
+.feedback-fab svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.feedback-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-md, 8px);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 12px 14px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.feedback-textarea:focus { border-color: var(--accent-line); }
+.feedback-textarea::placeholder { color: var(--faint); }
+
 /* ---------- Post to TikTok modal ---------- */
 .tiktok-post { max-width: 540px; }
 .tiktok-post__msg { color: var(--muted); margin-bottom: 22px; }

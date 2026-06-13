@@ -17,6 +17,7 @@ import SettingsPage from './pages/dashboard/SettingsPage'
 import DeveloperPage from './pages/dashboard/DeveloperPage'
 import DashboardPage from './pages/dashboard/DashboardPage'
 import ProtectedRoute from './components/ProtectedRoute'
+import FeedbackButton from './components/FeedbackButton'
 
 export default function App() {
   return (
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="developer" element={<DeveloperPage />} />
         </Route>
       </Routes>
+      <FeedbackButton />
     </BrowserRouter>
   )
 }
