@@ -1,5 +1,12 @@
 # Progress Log
 
+## 2026-06-13 — Fix TikTok publish: drafts never appeared
+- Files changed: backend/src/routes/tiktok-media.js, backend/src/routes/tiktok.js
+- Root cause: PULL_FROM_URL pull failed silently. (1) tiktok-media 302-redirected TikTok's fetcher to an unverified *.supabase.co host; (2) /publish reported success the moment init returned a publish_id, before the async image pull ran, so failures were invisible.
+- tiktok-media.js: now fetches the signed Supabase bytes server-side and streams them back on the verified railway domain (no 302).
+- tiktok.js: added pollPublishStatus() against /v2/post/publish/status/fetch/; /publish now waits for SEND_TO_USER_INBOX (or surfaces FAILED fail_reason) instead of falsely reporting success.
+- NOTE: requires slidr-production.up.railway.app verified as a URL prefix property in the TikTok Developer portal.
+
 ## 2026-06-13 — Rate limiting for albums, scripts, and API keys
 - Files changed: api/albums.js, api/scripts.js, api/api-keys.js, frontend/src/components/dashboard/CreateAlbumModal.jsx, frontend/src/components/dashboard/CreateScriptCollectionModal.jsx, frontend/src/pages/dashboard/CollectionsPage.jsx, frontend/src/pages/dashboard/ScriptsPage.jsx, frontend/src/components/dashboard/ApiKeysCard.jsx
 - Albums: 3 per minute limit (DB count check, 429 + RATE_LIMIT code); Scripts: 2 per minute; API keys: hard cap of 4 total (409 + KEY_LIMIT)

@@ -15,8 +15,10 @@ export function signMediaToken(slideId, expiresAt) {
 
 // GET /api/tiktok-media/:slideId?exp=<ms>&sig=<hmac>
 // TikTok pulls slideshow images from here (PULL_FROM_URL requires a verified
-// public domain, which signed *.supabase.co URLs are not). We resolve the
-// slide, sign its Supabase path, and 302 to the bytes.
+// public domain). We must serve the bytes from THIS domain — a 302 to a signed
+// *.supabase.co URL sends TikTok's fetcher to an unverified host, which fails
+// the async pull silently. So we resolve the slide, fetch the bytes ourselves,
+// and stream them back on the verified railway domain.
 tiktokMediaRouter.get('/:slideId', async (req, res, next) => {
   try {
     const { slideId } = req.params
@@ -35,6 +37,16 @@ tiktokMediaRouter.get('/:slideId', async (req, res, next) => {
     const url = await signView(rows[0].image_url, 3600)
     if (!url) return res.status(404).end()
 
-    res.redirect(302, url)
+    const upstream = await fetch(url)
+    if (!upstream.ok || !upstream.body) return res.status(502).end()
+
+    const contentType = upstream.headers.get('content-type') || 'image/jpeg'
+    const contentLength = upstream.headers.get('content-length')
+    res.setHeader('Content-Type', contentType)
+    if (contentLength) res.setHeader('Content-Length', contentLength)
+    res.setHeader('Cache-Control', 'public, max-age=3600')
+
+    const buf = Buffer.from(await upstream.arrayBuffer())
+    res.end(buf)
   } catch (e) { next(e) }
 })

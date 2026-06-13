@@ -163,6 +163,34 @@ async function refreshAccessToken(conn) {
   return data.access_token
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+// Poll TikTok's publish status. For PULL_FROM_URL photo posts a draft is ready
+// once status reaches SEND_TO_USER_INBOX. FAILED carries a fail_reason we relay.
+async function pollPublishStatus(token, publishId, { attempts = 6, intervalMs = 1500 } = {}) {
+  for (let i = 0; i < attempts; i++) {
+    const r = await fetch('https://open.tiktokapis.com/v2/post/publish/status/fetch/', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+      body: JSON.stringify({ publish_id: publishId }),
+    })
+    const data = await r.json()
+    const st = data?.data?.status
+    if (st === 'FAILED') {
+      return { failed: true, reason: data?.data?.fail_reason || 'FAILED', status: st }
+    }
+    if (st === 'SEND_TO_USER_INBOX' || st === 'PUBLISH_COMPLETE') {
+      return { failed: false, status: st }
+    }
+    await sleep(intervalMs)
+  }
+  // Still processing after our window — treat as accepted, not an error.
+  return { failed: false, status: 'PROCESSING' }
+}
+
 // GET /api/tiktok/stats
 tiktokRouter.get('/stats', async (req, res, next) => {
   try {
@@ -270,7 +298,24 @@ tiktokRouter.post('/publish', async (req, res, next) => {
       })
     }
 
-    res.json({ ok: true, publish_id: initData?.data?.publish_id ?? null })
+    const publishId = initData?.data?.publish_id ?? null
+    if (!publishId) {
+      return res.status(502).json({ error: 'TikTok did not return a publish id' })
+    }
+
+    // PULL_FROM_URL is async — init success only means "accepted". Poll the
+    // status endpoint so we confirm the draft actually landed (or surface the
+    // real failure) instead of falsely reporting success.
+    const status = await pollPublishStatus(token, publishId)
+    if (status.failed) {
+      return res.status(502).json({
+        error: status.reason || 'TikTok failed to download the slideshow images',
+        code: status.reason || 'pull_failed',
+        publish_id: publishId,
+      })
+    }
+
+    res.json({ ok: true, publish_id: publishId, status: status.status })
   } catch (e) { next(e) }
 })
 
