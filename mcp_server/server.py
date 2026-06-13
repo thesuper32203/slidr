@@ -117,5 +117,7 @@ def render(
         y += line_h
 
     buf = io.BytesIO()
-    img.save(buf, format="PNG")
-    return Response(content=buf.getvalue(), media_type="image/png")
+    # JPEG (not PNG): TikTok's photo-post API only accepts JPEG/WebP, and JPEG
+    # keeps slides small. img is already RGB (line 61) so no alpha to flatten.
+    img.save(buf, format="JPEG", quality=90)
+    return Response(content=buf.getvalue(), media_type="image/jpeg")

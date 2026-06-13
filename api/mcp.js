@@ -389,8 +389,8 @@ function buildServer(userId) {
           })
           if (!r.ok) throw new Error(`render HTTP ${r.status}`)
           const buf = Buffer.from(await r.arrayBuffer())
-          const path = `${userId}/${slideshowId}/${randomUUID()}.png`
-          const { error: upErr } = await bucket().upload(path, buf, { contentType: 'image/png', upsert: false })
+          const path = `${userId}/${slideshowId}/${randomUUID()}.jpg`
+          const { error: upErr } = await bucket().upload(path, buf, { contentType: 'image/jpeg', upsert: false })
           if (upErr) throw new Error(upErr.message)
           await pool.query(
             'insert into public.slides (user_id, slideshow_id, image_url, caption, position) values ($1, $2, $3, $4, $5)',
