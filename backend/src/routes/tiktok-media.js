@@ -23,7 +23,9 @@ export function signMediaToken(slideId, expiresAt) {
 // and stream them back on the verified railway domain.
 tiktokMediaRouter.get('/:slideId', async (req, res, next) => {
   try {
-    const { slideId } = req.params
+    // URL carries a .jpg extension so TikTok's PULL_FROM_URL validator sees a
+    // real image URL; the HMAC sig is computed on the bare id, so strip it here.
+    const slideId = String(req.params.slideId).replace(/\.jpe?g$/i, '')
     const exp = Number(req.query.exp)
     const sig = String(req.query.sig || '')
 

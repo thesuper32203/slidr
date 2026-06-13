@@ -279,7 +279,7 @@ tiktokRouter.post('/publish', async (req, res, next) => {
 
     const exp = Date.now() + 60 * 60 * 1000
     const photoImages = slidesRes.rows.map(
-      (s) => `${PUBLIC_BASE_URL}/api/tiktok-media/${s.id}?exp=${exp}&sig=${signMediaToken(s.id, exp)}`
+      (s) => `${PUBLIC_BASE_URL}/api/tiktok-media/${s.id}.jpg?exp=${exp}&sig=${signMediaToken(s.id, exp)}`
     )
 
     logInfo('tiktok.publish.init.request', {
