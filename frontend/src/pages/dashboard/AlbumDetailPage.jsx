@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../../lib/api'
 import UpgradeModal from '../../components/dashboard/UpgradeModal'
-import { FREE_LIMITS } from '../../lib/limits'
+import { useLimits } from '../../lib/limits'
 
 const ACCEPT = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_BYTES = 4 * 1024 * 1024
@@ -27,6 +27,7 @@ export default function AlbumDetailPage() {
 
   const fileInput = useRef(null)
   const folderInput = useRef(null)
+  const reached = useLimits()
 
   useEffect(() => {
     let active = true
@@ -71,7 +72,7 @@ export default function AlbumDetailPage() {
       setNotice(rejected ? 'No supported images (JPG, PNG, WEBP under 4 MB).' : '')
       return
     }
-    if (images.length >= FREE_LIMITS.imagesPerAlbum) {
+    if (reached('imagesPerAlbum', images.length)) {
       setUpgrade(true)
       return
     }

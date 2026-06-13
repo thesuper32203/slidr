@@ -3,6 +3,7 @@ import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
 import { stripe, stripeReady } from '../lib/stripe.js'
 import { PLANS, planForPriceId } from '../lib/plans.js'
+import { getLimitsForUser } from '../lib/limits.js'
 
 export const billingRouter = Router()
 
@@ -32,8 +33,21 @@ billingRouter.get('/status', async (req, res, next) => {
       [req.user.id]
     )
     const sub = rows[0]
-    if (!sub) return res.json({ plan: 'free', status: 'active', current_period_end: null })
-    res.json({ plan: sub.plan, status: sub.status, current_period_end: sub.current_period_end })
+    // Effective usage caps for the client's plan-aware pre-checks. JSON can't
+    // represent Infinity, so unlimited caps are serialized as null.
+    const limits = await getLimitsForUser(req.user.id)
+    const serialLimits = {}
+    for (const [k, v] of Object.entries(limits)) serialLimits[k] = v === Infinity ? null : v
+
+    if (!sub) {
+      return res.json({ plan: 'free', status: 'active', current_period_end: null, limits: serialLimits })
+    }
+    res.json({
+      plan: sub.plan,
+      status: sub.status,
+      current_period_end: sub.current_period_end,
+      limits: serialLimits,
+    })
   } catch (e) { next(e) }
 })
 

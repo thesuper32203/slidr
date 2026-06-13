@@ -4,7 +4,7 @@ import { api } from '../../lib/api'
 import EmptyState from '../../components/dashboard/EmptyState'
 import CreateAlbumModal from '../../components/dashboard/CreateAlbumModal'
 import UpgradeModal from '../../components/dashboard/UpgradeModal'
-import { FREE_LIMITS } from '../../lib/limits'
+import { useLimits } from '../../lib/limits'
 
 let albumsCache = null
 
@@ -19,9 +19,10 @@ export default function CollectionsPage() {
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
   const [upgrade, setUpgrade] = useState(false)
+  const reached = useLimits()
 
   function startCreate() {
-    if (albums.length >= FREE_LIMITS.albums) {
+    if (reached('albums', albums.length)) {
       setUpgrade(true)
       return
     }

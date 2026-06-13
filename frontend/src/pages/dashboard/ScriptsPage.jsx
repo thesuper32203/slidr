@@ -4,7 +4,7 @@ import { api } from '../../lib/api'
 import EmptyState from '../../components/dashboard/EmptyState'
 import CreateScriptCollectionModal from '../../components/dashboard/CreateScriptCollectionModal'
 import UpgradeModal from '../../components/dashboard/UpgradeModal'
-import { FREE_LIMITS } from '../../lib/limits'
+import { useLimits } from '../../lib/limits'
 
 let collectionsCache = null
 
@@ -19,9 +19,10 @@ export default function ScriptsPage() {
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
   const [upgrade, setUpgrade] = useState(false)
+  const reached = useLimits()
 
   function startCreate() {
-    if (collections.length >= FREE_LIMITS.scriptCollections) {
+    if (reached('scriptCollections', collections.length)) {
       setUpgrade(true)
       return
     }
