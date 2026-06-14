@@ -1,5 +1,12 @@
 # Progress Log
 
+## 2026-06-14 — Template Albums feature
+- Files changed: backend/src/lib/adminAuth.js (new), backend/src/routes/admin.js (new), backend/src/index.js, backend/src/routes/albums.js, vercel.json, frontend/src/pages/admin/AdminPage.jsx (new), frontend/src/App.jsx, frontend/src/pages/dashboard/CollectionsPage.jsx, frontend/src/pages/dashboard/AlbumDetailPage.jsx
+- DB migration: added `is_template` column to albums, allowed NULL user_id on albums + images
+- Template albums: global, admin-curated, read-only, not counted against free tier limit, sorted after user albums in Collections with a TEMPLATE badge
+- Admin UI at /admin (gated to thesuper2021@gmail.com): create template albums, bulk-upload images from local machine
+- Album detail page shows read-only banner + hides upload/rename/delete controls for templates
+
 ## 2026-06-13 — TikTok media URL gets .jpg extension (sandbox photo_pull_failed)
 - Files changed: backend/src/routes/tiktok.js, backend/src/routes/tiktok-media.js
 - Context: confirmed sandbox "Slidr Test" key (sbawtqeymbj20fspa8) matches Railway envs, both domains verified under it, tester added, scopes ok. init returns ok but TikTok never fetches the media URL (no GET in http logs) and fails photo_pull_failed in ~1.6s on BOTH railway + slidr.cloud URLs.

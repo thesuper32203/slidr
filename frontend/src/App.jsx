@@ -18,6 +18,7 @@ import DeveloperPage from './pages/dashboard/DeveloperPage'
 import DashboardPage from './pages/dashboard/DashboardPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import FeedbackButton from './components/FeedbackButton'
+import AdminPage from './pages/admin/AdminPage'
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/onboarding" element={<Onboarding />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="/dashboard" element={
           <ProtectedRoute><DashboardLayout /></ProtectedRoute>
         }>

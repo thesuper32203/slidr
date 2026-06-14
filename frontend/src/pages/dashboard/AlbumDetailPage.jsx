@@ -167,6 +167,8 @@ export default function AlbumDetailPage() {
     if (e.dataTransfer?.files?.length) uploadFiles(e.dataTransfer.files)
   }
 
+  const isTemplate = album?.is_template
+
   if (loading) return <div className="dash-page"><p className="dash-card__note">Loading…</p></div>
   if (error) return <div className="dash-page"><Link className="dash-back" to="/dashboard/collections">← Collections</Link><p className="auth-error">{error}</p></div>
 
@@ -175,7 +177,7 @@ export default function AlbumDetailPage() {
       <header className="dash-head dash-head--row">
         <div>
           <Link className="dash-back" to="/dashboard/collections">← Collections</Link>
-          {editing ? (
+          {!isTemplate && editing ? (
             <input
               className="title-input"
               value={nameDraft}
@@ -185,17 +187,33 @@ export default function AlbumDetailPage() {
               onKeyDown={(e) => { if (e.key === 'Enter') saveName(); if (e.key === 'Escape') setEditing(false) }}
             />
           ) : (
-            <h1 className="title-edit" onClick={() => { setNameDraft(album.name); setEditing(true) }} title="Click to rename">
+            <h1
+              className={isTemplate ? undefined : 'title-edit'}
+              onClick={isTemplate ? undefined : () => { setNameDraft(album.name); setEditing(true) }}
+              title={isTemplate ? undefined : 'Click to rename'}
+            >
               {album.name}
             </h1>
           )}
           {album.search_query && <p>{album.search_query}</p>}
         </div>
-        <button className="btn btn--ghost btn--sm btn--danger" onClick={() => setConfirmDelete(true)}>
-          Delete album
-        </button>
+        {!isTemplate && (
+          <button className="btn btn--ghost btn--sm btn--danger" onClick={() => setConfirmDelete(true)}>
+            Delete album
+          </button>
+        )}
       </header>
 
+      {isTemplate && (
+        <div style={{
+          padding: '10px 14px', marginBottom: '20px', borderRadius: '8px',
+          background: 'var(--surface-2)', color: 'var(--text-muted)', fontSize: '14px',
+        }}>
+          This is a template album — images are read-only and available to all users.
+        </div>
+      )}
+
+      {!isTemplate && (
       <div
         className={`dropzone${dragOver ? ' dropzone--over' : ''}`}
         onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
@@ -225,6 +243,7 @@ export default function AlbumDetailPage() {
         />
         {uploading && <p className="dropzone__progress">Uploading {uploading.done + 1} of {uploading.total}…</p>}
       </div>
+      )}
 
       {notice && <p className="auth-error" style={{ marginTop: '14px' }}>{notice}</p>}
 
@@ -255,11 +274,13 @@ export default function AlbumDetailPage() {
                       <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
                     </svg>
                   </button>
+                  {!isTemplate && (
                   <button className="picture__btn picture__btn--danger" title="Delete" onClick={(e) => { e.stopPropagation(); setConfirmImg(img) }}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                       <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14" />
                     </svg>
                   </button>
+                  )}
                 </div>
               </div>
             ))}

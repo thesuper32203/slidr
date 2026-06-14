@@ -22,8 +22,8 @@ albumsRouter.use(async (req, res, next) => {
 async function loadAlbum(req, res, next) {
   try {
     const { rows } = await pool.query(
-      `select id, name, search_query, cover_image_url, created_at
-         from public.albums where id = $1 and user_id = $2`,
+      `select id, name, search_query, cover_image_url, created_at, is_template
+         from public.albums where id = $1 and (user_id = $2 or is_template = true)`,
       [req.params.id, req.user.id]
     )
     if (!rows[0]) return res.status(404).json({ error: 'Album not found' })
@@ -34,24 +34,36 @@ async function loadAlbum(req, res, next) {
 
 albumsRouter.get('/', async (req, res, next) => {
   try {
-    const { rows } = await pool.query(
-      `select a.id, a.name, a.search_query, a.created_at,
-              (select i.storage_path from public.images i
-                where i.album_id = a.id
-                order by i.position asc, i.created_at asc
-                limit 1) as preview_path
-         from public.albums a
-        where a.user_id = $1
-        order by a.created_at desc`,
-      [req.user.id]
-    )
-    const paths = rows.map((a) => a.preview_path).filter(Boolean)
+    const previewSubquery = `(select i.storage_path from public.images i
+       where i.album_id = a.id
+       order by i.position asc, i.created_at asc
+       limit 1) as preview_path`
+
+    const [{ rows: userRows }, { rows: templateRows }] = await Promise.all([
+      pool.query(
+        `select a.id, a.name, a.search_query, a.created_at, false as is_template, ${previewSubquery}
+           from public.albums a
+          where a.user_id = $1
+          order by a.created_at desc`,
+        [req.user.id]
+      ),
+      pool.query(
+        `select a.id, a.name, a.search_query, a.created_at, true as is_template, ${previewSubquery}
+           from public.albums a
+          where a.is_template = true
+          order by a.name asc`
+      ),
+    ])
+
+    const allRows = [...userRows, ...templateRows]
+    const paths = allRows.map((a) => a.preview_path).filter(Boolean)
     const signedMap = await signViewBatch(paths)
-    const albums = rows.map((a) => ({
+    const albums = allRows.map((a) => ({
       id: a.id,
       name: a.name,
       search_query: a.search_query,
       created_at: a.created_at,
+      is_template: a.is_template,
       preview: a.preview_path ? signedMap[a.preview_path] ?? null : null,
     }))
     res.json({ albums })
@@ -86,13 +98,21 @@ albumsRouter.post('/', async (req, res, next) => {
 
 albumsRouter.get('/:id', loadAlbum, async (req, res, next) => {
   try {
-    const { rows: images } = await pool.query(
-      `select id, storage_path, source_url, width, height, position, created_at
-         from public.images
-        where album_id = $1 and user_id = $2
-        order by position asc, created_at asc`,
-      [req.params.id, req.user.id]
-    )
+    const { rows: images } = req.album.is_template
+      ? await pool.query(
+          `select id, storage_path, source_url, width, height, position, created_at
+             from public.images
+            where album_id = $1
+            order by position asc, created_at asc`,
+          [req.params.id]
+        )
+      : await pool.query(
+          `select id, storage_path, source_url, width, height, position, created_at
+             from public.images
+            where album_id = $1 and user_id = $2
+            order by position asc, created_at asc`,
+          [req.params.id, req.user.id]
+        )
     const withUrls = await Promise.all(images.map(async (img) => ({
       id: img.id,
       width: img.width,
@@ -106,6 +126,7 @@ albumsRouter.get('/:id', loadAlbum, async (req, res, next) => {
 
 albumsRouter.patch('/:id', loadAlbum, async (req, res, next) => {
   try {
+    if (req.album.is_template) return res.status(403).json({ error: 'Template albums cannot be modified.' })
     const name = (req.body?.name || '').trim()
     if (!name) return res.status(400).json({ error: 'Name is required' })
     const { rows } = await pool.query(
@@ -120,6 +141,7 @@ albumsRouter.patch('/:id', loadAlbum, async (req, res, next) => {
 
 albumsRouter.delete('/:id', loadAlbum, async (req, res, next) => {
   try {
+    if (req.album.is_template) return res.status(403).json({ error: 'Template albums cannot be modified.' })
     if (storageReady()) {
       const { rows: imgs } = await pool.query(
         'select storage_path from public.images where album_id = $1 and user_id = $2',
@@ -140,6 +162,7 @@ albumsRouter.post(
   loadAlbum,
   async (req, res, next) => {
     try {
+      if (req.album.is_template) return res.status(403).json({ error: 'Template albums cannot be modified.' })
       if (!storageReady()) {
         return res.status(503).json({ error: 'Storage not configured (missing SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY).' })
       }

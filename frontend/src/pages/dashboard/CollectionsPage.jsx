@@ -23,7 +23,8 @@ export default function CollectionsPage() {
   const reached = useLimits()
 
   function startCreate() {
-    if (reached('albums', albums.length)) {
+    const userAlbumCount = albums.filter((a) => !a.is_template).length
+    if (reached('albums', userAlbumCount)) {
       setUpgrade(true)
       return
     }
@@ -88,7 +89,17 @@ export default function CollectionsPage() {
             <Link key={a.id} className="album-card" to={`/dashboard/collections/${a.id}`}>
               <div className="album-card__cover" style={a.preview ? { backgroundImage: `url(${a.preview})` } : undefined} />
               <div className="album-card__body">
-                <h3>{a.name}</h3>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <h3 style={{ margin: 0 }}>{a.name}</h3>
+                  {a.is_template && (
+                    <span style={{
+                      fontSize: '10px', fontWeight: 600, letterSpacing: '0.04em',
+                      padding: '2px 6px', borderRadius: '4px',
+                      background: 'var(--surface-2)', color: 'var(--text-muted)',
+                      flexShrink: 0,
+                    }}>TEMPLATE</span>
+                  )}
+                </div>
                 {a.search_query && <p>{a.search_query}</p>}
               </div>
             </Link>
