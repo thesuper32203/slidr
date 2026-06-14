@@ -34,6 +34,12 @@ function buildProxy() {
   }
   // Catch-all for everything else under /api (auth, api-keys, mcp, oauth, v1).
   proxy['/api'] = { target: apiTarget, changeOrigin: !apiIsLocal, secure: !apiIsLocal }
+  // OAuth discovery for MCP clients. Prod serves these via vercel.json rewrites;
+  // locally they must reach `vercel dev` too, otherwise the SPA fallback returns
+  // index.html and connector setup fails. Keeping the host (changeOrigin:false)
+  // makes the metadata advertise the same localhost:4000 the client connects to.
+  proxy['/.well-known/oauth-authorization-server'] = { target: apiTarget, changeOrigin: !apiIsLocal, secure: !apiIsLocal }
+  proxy['/.well-known/oauth-protected-resource'] = { target: apiTarget, changeOrigin: !apiIsLocal, secure: !apiIsLocal }
   return proxy
 }
 

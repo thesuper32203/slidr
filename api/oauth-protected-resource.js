@@ -4,7 +4,9 @@ export default function handler(req, res) {
   res.setHeader('Access-Control-Allow-Headers', '*')
   if (req.method === 'OPTIONS') { res.statusCode = 204; res.end(); return }
 
-  const origin = `https://${req.headers.host}`
+  const host = req.headers.host || ''
+  const proto = /^(localhost|127\.0\.0\.1|\[::1\])/.test(host) ? 'http' : 'https'
+  const origin = `${proto}://${host}`
   res.setHeader('Content-Type', 'application/json')
   res.statusCode = 200
   res.end(JSON.stringify({

@@ -518,9 +518,11 @@ export default async function handler(req, res) {
   const userId = await userIdFromToken(req)
   if (!userId) {
     res.statusCode = 401
+    const host = req.headers.host || ''
+    const proto = /^(localhost|127\.0\.0\.1|\[::1\])/.test(host) ? 'http' : 'https'
     res.setHeader(
       'WWW-Authenticate',
-      `Bearer resource_metadata="https://${req.headers.host}/.well-known/oauth-protected-resource"`
+      `Bearer resource_metadata="${proto}://${host}/.well-known/oauth-protected-resource"`
     )
     res.setHeader('Content-Type', 'application/json')
     res.end('{"error":"unauthorized"}')

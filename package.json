@@ -8,8 +8,9 @@
     "dev:full": "vercel dev --listen 4000",
     "dev:api": "dotenv -e .env.local -- vercel dev --listen 3001",
     "dev:backend": "node --watch backend/src/index.js",
+    "dev:scraper": "dotenv -e .env.local -- python -m uvicorn server:app --app-dir mcp_server --host 127.0.0.1 --port 8081",
     "dev:web": "cross-env VITE_API_TARGET=http://localhost:3001 VITE_BACKEND_TARGET=http://localhost:8080 npm run dev --prefix frontend",
-    "dev:local": "concurrently -n api,backend,web -c blue,magenta,green \"npm run dev:api\" \"npm run dev:backend\" \"npm run dev:web\"",
+    "dev:local": "concurrently -n api,backend,scraper,web -c blue,magenta,yellow,green \"npm run dev:api\" \"npm run dev:backend\" \"npm run dev:scraper\" \"npm run dev:web\"",
     "build": "npm install --prefix frontend && npm run build --prefix frontend"
   },
   "dependencies": {
