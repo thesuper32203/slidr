@@ -1,5 +1,16 @@
 # Progress Log
 
+## 2026-06-14 — React Doctor safe-perf batch (behavior-preserving rewrites)
+- Files changed: backend/src/routes/slideshows.js, backend/src/routes/albums.js, backend/src/routes/admin.js, backend/src/index.js, backend/src/lib/auth.js, api/mcp.js, frontend/src/pages/dashboard/SlideshowsPage.jsx, frontend/src/pages/dashboard/CollectionsPage.jsx
+- Branch: perf/react-doctor-safe-rewrites. Follow-up to the top-3 pass (6bbede1). Resolved 15 low-risk React Doctor findings; score 47→49, total issues 49→35.
+- js-flatmap-filter ×11: replaced `.map(x => x.field).filter(Boolean)` with `.flatMap(x => x.field ? [x.field] : [])` (single pass). Sites: slideshows.js (3), albums.js (1 of 2), admin.js (3), index.js + lib/auth.js CORS/trustedOrigins arrays, api/mcp.js saveScript. Behavior identical (path/URL strings; '' dropped by both forms).
+- js-combine-iterations ×1 (api/mcp.js:402): `results.filter(fulfilled).map(value)` → single `flatMap`.
+- js-min-max-loop ×1 (api/mcp.js:407): `done.sort((a,b)=>a.position-b.position)[0]` → non-mutating `done.reduce((best,x)=> !best||x.position<best.position ? x : best, null)`. Confirmed `done` is not reused after this line, so dropping the in-place sort is safe; strict `<` preserves the stable-sort tie behavior (earliest wins).
+- prefer-module-scope-pure-function ×1: hoisted `preloadImages` out of SlideshowsPage to module scope (no closure deps; uses only its `slides` arg + `new Image()`).
+- no-tiny-text ×1: TEMPLATE badge fontSize 10px→12px in CollectionsPage (minor visual bump — flagged for user review).
+- Deferred (not in this branch): 3 js-flatmap-filter in api/_lib/auth.js, api/albums.js, api/albums/[id].js — the latter two are dead Vercel funcs shadowed by Railway rewrites (vercel.json), so they go to the unused-file deletion-triage batch instead of being rewritten here.
+- Verified: node --check passed on all 6 edited backend/api files; react-doctor before/after diff confirms the 15 target findings gone and no new findings (the transient unused-file on a scratch helper was removed from the repo).
+
 ## 2026-06-14 — Template album per-image delete + admin env gate
 - Files changed: backend/src/routes/admin.js, frontend/src/pages/admin/AdminPage.jsx, backend/src/lib/adminAuth.js, frontend/vite.config.js, .env.local
 - Added `DELETE /api/admin/templates/:id/images/:imageId` to remove a single template image (storage + DB), verifying parent is a template
