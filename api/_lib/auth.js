@@ -19,7 +19,10 @@ export const auth = betterAuth({
     process.env.BETTER_AUTH_URL,
     ...(process.env.BETTER_AUTH_TRUSTED_ORIGINS || '').split(','),
     'http://localhost:4000'
-  ].map(o => o?.trim()).filter(Boolean),
+  ].flatMap(o => {
+    const t = o?.trim()
+    return t ? [t] : []
+  }),
   plugins: [
     mcp({ loginPage: '/login' })
   ]
