@@ -59,7 +59,7 @@ albumsRouter.get('/', async (req, res, next) => {
     ])
 
     const allRows = [...userRows, ...templateRows]
-    const paths = allRows.map((a) => a.preview_path).filter(Boolean)
+    const paths = allRows.flatMap((a) => (a.preview_path ? [a.preview_path] : []))
     const signedMap = await signViewBatch(paths)
     const albums = allRows.map((a) => ({
       id: a.id,
@@ -150,7 +150,7 @@ albumsRouter.delete('/:id', loadAlbum, async (req, res, next) => {
         'select storage_path from public.images where album_id = $1 and user_id = $2',
         [req.params.id, req.user.id]
       )
-      const paths = imgs.map((i) => i.storage_path).filter(Boolean)
+      const paths = imgs.flatMap((i) => (i.storage_path ? [i.storage_path] : []))
       if (paths.length) await bucket().remove(paths)
     }
     await pool.query('delete from public.albums where id = $1 and user_id = $2', [req.params.id, req.user.id])

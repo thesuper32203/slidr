@@ -59,6 +59,20 @@ export default function AdminPage() {
     }
   }
 
+  async function deleteImage(img) {
+    if (!selected) return
+    if (!confirm('Delete this picture?')) return
+    try {
+      await api.del(`/admin/templates/${selected.id}/images/${img.id}`)
+      setSelectedImages((prev) => prev.filter((i) => i.id !== img.id))
+      setTemplates((prev) => prev.map((t) =>
+        t.id === selected.id ? { ...t, image_count: Math.max(0, t.image_count - 1) } : t
+      ))
+    } catch (err) {
+      setNotice(err.message)
+    }
+  }
+
   async function uploadFiles(fileList) {
     if (!selected) return
     const all = Array.from(fileList)
@@ -156,6 +170,13 @@ export default function AdminPage() {
                 {selectedImages.map((img) => (
                   <div key={img.id} className="picture">
                     <img src={img.url} alt="" loading="lazy" />
+                    <div className="picture__overlay">
+                      <button className="picture__btn picture__btn--danger" title="Delete" onClick={() => deleteImage(img)}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                          <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14" />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>

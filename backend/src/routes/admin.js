@@ -26,7 +26,7 @@ adminRouter.get('/templates', async (req, res, next) => {
         group by a.id
         order by a.name asc`
     )
-    const paths = rows.map((r) => r.preview_path).filter(Boolean)
+    const paths = rows.flatMap((r) => (r.preview_path ? [r.preview_path] : []))
     const signedMap = await signViewBatch(paths)
     const templates = rows.map((r) => ({
       id: r.id,
@@ -68,7 +68,7 @@ adminRouter.get('/templates/:id', async (req, res, next) => {
         order by position asc, created_at asc`,
       [req.params.id]
     )
-    const paths = images.map((i) => i.storage_path).filter(Boolean)
+    const paths = images.flatMap((i) => (i.storage_path ? [i.storage_path] : []))
     const signedMap = await signViewBatch(paths)
     const withUrls = images.map((img) => ({
       id: img.id,
@@ -141,6 +141,23 @@ adminRouter.delete('/templates/:id', async (req, res, next) => {
       if (paths.length) await bucket().remove(paths)
     }
     await pool.query('delete from public.albums where id = $1', [req.params.id])
+    res.status(204).end()
+  } catch (e) { next(e) }
+})
+
+adminRouter.delete('/templates/:id/images/:imageId', async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(
+      `select i.storage_path from public.images i
+         join public.albums a on a.id = i.album_id
+        where i.id = $1 and i.album_id = $2 and a.is_template = true`,
+      [req.params.imageId, req.params.id]
+    )
+    if (!rows[0]) return res.status(404).json({ error: 'Image not found' })
+    if (storageReady() && rows[0].storage_path) {
+      await bucket().remove([rows[0].storage_path])
+    }
+    await pool.query('delete from public.images where id = $1', [req.params.imageId])
     res.status(204).end()
   } catch (e) { next(e) }
 })

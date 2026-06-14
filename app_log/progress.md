@@ -1,5 +1,12 @@
 # Progress Log
 
+## 2026-06-14 — Template album per-image delete + admin env gate
+- Files changed: backend/src/routes/admin.js, frontend/src/pages/admin/AdminPage.jsx, backend/src/lib/adminAuth.js, frontend/vite.config.js, .env.local
+- Added `DELETE /api/admin/templates/:id/images/:imageId` to remove a single template image (storage + DB), verifying parent is a template
+- Admin page: hover trash-can button on each template picture (reuses `.picture__overlay`/`.picture__btn--danger`), decrements image_count on delete
+- adminAuth now reads `ADMIN_EMAILS` env (comma-separated) instead of a hardcoded email, so dev@slidr.local can be admin locally
+- vite.config.js: added `/api/admin` to DATA_ROUTES so it proxies to the local Express backend (:8080) instead of Vercel dev
+
 ## 2026-06-14 — Template Albums feature
 - Files changed: backend/src/lib/adminAuth.js (new), backend/src/routes/admin.js (new), backend/src/index.js, backend/src/routes/albums.js, vercel.json, frontend/src/pages/admin/AdminPage.jsx (new), frontend/src/App.jsx, frontend/src/pages/dashboard/CollectionsPage.jsx, frontend/src/pages/dashboard/AlbumDetailPage.jsx
 - DB migration: added `is_template` column to albums, allowed NULL user_id on albums + images

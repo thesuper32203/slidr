@@ -28,7 +28,10 @@ const allowedOrigins = [
   ...(process.env.CORS_ORIGINS || '').split(','),
   'http://localhost:4000',
   'http://localhost:5173',
-].map((o) => o?.trim()).filter(Boolean)
+].flatMap((o) => {
+  const t = o?.trim()
+  return t ? [t] : []
+})
 
 app.use(cors({
   origin: allowedOrigins,
