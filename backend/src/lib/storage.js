@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 
-export const BUCKET = 'slidr-media'
+const BUCKET = 'slidr-media'
 
 const url = process.env.SUPABASE_URL
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY

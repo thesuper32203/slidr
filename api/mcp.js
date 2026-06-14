@@ -216,11 +216,13 @@ function buildServer(userId) {
         [album_id, userId]
       )
       if (!imgs.rows.length) return text(`Album "${a.rows[0].name}" has no pictures yet.`)
-      const lines = [`Album "${a.rows[0].name}" — ${imgs.rows.length} picture(s):`]
-      for (const img of imgs.rows) {
-        const url = (await signView(img.storage_path)) || img.source_url || '(no url)'
-        lines.push(`- ${url}`)
-      }
+      const header = `Album "${a.rows[0].name}" — ${imgs.rows.length} picture(s):`
+      const urls = await Promise.all(
+        imgs.rows.map((img) =>
+          signView(img.storage_path).then((u) => u || img.source_url || '(no url)')
+        )
+      )
+      const lines = [header, ...urls.map((url) => `- ${url}`)]
       return text(lines.join('\n'))
     }
   )

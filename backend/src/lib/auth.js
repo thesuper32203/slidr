@@ -5,7 +5,7 @@ import { pool } from './db.js'
 // Cookie validation depends on BETTER_AUTH_SECRET + the shared database, both
 // of which match the issuer still running on Vercel, so cookies it minted here
 // resolve correctly. Google/MCP issuer config gets added when auth fully moves.
-export const auth = betterAuth({
+const auth = betterAuth({
   database: pool,
   baseURL: process.env.BETTER_AUTH_URL,
   trustedOrigins: [

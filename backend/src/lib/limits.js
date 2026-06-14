@@ -3,7 +3,7 @@ import { PLANS, isActiveStatus } from './plans.js'
 
 // Lifetime caps for free users. Free accounts (no active paid subscription)
 // get these; paid tiers get PLANS[plan].limits via getLimitsForUser.
-export const FREE_LIMITS = {
+const FREE_LIMITS = {
   albums: 5,
   imagesPerAlbum: 10,
   scriptCollections: 3,

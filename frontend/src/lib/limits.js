@@ -4,7 +4,7 @@ import { api } from './api'
 // Free-tier lifetime caps, mirrored from backend/src/lib/limits.js. The backend
 // is the source of truth and enforces them; these power the client-side
 // pre-checks/upgrade prompts.
-export const FREE_LIMITS = {
+const FREE_LIMITS = {
   albums: 5,
   imagesPerAlbum: 10,
   scriptCollections: 3,
