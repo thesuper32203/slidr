@@ -7,16 +7,40 @@ import react from '@vitejs/plugin-react'
 // (npm run dev) keeps proxying so the frontend can use the deployed API.
 const underVercelDev = !!process.env.VERCEL
 
+// Auth/issuer + Vercel-only routes (/api/auth, /api/api-keys, /api/mcp, …) go to
+// VITE_API_TARGET; default is prod. For full local dev this points at the local
+// `vercel dev` (http://localhost:3001). A local http target keeps the original
+// Host so Better Auth builds localhost URLs / validates the session cookie.
+const apiTarget = process.env.VITE_API_TARGET || 'https://slidr-zeta.vercel.app'
+const apiIsLocal = apiTarget.startsWith('http://')
+
+// VITE_BACKEND_TARGET (http://localhost:8080) routes the Express data APIs to a
+// locally running backend instead of prod. The local backend shares the same
+// .env.local (Supabase + BETTER_AUTH_SECRET), so it reads real prod data and
+// accepts the locally minted session. Left unset, data flows through apiTarget.
+const backendTarget = process.env.VITE_BACKEND_TARGET
+const DATA_ROUTES = [
+  '/api/scripts', '/api/albums', '/api/images', '/api/slideshows',
+  '/api/tiktok-media', '/api/tiktok', '/api/billing', '/api/feedback',
+]
+
+function buildProxy() {
+  if (underVercelDev) return undefined
+  const proxy = {}
+  if (backendTarget) {
+    for (const route of DATA_ROUTES) {
+      proxy[route] = { target: backendTarget, changeOrigin: false, secure: false }
+    }
+  }
+  // Catch-all for everything else under /api (auth, api-keys, mcp, oauth, v1).
+  proxy['/api'] = { target: apiTarget, changeOrigin: !apiIsLocal, secure: !apiIsLocal }
+  return proxy
+}
+
 export default defineConfig({
   plugins: [react()],
   server: {
     port: 4000,
-    proxy: underVercelDev ? undefined : {
-      '/api': {
-        target: 'https://slidr-zeta.vercel.app',
-        changeOrigin: true,
-        secure: true,
-      },
-    },
+    proxy: buildProxy(),
   },
 })

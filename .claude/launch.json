@@ -3,10 +3,17 @@
   "configurations": [
     {
       "name": "slidr",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "."],
-      "port": 3000,
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceRoot}/frontend",
+      "port": 5173,
       "autoPort": true
+    },
+    {
+      "name": "slidr-local",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:web"],
+      "port": 4000
     }
   ]
 }

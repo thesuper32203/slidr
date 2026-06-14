@@ -6,6 +6,10 @@
   "scripts": {
     "dev:frontend": "npm run dev --prefix frontend",
     "dev:full": "vercel dev --listen 4000",
+    "dev:api": "dotenv -e .env.local -- vercel dev --listen 3001",
+    "dev:backend": "node --watch backend/src/index.js",
+    "dev:web": "cross-env VITE_API_TARGET=http://localhost:3001 VITE_BACKEND_TARGET=http://localhost:8080 npm run dev --prefix frontend",
+    "dev:local": "concurrently -n api,backend,web -c blue,magenta,green \"npm run dev:api\" \"npm run dev:backend\" \"npm run dev:web\"",
     "build": "npm install --prefix frontend && npm run build --prefix frontend"
   },
   "dependencies": {
@@ -14,5 +18,10 @@
     "better-auth": "^1.6.14",
     "pg": "^8.21.0",
     "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "dotenv-cli": "^7.4.2"
   }
 }

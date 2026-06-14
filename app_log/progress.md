@@ -329,3 +329,15 @@
 ## 2026-06-13 — Switch feedback email from Gmail SMTP to Resend
 - Files changed: backend/src/routes/feedback.js, backend/package.json, backend/package-lock.json
 - Gmail SMTP via nodemailer hung with no timeout (missing/invalid FEEDBACK_EMAIL_* env vars on Railway), so /api/feedback never responded and the UI stuck on "Sending…". Replaced with Resend API: fast failure, explicit 500 if RESEND_API_KEY missing, 502 on send error. Removed nodemailer dep. New env vars on Railway: RESEND_API_KEY (required), FEEDBACK_EMAIL_FROM (optional, defaults to onboarding@resend.dev).
+
+## 2026-06-13 — Local full-stack dev with working sign-in
+- Files changed: frontend/vite.config.js, frontend/src/pages/Login.jsx, package.json, .claude/launch.json
+- Problem: `npm run dev:frontend` (plain Vite) proxied ALL /api — including auth — to prod, so local sign-in never set a localhost session. Two further blockers found while fixing: (1) `vercel dev` does NOT load root .env.local, so Better Auth booted with no BETTER_AUTH_URL/DATABASE_URL/secret; (2) api/dev-login.js is excluded by .vercelignore (Hobby 12-fn cap), so the "Dev login" button's /api/dev-login 404s even locally; (3) the locally-minted session is rejected (401) by the prod Railway backend because .env.local's BETTER_AUTH_SECRET ≠ Railway's (Better Auth signs the session cookie; Supabase DB is shared but the signing secret isn't).
+- Solution — full local 3-process stack via `npm run dev:local` (concurrently):
+  - dev:api = `dotenv -e .env.local -- vercel dev --listen 3001` — Better Auth issuer (email + Google). dotenv injects .env.local into the function env (vercel dev won't on its own).
+  - dev:backend = `node --watch backend/src/index.js` — Express data APIs on :8080. It already self-loads ../../.env.local, so it shares the same Supabase prod DB AND the same BETTER_AUTH_SECRET that minted the cookie → validates the local session (200) and serves real prod data.
+  - dev:web = Vite on :4000 with VITE_API_TARGET=http://localhost:3001 and VITE_BACKEND_TARGET=http://localhost:8080.
+  - vite.config.js: proxy now routes the 8 Express data routes (scripts/albums/images/slideshows/tiktok/tiktok-media/billing/feedback) → :8080 and everything else under /api (auth, api-keys, mcp, oauth, v1) → :3001. Defaults unchanged (no env → all /api → prod) so existing workflows still work.
+  - Login.jsx: "Dev login (skip OAuth)" button now signs in via authClient.signIn.email (dev@slidr.local, seeds with signUp on first run) instead of the .vercelignore'd /api/dev-login.
+  - New root devDeps: concurrently, cross-env, dotenv-cli. Added .claude/launch.json "slidr-local" config (runs dev:web on :4000).
+- Verified end-to-end: Dev login → /dashboard as dev@slidr.local, Collections page loads, /api/scripts|albums|slideshows all 200 from local :8080 (proved cookie minted on :3001 is accepted by :8080 via shared secret; /health db up). Note: billing/tiktok/feedback routes need STRIPE_*/TIKTOK_*/RESEND_* (not in .env.local) so they error if exercised — irrelevant for visual/data testing.

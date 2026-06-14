@@ -48,6 +48,27 @@ export default function Login() {
     }
   }
 
+  // Local-only shortcut: sign in as the shared dev user via Better Auth's email
+  // endpoints (enabled only in dev). Avoids Google and the api/dev-login helper,
+  // which is excluded from the Vercel build by .vercelignore. Seeds the user on
+  // first run, then navigates the same way a real login would.
+  async function handleDevLogin() {
+    setError('')
+    setLoading(true)
+    const creds = { email: 'dev@slidr.local', password: 'devpassword123!' }
+    let { error: err } = await authClient.signIn.email(creds)
+    if (err) {
+      await authClient.signUp.email({ ...creds, name: 'Dev Tester' })
+      ;({ error: err } = await authClient.signIn.email(creds))
+    }
+    if (err) {
+      setError(err.message || 'Dev login failed')
+      setLoading(false)
+      return
+    }
+    window.location.href = postLogin
+  }
+
   return (
     <div className="auth-page">
       <div className="auth-card">
@@ -79,10 +100,8 @@ export default function Login() {
           <button
             className="btn btn--ghost"
             style={{ marginTop: '12px', width: '100%' }}
-            onClick={() => {
-              const next = encodeURIComponent(postLogin)
-              window.location.href = `/api/dev-login?next=${next}`
-            }}
+            onClick={handleDevLogin}
+            disabled={loading}
           >
             Dev login (skip OAuth)
           </button>
