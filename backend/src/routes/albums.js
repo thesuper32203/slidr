@@ -34,21 +34,24 @@ async function loadAlbum(req, res, next) {
 
 albumsRouter.get('/', async (req, res, next) => {
   try {
-    const previewSubquery = `(select i.storage_path from public.images i
-       where i.album_id = a.id
-       order by i.position asc, i.created_at asc
-       limit 1) as preview_path`
-
     const [{ rows: userRows }, { rows: templateRows }] = await Promise.all([
       pool.query(
-        `select a.id, a.name, a.search_query, a.created_at, false as is_template, ${previewSubquery}
+        `select a.id, a.name, a.search_query, a.created_at, false as is_template,
+                (select i.storage_path from public.images i
+                  where i.album_id = a.id
+                  order by i.position asc, i.created_at asc
+                  limit 1) as preview_path
            from public.albums a
           where a.user_id = $1
           order by a.created_at desc`,
         [req.user.id]
       ),
       pool.query(
-        `select a.id, a.name, a.search_query, a.created_at, true as is_template, ${previewSubquery}
+        `select a.id, a.name, a.search_query, a.created_at, true as is_template,
+                (select i.storage_path from public.images i
+                  where i.album_id = a.id
+                  order by i.position asc, i.created_at asc
+                  limit 1) as preview_path
            from public.albums a
           where a.is_template = true
           order by a.name asc`
