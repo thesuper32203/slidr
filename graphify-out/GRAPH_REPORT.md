@@ -1,16 +1,16 @@
-# Graph Report - slidr  (2026-06-13)
+# Graph Report - slidr  (2026-06-14)
 
 ## Corpus Check
-- 84 files · ~65,937 words
+- 84 files · ~66,987 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 427 nodes · 529 edges · 46 communities detected
+- 429 nodes · 530 edges · 46 communities detected
 - Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 59 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bac3d7ba`
+- Built from commit: `02aaec45`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -57,10 +57,10 @@
 - [[_COMMUNITY_Community 40|Community 40]]
 - [[_COMMUNITY_Community 41|Community 41]]
 - [[_COMMUNITY_Community 43|Community 43]]
-- [[_COMMUNITY_Community 57|Community 57]]
-- [[_COMMUNITY_Community 68|Community 68]]
+- [[_COMMUNITY_Community 58|Community 58]]
 - [[_COMMUNITY_Community 69|Community 69]]
 - [[_COMMUNITY_Community 70|Community 70]]
+- [[_COMMUNITY_Community 71|Community 71]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSessionUser()` - 23 edges
@@ -94,51 +94,51 @@
 - **Slideshows Feature Set** — progress_slideshows_section, progress_parallel_render, progress_tiktok_preview_overlay, progress_delete_slideshow, file_frontend_slideshowspage, file_frontend_slideshowdetailpage, file_backend_slideshows [EXTRACTED 0.90]
 - **Free-Tier Limit Enforcement** — progress_free_user_limits, file_backend_limits, file_frontend_limits, file_frontend_upgrademodal, concept_free_tier_limits [EXTRACTED 0.95]
 
-## Communities (71 total, 32 thin omitted)
+## Communities (72 total, 32 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.11
 Nodes (21): handler(), handler(), handler(), handler(), handler(), handler(), handler(), handler() (+13 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.06
-Nodes (35): Better Auth Session Checker, Promise.allSettled Parallel Render Pattern, Railway Express Backend Convention, TikTok OAuth 2.0 Flow, Vercel Hobby 12-Function Cap, api/mcp.js, api/oauth-authorization-server.js, api/oauth-protected-resource.js (+27 more)
+Cohesion: 0.07
+Nodes (32): Better Auth Session Checker, Cloud Run Pinterest Scraper Service, MCP OAuth 2.1 Authorization Server, Promise.allSettled Parallel Render Pattern, Vercel Hobby 12-Function Cap, api/dev-login.js, api/_lib/auth.js, api/mcp.js (+24 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.08
 Nodes (11): AlbumDetailPage(), CollectionsPage(), prefetchAlbums(), DashboardLayout(), prefetchScripts(), ScriptsPage(), prefetchBilling(), SettingsPage() (+3 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.08
-Nodes (23): Free-Tier Caps (5 albums, 10 images, 3 scripts), MCP OAuth 2.1 Authorization Server, Supabase Storage (slidr-media bucket), api/dev-login.js, api/_lib/auth.js, api/_lib/db.js, api/_lib/storage.js, backend/src/routes/albums.js (+15 more)
+Cohesion: 0.07
+Nodes (25): Free-Tier Caps (5 albums, 10 images, 3 scripts), Railway Express Backend Convention, Supabase Storage (slidr-media bucket), api/_lib/db.js, api/_lib/storage.js, backend/src/routes/albums.js, backend/src/routes/images.js, backend/src/index.js (+17 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.08
 Nodes (23): BaseHTTPMiddleware, BaseModel, add_album_images(), BearerAuthMiddleware, create_album(), get_album_pictures(), list_albums(), List all your slidr albums (image collections).      Returns each album's name (+15 more)
 
 ### Community 5 - "Community 5"
+Cohesion: 0.16
+Nodes (12): TikTok OAuth 2.0 Flow, backend/src/routes/slideshows.js, backend/src/routes/tiktok.js, Make Entire Banner Clickable, Delete Slideshow from Slideshows Grid, Redesign /mcp Page to Match vyral.farm/mcp, MCP Setup Page + Banner Link, Revert TikTok to Single Account (+4 more)
+
+### Community 6 - "Community 6"
 Cohesion: 0.15
 Nodes (17): Route /dashboard/collections, Route /login, Route /onboarding, App Router (Routes), CTAStrip Start free CTA, Footer Start free link, Hero Start free CTA, Navbar Get started CTA (+9 more)
 
-### Community 6 - "Community 6"
+### Community 7 - "Community 7"
 Cohesion: 0.2
 Nodes (9): getLimitsForUser(), limitResponse(), isActiveStatus(), planForPriceId(), stripe(), stripeReady(), ensureCustomer(), handleStripeWebhook() (+1 more)
 
-### Community 7 - "Community 7"
+### Community 8 - "Community 8"
 Cohesion: 0.31
 Nodes (5): _connect(), get_user(), get_user_id(), handler, BaseHTTPRequestHandler
 
-### Community 8 - "Community 8"
+### Community 9 - "Community 9"
 Cohesion: 0.27
 Nodes (6): emit(), logError(), logInfo(), signMediaToken(), pollPublishStatus(), sleep()
 
-### Community 9 - "Community 9"
+### Community 10 - "Community 10"
 Cohesion: 0.21
 Nodes (10): better-auth Session/OAuth, MCP OAuth Login Resume Flow, Dev Login API Handler, isLocalHost Gate, next Param Same-Origin Redirect, Login Page Component, Dev Login Button (local-only), handleGoogle Sign-In Handler (+2 more)
-
-### Community 10 - "Community 10"
-Cohesion: 0.24
-Nodes (11): Cloud Run Pinterest Scraper Service, mcp_server/_lib/pinterest.py, mcp_server/requirements.txt, mcp_server/Dockerfile, mcp_server/server.py, Caption Font Proportional Scaling, DejaVu Font Missing on Cloud Run Image Fix, Serve Public OAuth Protected-Resource Metadata on Cloud Run MCP (+3 more)
 
 ### Community 11 - "Community 11"
 Cohesion: 0.29
@@ -153,17 +153,19 @@ Cohesion: 0.67
 Nodes (3): docs/onboarding-flow-spec.md, Onboarding Flow Spec (Draft), Onboarding Flow Spec v2 (6-page Founder Flow)
 
 ## Knowledge Gaps
-- **48 isolated node(s):** `BaseHTTPRequestHandler`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive` (+43 more)
+- **49 isolated node(s):** `BaseHTTPRequestHandler`, `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name` (+44 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `getSessionUser()` connect `Community 0` to `Community 8`, `Community 9`, `Community 6`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
-- **Why does `Onboarding Flow Pages (Build)` connect `Community 5` to `Community 1`, `Community 3`?**
+- **Why does `getSessionUser()` connect `Community 0` to `Community 9`, `Community 10`, `Community 7`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Why does `Onboarding Flow Pages (Build)` connect `Community 6` to `Community 3`, `Community 5`?**
   _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `Slideshows Land in Slideshows Section (not Collections)` connect `Community 5` to `Community 1`, `Community 3`?**
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getSessionUser()` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 8 inferred relationships involving `readJson()` (e.g. with `handler()` and `handler()`) actually correct?**
@@ -172,5 +174,3 @@ _Questions this graph is uniquely positioned to answer:_
   _`getApiKeyUser()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 3 inferred relationships involving `storageReady()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`storageReady()` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `BaseHTTPRequestHandler`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name` to the rest of the system?**
-  _48 weakly-connected nodes found - possible documentation gaps or missing edges._
