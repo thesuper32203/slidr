@@ -5,6 +5,13 @@ import EmptyState from '../../components/dashboard/EmptyState'
 let slideshowsCache = null
 const slideshowDetailsCache = {}
 
+function preloadImages(slides) {
+  slides.forEach((slide) => {
+    const img = new Image()
+    img.src = slide.image
+  })
+}
+
 export function prefetchSlideshows() {
   if (slideshowsCache !== null) return
   api.get('/slideshows').then((data) => { slideshowsCache = data.slideshows || [] }).catch(() => {})
@@ -45,13 +52,6 @@ export default function SlideshowsPage() {
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [])
-
-  function preloadImages(slides) {
-    slides.forEach((slide) => {
-      const img = new Image()
-      img.src = slide.image
-    })
-  }
 
   async function openPreview(s) {
     const cached = slideshowDetailsCache[s.id]

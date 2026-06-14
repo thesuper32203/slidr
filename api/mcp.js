@@ -59,7 +59,10 @@ const MAX_SCRIPT_PAGES = 10
 // Caps at MAX_SCRIPT_PAGES like the manual tab. Returns the new collection id,
 // or null if there were no non-empty pages.
 async function saveScript(userId, name, pages) {
-  const cleaned = (pages || []).map((p) => (p || '').trim()).filter(Boolean).slice(0, MAX_SCRIPT_PAGES)
+  const cleaned = (pages || []).flatMap((p) => {
+    const t = (p || '').trim()
+    return t ? [t] : []
+  }).slice(0, MAX_SCRIPT_PAGES)
   if (!cleaned.length) return null
   const nm = (name || '').trim() || 'Untitled script'
   const { rows } = await pool.query(
@@ -399,12 +402,12 @@ function buildServer(userId) {
           return { path, position: i }
         })
       )
-      const done = results.filter((x) => x.status === 'fulfilled').map((x) => x.value)
+      const done = results.flatMap((x) => (x.status === 'fulfilled' ? [x.value] : []))
       const ok = done.length
       const failed = results.length - ok
 
       // Thumbnail = first slide that rendered (lowest position).
-      const thumb = done.sort((a, b) => a.position - b.position)[0]
+      const thumb = done.reduce((best, x) => (!best || x.position < best.position ? x : best), null)
       if (thumb) {
         await pool.query(
           'update public.slideshows set thumbnail_url = $1 where id = $2',

@@ -93,7 +93,7 @@ export default function CollectionsPage() {
                   <h3 style={{ margin: 0 }}>{a.name}</h3>
                   {a.is_template && (
                     <span style={{
-                      fontSize: '10px', fontWeight: 600, letterSpacing: '0.04em',
+                      fontSize: '12px', fontWeight: 600, letterSpacing: '0.04em',
                       padding: '2px 6px', borderRadius: '4px',
                       background: 'var(--surface-2)', color: 'var(--text-muted)',
                       flexShrink: 0,

@@ -24,7 +24,7 @@ slideshowsRouter.get('/', async (req, res, next) => {
         order by s.created_at desc`,
       [req.user.id]
     )
-    const paths = rows.map((s) => s.thumbnail_url).filter(Boolean)
+    const paths = rows.flatMap((s) => (s.thumbnail_url ? [s.thumbnail_url] : []))
     const signedMap = await signViewBatch(paths)
     const slideshows = rows.map((s) => ({
       id: s.id,
@@ -54,7 +54,7 @@ slideshowsRouter.get('/:id', async (req, res, next) => {
         order by position asc, created_at asc`,
       [req.params.id, req.user.id]
     )
-    const paths = slidesRes.rows.map((s) => s.image_url).filter(Boolean)
+    const paths = slidesRes.rows.flatMap((s) => (s.image_url ? [s.image_url] : []))
     const signedMap = await signViewBatch(paths)
     const slides = slidesRes.rows.map((s) => ({
       id: s.id,
@@ -79,7 +79,7 @@ slideshowsRouter.delete('/:id', async (req, res, next) => {
         'select image_url from public.slides where slideshow_id = $1 and user_id = $2',
         [req.params.id, req.user.id]
       )
-      const paths = slides.map((s) => s.image_url).filter(Boolean)
+      const paths = slides.flatMap((s) => (s.image_url ? [s.image_url] : []))
       if (paths.length) await bucket().remove(paths)
     }
     await pool.query('delete from public.slides where slideshow_id = $1 and user_id = $2', [req.params.id, req.user.id])

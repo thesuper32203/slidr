@@ -137,7 +137,7 @@ adminRouter.delete('/templates/:id', async (req, res, next) => {
         'select storage_path from public.images where album_id = $1',
         [req.params.id]
       )
-      const paths = imgs.map((i) => i.storage_path).filter(Boolean)
+      const paths = imgs.flatMap((i) => (i.storage_path ? [i.storage_path] : []))
       if (paths.length) await bucket().remove(paths)
     }
     await pool.query('delete from public.albums where id = $1', [req.params.id])

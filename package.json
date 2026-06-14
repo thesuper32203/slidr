@@ -11,7 +11,8 @@
     "dev:scraper": "dotenv -e .env.local -- python -m uvicorn server:app --app-dir mcp_server --host 127.0.0.1 --port 8081",
     "dev:web": "cross-env VITE_API_TARGET=http://localhost:3001 VITE_BACKEND_TARGET=http://localhost:8080 npm run dev --prefix frontend",
     "dev:local": "concurrently -n api,backend,scraper,web -c blue,magenta,yellow,green \"npm run dev:api\" \"npm run dev:backend\" \"npm run dev:scraper\" \"npm run dev:web\"",
-    "build": "npm install --prefix frontend && npm run build --prefix frontend"
+    "build": "npm install --prefix frontend && npm run build --prefix frontend",
+    "doctor": "npx react-doctor@latest"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.26.0",
