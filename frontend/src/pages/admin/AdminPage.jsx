@@ -109,7 +109,8 @@ export default function AdminPage() {
     <div className="dash-page">
       <header className="dash-head dash-head--row">
         <div>
-          <h1>Admin — Templates</h1>
+          <p className="dash-eyebrow">Admin</p>
+          <h1>Templates</h1>
           <p>Manage templates visible to all users.</p>
         </div>
         {tab === 'albums' && (

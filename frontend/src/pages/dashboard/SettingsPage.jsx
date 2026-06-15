@@ -78,6 +78,7 @@ export default function SettingsPage() {
     <div className="dash-page">
       <header className="dash-head">
         <div>
+          <p className="dash-eyebrow">Account</p>
           <h1>Settings</h1>
           <p>Manage your plan, connections, and account.</p>
         </div>

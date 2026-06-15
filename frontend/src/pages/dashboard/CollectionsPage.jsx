@@ -61,6 +61,7 @@ export default function CollectionsPage() {
     <div className="dash-page">
       <header className="dash-head dash-head--row">
         <div>
+          <p className="dash-eyebrow">Library</p>
           <h1>Collections</h1>
           <p>Your albums. Each one holds the pictures from a search query.</p>
         </div>

@@ -9,6 +9,7 @@ export default function DeveloperPage() {
     <div className="dash-page">
       <header className="dash-head">
         <div>
+          <p className="dash-eyebrow">API</p>
           <h1>Developer</h1>
           <p>The slidr API your MCP server calls. Authenticate with a key using <code>Authorization: Bearer sk_…</code></p>
         </div>

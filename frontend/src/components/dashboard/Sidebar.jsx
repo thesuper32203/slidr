@@ -3,6 +3,7 @@ import { useSession, signOut } from '../../lib/auth-client'
 
 const NAV = [
   {
+    group: 'Overview',
     to: '/dashboard',
     end: true,
     label: 'Dashboard',
@@ -16,6 +17,7 @@ const NAV = [
     ),
   },
   {
+    group: 'Library',
     to: '/dashboard/collections',
     label: 'Collections',
     icon: (
@@ -48,6 +50,7 @@ const NAV = [
     ),
   },
   {
+    group: 'Account',
     to: '/dashboard/settings',
     label: 'Settings',
     icon: (
@@ -77,6 +80,9 @@ export default function Sidebar() {
     navigate('/')
   }
 
+  const email = session?.user?.email
+  const initial = (session?.user?.name || email || '?').trim().charAt(0)
+
   return (
     <aside className="dash__sidebar">
       <Link className="logo dash__logo" to="/" aria-label="Slidr home">
@@ -84,18 +90,22 @@ export default function Sidebar() {
       </Link>
 
       <nav className="dash__nav">
-        {NAV.map(({ to, end, label, icon }) => (
-          <NavLink key={to} to={to} end={end} className="dash__navlink">
-            <span className="dash__navicon">{icon}</span>
-            {label}
-          </NavLink>
+        {NAV.map(({ to, end, label, icon, group }) => (
+          <span key={to} style={{ display: 'contents' }}>
+            {group && <p className="dash__navgroup">{group}</p>}
+            <NavLink to={to} end={end} className="dash__navlink">
+              <span className="dash__navicon">{icon}</span>
+              {label}
+            </NavLink>
+          </span>
         ))}
       </nav>
 
       <div className="dash__user">
-        <span className="dash__email" title={session?.user?.email}>
-          {session?.user?.email}
-        </span>
+        <div className="dash__useridentity">
+          <span className="dash__avatar" aria-hidden="true">{initial}</span>
+          <span className="dash__email" title={email}>{email}</span>
+        </div>
         <button className="btn btn--ghost btn--sm btn--block" onClick={handleSignOut}>
           Sign out
         </button>

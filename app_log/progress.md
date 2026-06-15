@@ -1,5 +1,15 @@
 # Progress Log
 
+## 2026-06-15 — Dashboard + tabs redesign (DESIGN.md)
+- Files changed: frontend/styles.css, frontend/src/components/dashboard/Sidebar.jsx, frontend/src/pages/dashboard/DashboardPage.jsx, CollectionsPage.jsx, SlideshowsPage.jsx, ScriptsPage.jsx, SettingsPage.jsx, DeveloperPage.jsx, frontend/src/pages/admin/AdminPage.jsx
+- Branch: design/dashboard-redesign. Full visual rethink of the authenticated app while preserving ALL functionality (every fetch, handler, route, modal, NavLink, signOut, billing/tiktok/api flows untouched).
+- Approach: appended an override-only "DASHBOARD REDESIGN LAYER" to styles.css that elevates the shared surfaces (sidebar, cards, empty states, modals, page headers) — so all 11 pages + admin + detail pages + modals upgrade at once with zero logic risk.
+- Sidebar: grouped nav (Overview/Library/Account) with mono group labels, active-state accent left-bar + tint, account card with avatar initial. Same NAV items/handlers.
+- Dashboard home: rebuilt minimal stats page into an overview — welcome header, quick-action bento (Create slideshow/New collection/Write script/Connect TikTok → existing routes), and TikTok stat cards / connect prompt (preserves /api/tiktok/stats fetch).
+- Cards (.dash-card/.album-card): softer --r-lg radius, hover lift + accent glow. Empty states + modals rounded. Consistent eyebrow + divider on every page header (Collections/Slideshows/Scripts/Settings/Developer/Admin).
+- Fixes: added :root aliases --text-muted/--text-dim (several inline styles referenced undefined --text-muted) and a generic .input class (admin template inputs were unstyled).
+- Verified: CSS parses (landing intact), new rules live, --text-muted resolves, dashboard compiles with no console errors. Authed visual check pending user (sandbox has no session; screenshot tool hangs here).
+
 ## 2026-06-15 — Applied DESIGN.md to production landing (React)
 - Files changed: frontend/src/pages/Home.jsx, frontend/src/components/Hero.jsx, frontend/src/components/Features.jsx, frontend/src/components/HowItWorks.jsx, frontend/src/components/Pricing.jsx, frontend/src/components/FAQ.jsx, frontend/src/components/CTAStrip.jsx, frontend/src/components/Marquee.jsx (new), frontend/src/components/ProblemStat.jsx (new), frontend/styles.css, .claude/launch.json
 - Converted the production landing to the approved DESIGN.md/mockup look while preserving ALL functionality (every Link/route, FAQ <details> accordion, pricing CTAs → /onboarding, banner → /mcp). No changes to :root tokens or any shared/dashboard/auth/legal CSS — all new rules are landing-scoped.

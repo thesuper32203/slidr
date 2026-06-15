@@ -62,6 +62,7 @@ export default function ScriptsPage() {
     <div className="dash-page">
       <header className="dash-head dash-head--row">
         <div>
+          <p className="dash-eyebrow">Library</p>
           <h1>Scripts</h1>
           <p>Your script collections. Each one holds the page-by-page script for a video.</p>
         </div>

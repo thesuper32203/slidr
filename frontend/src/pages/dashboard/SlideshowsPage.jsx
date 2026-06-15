@@ -163,6 +163,7 @@ export default function SlideshowsPage() {
     <div className="dash-page">
       <header className="dash-head dash-head--row">
         <div>
+          <p className="dash-eyebrow">Library</p>
           <h1>Slideshows</h1>
           <p>Every slideshow you've generated. Each one holds the slides built for a single prompt.</p>
         </div>
