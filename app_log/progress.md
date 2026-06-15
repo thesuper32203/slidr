@@ -457,3 +457,11 @@
 ## 2026-06-15 — Per-slide caption Y variance
 - Files changed: mcp_server/server.py, backend/src/routes/slideshows.js
 - Caption vertical anchor now varies per slide instead of a fixed 22% on every page. Renderer accepts optional slide_index; slide 0 anchors high (12%), later slides pick a random Y within a band bounded by 12% top and 80% bottom minus the text block height, so long captions never clip. Backend passes the page index as slide_index. slide_index=None preserves legacy fixed behavior.
+
+## 2026-06-15 — Caption top spacing
+- Files changed: mcp_server/server.py
+- Increased caption min_top by 10px (round(h*0.12) + 10) so text cannot anchor too high near the top edge.
+
+## 2026-06-15 — Caption fit-to-frame overflow guard
+- Files changed: mcp_server/server.py
+- Added auto-shrink fit loop: font size reduces (down to 28px floor) until no line exceeds wrap width (incl. unbreakable long words/URLs) and the block fits the vertical band, so captions never leak off the photo.
