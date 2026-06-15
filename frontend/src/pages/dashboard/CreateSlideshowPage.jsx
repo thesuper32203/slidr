@@ -15,6 +15,7 @@ export default function CreateSlideshowPage() {
 
   const [selectedScript, setSelectedScript] = useState(null)
   const [scriptPages, setScriptPages] = useState([])
+  const [noScript, setNoScript] = useState(false)
 
   const [preview, setPreview] = useState(null)
   const [previewPages, setPreviewPages] = useState([])
@@ -34,6 +35,9 @@ export default function CreateSlideshowPage() {
   const [name, setName] = useState('')
 
   const pageCount = selectedScript?.page_count || 0
+  // Without a script, slides have no captions; cap picture count at the script max.
+  const MAX_NO_SCRIPT_PICTURES = 10
+  const maxPictures = noScript ? MAX_NO_SCRIPT_PICTURES : pageCount
 
   useEffect(() => {
     let active = true
@@ -58,8 +62,19 @@ export default function CreateSlideshowPage() {
     }
   }
 
+  function loadAlbumsOnce() {
+    if (!albums.length) {
+      setLoadingAlbums(true)
+      api.get('/albums')
+        .then((data) => setAlbums(data.albums || []))
+        .catch((e) => setError(e.message))
+        .finally(() => setLoadingAlbums(false))
+    }
+  }
+
   async function chooseScript(c) {
     setSelectedScript(c)
+    setNoScript(false)
     setSelected([])
     setName(`Slideshow — ${c.name}`)
     setError('')
@@ -69,13 +84,18 @@ export default function CreateSlideshowPage() {
     } catch (e) {
       setScriptPages([])
     }
-    if (!albums.length) {
-      setLoadingAlbums(true)
-      api.get('/albums')
-        .then((data) => setAlbums(data.albums || []))
-        .catch((e) => setError(e.message))
-        .finally(() => setLoadingAlbums(false))
-    }
+    loadAlbumsOnce()
+    setStep(1)
+  }
+
+  function skipScript() {
+    setSelectedScript(null)
+    setNoScript(true)
+    setScriptPages([])
+    setSelected([])
+    setName('Untitled slideshow')
+    setError('')
+    loadAlbumsOnce()
     setStep(1)
   }
 
@@ -97,7 +117,7 @@ export default function CreateSlideshowPage() {
     setSelected((prev) => {
       const idx = prev.findIndex((p) => p.id === img.id)
       if (idx !== -1) return prev.filter((p) => p.id !== img.id)
-      if (prev.length >= pageCount) return prev
+      if (prev.length >= maxPictures) return prev
       return [...prev, img]
     })
   }
@@ -116,19 +136,19 @@ export default function CreateSlideshowPage() {
     return selected.findIndex((p) => p.id === id)
   }
 
-  const exactCount = selected.length === pageCount && pageCount > 0
+  // With a script: pictures must exactly match page count. Without: any 1+.
+  const canProceed = noScript ? selected.length > 0 : (selected.length === pageCount && pageCount > 0)
 
   async function buildSlideshow() {
     setBuilding(true)
     setError('')
     try {
       const data = await api.post('/slideshows', {
-        scriptId: selectedScript.id,
+        ...(selectedScript ? { scriptId: selectedScript.id } : {}),
         pictureIds: selected.map((s) => s.id),
         name: name.trim(),
       })
-      setResult(data.slideshow)
-      setStep(3)
+      navigate(`/dashboard/slideshows/${data.slideshow.id}`)
     } catch (e) {
       setError(e.message)
     } finally {
@@ -160,6 +180,15 @@ export default function CreateSlideshowPage() {
       {/* STEP 1 — Select a script */}
       {step === 0 && (
         <>
+          <div style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+            gap: '12px', flexWrap: 'wrap', marginBottom: '18px',
+          }}>
+            <p className="dash-card__note" style={{ margin: 0 }}>
+              Pick a script, or skip to build a slideshow from pictures only (no captions).
+            </p>
+            <button className="btn btn--ghost btn--sm" onClick={skipScript}>Skip — no script</button>
+          </div>
           {loadingScripts && <p className="dash-card__note">Loading…</p>}
           {!loadingScripts && collections.length === 0 && (
             <p className="dash-card__note">No script collections yet. Create one in the Scripts section first.</p>
@@ -205,18 +234,18 @@ export default function CreateSlideshowPage() {
       )}
 
       {/* STEP 2 — Select pictures */}
-      {step === 1 && selectedScript && (
+      {step === 1 && (selectedScript || noScript) && (
         <>
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             gap: '12px', flexWrap: 'wrap', marginBottom: '18px',
           }}>
             <p className="dash-card__note" style={{ margin: 0 }}>
-              Pick pictures in the order they should appear. Selected: <strong>{selected.length} / {pageCount}</strong>
+              Pick pictures in the order they should appear. Selected: <strong>{selected.length} / {maxPictures}</strong>
             </p>
             <div style={{ display: 'flex', gap: '8px' }}>
               <button className="btn btn--ghost btn--sm" onClick={() => setStep(0)}>Back</button>
-              <button className="btn btn--primary btn--sm" disabled={!exactCount} onClick={() => setStep(2)}>
+              <button className="btn btn--primary btn--sm" disabled={!canProceed} onClick={() => setStep(2)}>
                 Next
               </button>
             </div>
@@ -288,7 +317,7 @@ export default function CreateSlideshowPage() {
                   {albumImages.map((img) => {
                     const order = selectedIndex(img.id)
                     const isSel = order !== -1
-                    const full = !isSel && selected.length >= pageCount
+                    const full = !isSel && selected.length >= maxPictures
                     return (
                       <div
                         key={img.id}
@@ -321,20 +350,22 @@ export default function CreateSlideshowPage() {
       )}
 
       {/* STEP 3 — Review */}
-      {step === 2 && selectedScript && (
+      {step === 2 && (selectedScript || noScript) && (
         <>
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             gap: '12px', flexWrap: 'wrap', marginBottom: '18px',
           }}>
             <p className="dash-card__note" style={{ margin: 0 }}>
-              <strong>{selectedScript.name}</strong> · {selected.length} picture{selected.length === 1 ? '' : 's'} mapped to {pageCount} page{pageCount === 1 ? '' : 's'}.
+              {selectedScript
+                ? <><strong>{selectedScript.name}</strong> · {selected.length} picture{selected.length === 1 ? '' : 's'} mapped to {pageCount} page{pageCount === 1 ? '' : 's'}.</>
+                : <><strong>No script</strong> · {selected.length} picture{selected.length === 1 ? '' : 's'}, no captions.</>}
             </p>
             <div style={{ display: 'flex', gap: '8px' }}>
               <button className="btn btn--ghost btn--sm" onClick={() => setStep(1)} disabled={building}>Back</button>
               <button
                 className="btn btn--primary btn--sm"
-                disabled={!exactCount || building || !name.trim()}
+                disabled={!canProceed || building || !name.trim()}
                 onClick={buildSlideshow}
               >
                 {building ? 'Building…' : 'Continue'}
