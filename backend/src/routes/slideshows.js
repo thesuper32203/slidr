@@ -1,9 +1,12 @@
 import { randomUUID } from 'node:crypto'
-import archiver from 'archiver'
+import { createRequire } from 'node:module'
 import { Router } from 'express'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
 import { bucket, signView, signViewBatch, storageReady } from '../lib/storage.js'
+
+const require = createRequire(import.meta.url)
+const archiver = require('archiver')
 
 export const slideshowsRouter = Router()
 
