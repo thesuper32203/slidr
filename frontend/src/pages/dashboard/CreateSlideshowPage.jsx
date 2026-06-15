@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../../lib/api'
 
-const STEPS = ['Select a script', 'Select pictures', 'Review']
+const STEPS = ['Select a script', 'Select pictures', 'Review', 'Preview']
 
 export default function CreateSlideshowPage() {
   const navigate = useNavigate()
@@ -28,6 +28,9 @@ export default function CreateSlideshowPage() {
 
   // ordered selection — picture N maps to script page N
   const [selected, setSelected] = useState([])
+
+  const [building, setBuilding] = useState(false)
+  const [result, setResult] = useState(null)
 
   const pageCount = selectedScript?.page_count || 0
 
@@ -112,6 +115,23 @@ export default function CreateSlideshowPage() {
   }
 
   const exactCount = selected.length === pageCount && pageCount > 0
+
+  async function buildSlideshow() {
+    setBuilding(true)
+    setError('')
+    try {
+      const data = await api.post('/slideshows', {
+        scriptId: selectedScript.id,
+        pictureIds: selected.map((s) => s.id),
+      })
+      setResult(data.slideshow)
+      setStep(3)
+    } catch (e) {
+      setError(e.message)
+    } finally {
+      setBuilding(false)
+    }
+  }
 
   return (
     <div className="dash-page">
@@ -308,13 +328,13 @@ export default function CreateSlideshowPage() {
               <strong>{selectedScript.name}</strong> · {selected.length} picture{selected.length === 1 ? '' : 's'} mapped to {pageCount} page{pageCount === 1 ? '' : 's'}.
             </p>
             <div style={{ display: 'flex', gap: '8px' }}>
-              <button className="btn btn--ghost btn--sm" onClick={() => setStep(1)}>Back</button>
+              <button className="btn btn--ghost btn--sm" onClick={() => setStep(1)} disabled={building}>Back</button>
               <button
                 className="btn btn--primary btn--sm"
-                disabled={!exactCount}
-                onClick={() => { /* TODO: build the slideshow */ }}
+                disabled={!exactCount || building}
+                onClick={buildSlideshow}
               >
-                Continue
+                {building ? 'Building…' : 'Continue'}
               </button>
             </div>
           </div>
@@ -328,6 +348,47 @@ export default function CreateSlideshowPage() {
                   <div className="script-page__body">{scriptPages[i]?.content || ''}</div>
                 </div>
               </article>
+            ))}
+          </div>
+        </>
+      )}
+
+      {/* STEP 4 — Preview rendered slideshow (9:16) */}
+      {step === 3 && result && (
+        <>
+          <div style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+            gap: '12px', flexWrap: 'wrap', marginBottom: '18px',
+          }}>
+            <p className="dash-card__note" style={{ margin: 0 }}>
+              <strong>{result.name}</strong> · {result.slide_count} slide{result.slide_count === 1 ? '' : 's'} rendered.
+            </p>
+            <button
+              className="btn btn--primary btn--sm"
+              onClick={() => navigate(`/dashboard/slideshows/${result.id}`)}
+            >
+              View in Slideshows
+            </button>
+          </div>
+
+          <div style={{
+            display: 'grid', gap: '14px',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+          }}>
+            {result.slides.map((s) => (
+              <div key={s.position} style={{
+                position: 'relative', aspectRatio: '9 / 16', borderRadius: '10px',
+                overflow: 'hidden', background: 'var(--surface-2)',
+              }}>
+                {s.image
+                  ? <img src={s.image} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', fontSize: '12px', color: 'var(--text-muted)' }}>Failed</div>}
+                <span style={{
+                  position: 'absolute', top: '8px', left: '8px', width: '22px', height: '22px',
+                  borderRadius: '50%', background: 'rgba(0,0,0,0.55)', color: '#fff',
+                  fontSize: '12px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>{s.position + 1}</span>
+              </div>
             ))}
           </div>
         </>
