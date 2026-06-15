@@ -4,7 +4,7 @@ export default function CTAStrip() {
   return (
     <section className="section section--tight">
       <div className="wrap">
-        <div className="cta">
+        <div className="cta reveal">
           <h2>Start shipping every day</h2>
           <p>Join creators who've stopped struggling with content and started posting on autopilot.</p>
           <div className="cta__btns">

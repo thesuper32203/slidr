@@ -8,14 +8,14 @@ export default function HowItWorks() {
   return (
     <section className="section" id="how">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head reveal">
           <p className="eyebrow eyebrow--center">How it works</p>
           <h2>From photos to posted in three steps</h2>
           <p>No timeline editor, no export settings. Just a straight line from your ideas to a finished TikTok slideshow.</p>
         </div>
         <div className="steps">
           {steps.map((s, i) => (
-            <div className="step" key={s.num}>
+            <div className="step reveal" key={s.num}>
               <div className="step__num">{s.num}</div>
               <h3>{s.title}</h3>
               <p>{s.body}</p>

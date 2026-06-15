@@ -4,6 +4,8 @@ import { useSession } from '../lib/auth-client'
 import Banner from '../components/Banner'
 import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
+import Marquee from '../components/Marquee'
+import ProblemStat from '../components/ProblemStat'
 import HowItWorks from '../components/HowItWorks'
 import Features from '../components/Features'
 import Pricing from '../components/Pricing'
@@ -21,11 +23,47 @@ export default function Home() {
     }
   }, [isPending, session])
 
+  // landing-only motion: scroll reveals + spotlight-follow feature cards
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const revealEls = Array.from(document.querySelectorAll('.reveal'))
+    if (reduce) {
+      revealEls.forEach((el) => el.classList.add('in'))
+      return
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target) }
+      })
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' })
+    revealEls.forEach((el) => io.observe(el))
+
+    const cards = Array.from(document.querySelectorAll('.feature'))
+    const cleanups = cards.map((card) => {
+      let raf = 0
+      const onMove = (e) => {
+        if (raf) return
+        raf = requestAnimationFrame(() => {
+          const r = card.getBoundingClientRect()
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`)
+          card.style.setProperty('--my', `${e.clientY - r.top}px`)
+          raf = 0
+        })
+      }
+      card.addEventListener('pointermove', onMove)
+      return () => { card.removeEventListener('pointermove', onMove); if (raf) cancelAnimationFrame(raf) }
+    })
+
+    return () => { io.disconnect(); cleanups.forEach((fn) => fn()) }
+  }, [])
+
   return (
     <>
       <Banner />
       <Navbar />
       <Hero />
+      <Marquee />
+      <ProblemStat />
       <HowItWorks />
       <Features />
       <Pricing />

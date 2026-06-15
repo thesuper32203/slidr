@@ -37,14 +37,14 @@ export default function Pricing() {
   return (
     <section className="section" id="pricing">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head reveal">
           <p className="eyebrow eyebrow--center">Pricing</p>
           <h2>Simple pricing, no surprises</h2>
           <p>Start free. Upgrade when you're ready to scale.</p>
         </div>
         <div className="pricing">
           {tiers.map((t) => (
-            <div className={`tier${t.featured ? ' tier--featured' : ''}`} key={t.name}>
+            <div className={`tier reveal${t.featured ? ' tier--featured' : ''}`} key={t.name}>
               {t.featured && <span className="tier__badge">Most popular</span>}
               <p className="tier__name">{t.name}</p>
               <div className="tier__price">{t.price}<span>/ mo</span></div>

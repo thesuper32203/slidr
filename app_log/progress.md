@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-06-15 — Applied DESIGN.md to production landing (React)
+- Files changed: frontend/src/pages/Home.jsx, frontend/src/components/Hero.jsx, frontend/src/components/Features.jsx, frontend/src/components/HowItWorks.jsx, frontend/src/components/Pricing.jsx, frontend/src/components/FAQ.jsx, frontend/src/components/CTAStrip.jsx, frontend/src/components/Marquee.jsx (new), frontend/src/components/ProblemStat.jsx (new), frontend/styles.css, .claude/launch.json
+- Converted the production landing to the approved DESIGN.md/mockup look while preserving ALL functionality (every Link/route, FAQ <details> accordion, pricing CTAs → /onboarding, banner → /mcp). No changes to :root tokens or any shared/dashboard/auth/legal CSS — all new rules are landing-scoped.
+- Hero: auto-advancing + click/keyboard-swipe phones (was static), mouse spotlight, mask-reveal headline, orange keyword chip, hero meta stats row, refreshed hero copy to match mockup.
+- New sections: marquee band (Upload·Prompt·Render·Post·Repeat·Go viral) + social-proof row + "9 out of 10" problem-stat (instant.one signature). Features grid → asymmetric 6-col bento with spotlight-follow hover (kept all 6 features). Scroll reveals on all section heads/cards via IntersectionObserver in Home.jsx. Full prefers-reduced-motion fallback.
+- launch.json: pinned slidr dev server to --port 5173 --strictPort for reliable preview.
+- Verified on dev server (port 5173): all sections render, links/accordion/click-advance intact, 6-col bento widths [752,368,368,752,560,560], no horizontal overflow, no console errors.
+
 ## 2026-06-15 — Landing page design spec + animated mockup
 - Files changed: DESIGN.md (new), design/landing-mockup.html (new), .claude/launch.json
 - Authored DESIGN.md (9-section web-design spec): dark near-black canvas + hot-orange accent, Space Grotesk/Inter type, L3 interaction tier, full component/responsive/motion rules.

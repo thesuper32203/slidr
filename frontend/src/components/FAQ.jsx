@@ -25,7 +25,7 @@ export default function FAQ() {
   return (
     <section className="section section--tight" id="faq">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head reveal">
           <p className="eyebrow eyebrow--center">FAQ</p>
           <h2>Questions, answered</h2>
         </div>

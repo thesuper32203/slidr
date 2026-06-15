@@ -31,18 +31,20 @@ const features = [
   },
 ]
 
+const SPANS = ['feature--lg', 'feature--sm', 'feature--sm', 'feature--lg', 'feature--md', 'feature--md']
+
 export default function Features() {
   return (
     <section className="section section--tight" id="features">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head reveal">
           <p className="eyebrow eyebrow--center">Features</p>
           <h2>Everything you need to ship daily</h2>
           <p>Built for creators who publish consistently — not for one-off projects.</p>
         </div>
-        <div className="features">
-          {features.map((f) => (
-            <div className="feature" key={f.title}>
+        <div className="features features--bento">
+          {features.map((f, i) => (
+            <div className={`feature reveal ${SPANS[i] || ''}`} key={f.title}>
               <div className="feature__icon">{f.icon}</div>
               <h3>{f.title}</h3>
               <p>{f.body}</p>
