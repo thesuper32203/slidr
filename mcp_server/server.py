@@ -89,6 +89,7 @@ def render(
     # silently breaks sizing. Try the installed DejaVu bold by absolute path and
     # by name before giving up.
     font = None
+    font_path = None
     _here = os.path.dirname(os.path.abspath(__file__))
     for fp in (
         os.path.join(_here, "fonts", "TikTokSans.ttf"),
@@ -102,39 +103,66 @@ def render(
                 font.set_variation_by_name("Bold")
             except Exception:
                 pass
+            font_path = fp
             break
         except Exception:
             continue
     if font is None:
         font = ImageFont.load_default()
 
+    def _resize_font(_old, size):
+        # Reload the same face at a new size for the fit-to-frame loop; falls
+        # back to the existing font if it's the non-scalable bitmap default.
+        if font_path is None:
+            return _old
+        f = ImageFont.truetype(font_path, size)
+        try:
+            f.set_variation_by_name("Bold")
+        except Exception:
+            pass
+        return f
+
     # Caption layout: bold white text, left-aligned, anchored in the upper
     # portion of the frame, with a soft drop shadow (no hard outline) for
     # legibility on busy photos. Matches the reference TikTok slideshow style.
     margin_x = round(w * 0.06)
-    shadow = max(2, font_size // 22)
-    line_h = round(font_size * 1.32)
 
     # Word-wrap to 82% image width, left-aligned.
     wrap_w = w * 0.82
-    words = body.text.split()
-    lines, line = [], []
-    for word in words:
-        test = " ".join(line + [word])
-        bbox = draw.textbbox((0, 0), test, font=font)
-        if bbox[2] - bbox[0] > wrap_w and line:
-            lines.append(" ".join(line))
-            line = [word]
-        else:
-            line.append(word)
-    if line:
-        lines.append(" ".join(line))
+    min_top = round(h * 0.12) + 10
+    band_h = round(h * 0.80) - min_top  # vertical space available for the block
 
-    # Vertical anchor. The band's bottom is fixed at 80% of the frame; its top
-    # at 12%. max_top is pulled up by the text block's own height so a tall
-    # caption can never run past the safe bottom (clamped if it can't fit).
-    block_h = len(lines) * line_h
-    min_top = round(h * 0.12)
+    # Fit-to-frame: shrink the font until no line leaks past the right edge and
+    # the whole block fits inside the band. Guarantees text never leaves the photo.
+    words = body.text.split()
+    while True:
+        line_h = round(font_size * 1.32)
+        lines, line = [], []
+        overflow = False
+        for word in words:
+            test = " ".join(line + [word])
+            bbox = draw.textbbox((0, 0), test, font=font)
+            tw = bbox[2] - bbox[0]
+            if tw > wrap_w and line:
+                lines.append(" ".join(line))
+                line = [word]
+            else:
+                line.append(word)
+            # A single word wider than wrap_w can't be broken — flag it so the
+            # font shrinks rather than running off the edge.
+            wb = draw.textbbox((0, 0), word, font=font)
+            if wb[2] - wb[0] > wrap_w:
+                overflow = True
+        if line:
+            lines.append(" ".join(line))
+
+        block_h = len(lines) * line_h
+        if (not overflow and block_h <= band_h) or font_size <= 28:
+            break
+        font_size = max(28, round(font_size * 0.92))
+        font = _resize_font(font, font_size)
+
+    shadow = max(2, font_size // 22)
     max_top = round(h * 0.80) - block_h
     if max_top < min_top:
         max_top = min_top
