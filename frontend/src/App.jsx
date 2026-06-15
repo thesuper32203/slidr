@@ -12,6 +12,7 @@ import AlbumDetailPage from './pages/dashboard/AlbumDetailPage'
 import ScriptsPage from './pages/dashboard/ScriptsPage'
 import ScriptCollectionDetailPage from './pages/dashboard/ScriptCollectionDetailPage'
 import SlideshowsPage from './pages/dashboard/SlideshowsPage'
+import CreateSlideshowPage from './pages/dashboard/CreateSlideshowPage'
 import SlideshowDetailPage from './pages/dashboard/SlideshowDetailPage'
 import SettingsPage from './pages/dashboard/SettingsPage'
 import DeveloperPage from './pages/dashboard/DeveloperPage'
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="scripts" element={<ScriptsPage />} />
           <Route path="scripts/:collectionId" element={<ScriptCollectionDetailPage />} />
           <Route path="slideshows" element={<SlideshowsPage />} />
+          <Route path="slideshows/create" element={<CreateSlideshowPage />} />
           <Route path="slideshows/:slideshowId" element={<SlideshowDetailPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="developer" element={<DeveloperPage />} />

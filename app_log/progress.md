@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-06-15 — Create Slideshow selection wizard (phase 1: selection only)
+- Files changed: frontend/src/pages/dashboard/CreateSlideshowPage.jsx (new), frontend/src/App.jsx, frontend/src/pages/dashboard/SlideshowsPage.jsx
+- Added a multi-step wizard at /dashboard/slideshows/create (registered before :slideshowId). "+ Create slideshow" button added to the Slideshows header.
+- Step 1: list script collections (reuses GET /api/scripts), each card has a Preview that lists all page captions (GET /api/scripts/:id) in a modal. Selecting a script loads its pages and sets required picture count = page_count.
+- Step 2: browse albums (GET /api/albums) and drill into any album (GET /api/albums/:id); ordered cross-album picture selection with numbered badges, a selected strip with ‹ › reorder, and a hard cap at page_count. Next enabled only when selected count === page_count.
+- Step 3: review — picture↔page pairings shown read-only; "Continue" enabled at exact count but is a stub (no slideshow built yet — TODO marks the next phase).
+- No backend changes; all endpoints already existed. Frontend prod build passes.
+
 ## 2026-06-14 — React Doctor batch 2+3 (async-await-in-loop + unused-export) + favicon
 - Files changed: api/mcp.js, backend/src/lib/auth.js, backend/src/lib/limits.js, backend/src/lib/storage.js, frontend/src/lib/auth-client.js, frontend/src/lib/limits.js, frontend/public/slidr logo.png (added)
 - Branch: perf/react-doctor-batch2. Resolved 7 findings (1 async + 6 unused-export); total issues 35→27. No new findings (verified via diagnostics diff).

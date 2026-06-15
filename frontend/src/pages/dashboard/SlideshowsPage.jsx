@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
+import { Link } from 'react-router-dom'
 import { api } from '../../lib/api'
 import EmptyState from '../../components/dashboard/EmptyState'
 
@@ -123,11 +124,14 @@ export default function SlideshowsPage() {
 
   return (
     <div className="dash-page">
-      <header className="dash-head">
+      <header className="dash-head dash-head--row">
         <div>
           <h1>Slideshows</h1>
           <p>Every slideshow you've generated. Each one holds the slides built for a single prompt.</p>
         </div>
+        <Link className="btn btn--primary btn--sm" to="/dashboard/slideshows/create">
+          + Create slideshow
+        </Link>
       </header>
 
       {loading && <p className="dash-card__note">Loading…</p>}
