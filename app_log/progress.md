@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-15 — Landing page design spec + animated mockup
+- Files changed: DESIGN.md (new), design/landing-mockup.html (new), .claude/launch.json
+- Authored DESIGN.md (9-section web-design spec): dark near-black canvas + hot-orange accent, Space Grotesk/Inter type, L3 interaction tier, full component/responsive/motion rules.
+- Built self-contained animated landing mockup adapting instant.one's structure (oversized statement headlines, single accent CTA, problem-stat line, logo band, alternating feature rows) skinned in our dark/orange style. Hero centerpiece = 5-phone TikTok slideshow constellation (auto-advancing captions matching the reference image, click/keyboard swipe, mouse spotlight, mask-reveal headline, manifesto marquee, SpotlightCard bento, scroll reveals, prefers-reduced-motion fallback).
+- Added "design-mockup" static-serve config to launch.json for previewing. Verified via DOM/computed styles: 5 phones, orange CTA/chips rgb(255,106,26), near-black bg, 7 sections, no console errors. Not wired into React (mockup only, per request).
+
 ## 2026-06-15 — Create Slideshow selection wizard (phase 1: selection only)
 - Files changed: frontend/src/pages/dashboard/CreateSlideshowPage.jsx (new), frontend/src/App.jsx, frontend/src/pages/dashboard/SlideshowsPage.jsx
 - Added a multi-step wizard at /dashboard/slideshows/create (registered before :slideshowId). "+ Create slideshow" button added to the Slideshows header.
@@ -423,6 +429,12 @@
 - New GET /api/slideshows/:id/download streams a .zip of all slides (ordered, named 01.jpg, 02.jpg…) via archiver (store mode — JPEGs already compressed); downloads each slide from Supabase storage and appends. Owner-only.
 - SlideshowsPage: download button on each card (hover, left of delete) fetches the zip with credentials and triggers a browser download; spinner while in progress. Added .album-card__download styles + spin keyframe.
 - New backend dep: archiver. Verified node --check + vite build.
+
+## 2026-06-15 — Fix slideshow redirect + download
+
+- Files changed: frontend/src/pages/dashboard/CreateSlideshowPage.jsx, frontend/src/pages/dashboard/SlideshowsPage.jsx, backend/src/routes/slideshows.js
+- CreateSlideshowPage: after successful POST /api/slideshows, now navigates directly to /dashboard/slideshows/:id instead of staying on the creation page at step 3.
+- Download: removed backend archiver-based /download endpoint (archiver v8 is ESM; createRequire workaround returned a non-callable namespace object → 500 on every download). Replaced with client-side JSZip matching the AlbumDetailPage "Download all" pattern — fetches signed slide URLs in parallel, zips in-browser, triggers download. No backend changes needed. Verified working in production.
 
 ## 2026-06-15 — Per-slide caption Y variance
 - Files changed: mcp_server/server.py, backend/src/routes/slideshows.js
