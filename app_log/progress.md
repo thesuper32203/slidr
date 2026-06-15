@@ -1,5 +1,9 @@
 # Progress Log
 
+## 2026-06-15 — Create Slideshow: allow skipping the script
+- Files changed: backend/src/routes/slideshows.js, frontend/src/pages/dashboard/CreateSlideshowPage.jsx
+- POST /slideshows now treats scriptId as optional: when omitted, each selected picture becomes a caption-free slide (pages = pictureIds.map(content:'')). Name defaults to "Untitled slideshow". Wizard step 0 has a "Skip — no script" button; without a script the user picks 1–10 pictures (maxPictures), Next/Continue gate on canProceed (>=1 picture) instead of exact page-count match, review shows "No script · N pictures, no captions". Renderer already no-ops on empty text, so no renderer change.
+
 ## 2026-06-15 — Script page title + subtitle
 - Files changed: mcp_server/server.py, frontend/src/pages/dashboard/ScriptCollectionDetailPage.jsx
 - Pages can now carry an optional subtitle. Stored zero-migration in the existing `content` string: title, a blank line, then subtitle. Renderer (server.py /render) splits on the first blank line, draws the title at the current size and the subtitle at 0.62x with a gap; the fit-to-frame shrink loop now measures the combined title+gap+subtitle block so the whole unit never clips. Title-only pages are unchanged (legacy single-tier). Editor now has a Title input + optional Subtitle textarea that combine on save and split back on display.

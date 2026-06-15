@@ -28,33 +28,41 @@ slideshowsRouter.post('/', async (req, res, next) => {
 
     const scriptId = req.body?.scriptId
     const pictureIds = Array.isArray(req.body?.pictureIds) ? req.body.pictureIds : []
-    if (!scriptId || pictureIds.length === 0) {
-      return res.status(400).json({ error: 'scriptId and pictureIds are required' })
+    if (pictureIds.length === 0) {
+      return res.status(400).json({ error: 'pictureIds are required' })
     }
 
-    // Script collection — templates readable by all, otherwise must be owned.
-    const colRes = await pool.query(
-      `select id, name, is_template from public.script_collections
-        where id = $1 and (user_id = $2 or is_template = true)`,
-      [scriptId, req.user.id]
-    )
-    if (!colRes.rows[0]) return res.status(404).json({ error: 'Script not found' })
-    const collection = colRes.rows[0]
+    // Script is optional: when omitted, each picture becomes a caption-free slide.
+    let collection = null
+    let pages
+    if (scriptId) {
+      // Script collection — templates readable by all, otherwise must be owned.
+      const colRes = await pool.query(
+        `select id, name, is_template from public.script_collections
+          where id = $1 and (user_id = $2 or is_template = true)`,
+        [scriptId, req.user.id]
+      )
+      if (!colRes.rows[0]) return res.status(404).json({ error: 'Script not found' })
+      collection = colRes.rows[0]
 
-    const { rows: pages } = collection.is_template
-      ? await pool.query(
-          `select content from public.scripts where collection_id = $1
-            order by position asc, created_at asc`,
-          [scriptId]
-        )
-      : await pool.query(
-          `select content from public.scripts where collection_id = $1 and user_id = $2
-            order by position asc, created_at asc`,
-          [scriptId, req.user.id]
-        )
-    if (pages.length === 0) return res.status(400).json({ error: 'Script has no pages' })
-    if (pages.length !== pictureIds.length) {
-      return res.status(400).json({ error: `This script has ${pages.length} pages; pick ${pages.length} pictures.` })
+      const result = collection.is_template
+        ? await pool.query(
+            `select content from public.scripts where collection_id = $1
+              order by position asc, created_at asc`,
+            [scriptId]
+          )
+        : await pool.query(
+            `select content from public.scripts where collection_id = $1 and user_id = $2
+              order by position asc, created_at asc`,
+            [scriptId, req.user.id]
+          )
+      pages = result.rows
+      if (pages.length === 0) return res.status(400).json({ error: 'Script has no pages' })
+      if (pages.length !== pictureIds.length) {
+        return res.status(400).json({ error: `This script has ${pages.length} pages; pick ${pages.length} pictures.` })
+      }
+    } else {
+      pages = pictureIds.map(() => ({ content: '' }))
     }
 
     // Resolve pictures (owned, or from a template album) and keep request order.
@@ -69,7 +77,7 @@ slideshowsRouter.post('/', async (req, res, next) => {
     const ordered = pictureIds.map((id) => imgById.get(String(id)))
     if (ordered.some((x) => !x)) return res.status(404).json({ error: 'One or more pictures not found' })
 
-    const name = (req.body?.name || '').trim() || `Slideshow — ${collection.name}`
+    const name = (req.body?.name || '').trim() || (collection ? `Slideshow — ${collection.name}` : 'Untitled slideshow')
 
     const showRes = await pool.query(
       `insert into public.slideshows (user_id, name, status) values ($1, $2, 'ready') returning id`,
