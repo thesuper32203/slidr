@@ -62,39 +62,62 @@ def render(
     except Exception:
         raise HTTPException(status_code=400, detail="could not fetch image")
 
+    # Normalize to TikTok's 9:16 frame (1080x1920) before drawing: scale the
+    # source to fill the frame, then center-crop the overflow (cover). This
+    # keeps captions positioned consistently across differently-sized sources.
+    TARGET_W, TARGET_H = 1080, 1920
+    sw, sh = img.size
+    scale = max(TARGET_W / sw, TARGET_H / sh)
+    rw, rh = round(sw * scale), round(sh * scale)
+    img = img.resize((rw, rh), Image.LANCZOS)
+    left = (rw - TARGET_W) // 2
+    top = (rh - TARGET_H) // 2
+    img = img.crop((left, top, left + TARGET_W, top + TARGET_H))
+
     w, h = img.size
 
     draw = ImageDraw.Draw(img)
 
-    font_size = max(28, w // 18)
+    font_size = max(28, w // 15)
     # load_default() ignores font_size (fixed ~11px bitmap), so a fallback to it
     # silently breaks sizing. Try the installed DejaVu bold by absolute path and
     # by name before giving up.
     font = None
+    _here = os.path.dirname(os.path.abspath(__file__))
     for fp in (
+        os.path.join(_here, "fonts", "TikTokSans.ttf"),
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         "DejaVuSans-Bold.ttf",
     ):
         try:
             font = ImageFont.truetype(fp, font_size)
+            # TikTokSans is a variable font; select the Bold weight by name.
+            try:
+                font.set_variation_by_name("Bold")
+            except Exception:
+                pass
             break
         except Exception:
             continue
     if font is None:
         font = ImageFont.load_default()
 
-    # TikTok-style caption: bold white text with a thick black outline drawn
-    # straight onto the photo (no scrim bar). The stroke keeps it readable on
-    # any background.
-    stroke = max(2, font_size // 12)
+    # Caption layout: bold white text, left-aligned, anchored in the upper
+    # portion of the frame, with a soft drop shadow (no hard outline) for
+    # legibility on busy photos. Matches the reference TikTok slideshow style.
+    margin_x = round(w * 0.06)
+    top_y = round(h * 0.22)
+    shadow = max(2, font_size // 22)
+    line_h = round(font_size * 1.32)
 
-    # Word-wrap to 85% image width (account for the stroke widening each line).
+    # Word-wrap to 82% image width, left-aligned.
+    wrap_w = w * 0.82
     words = body.text.split()
     lines, line = [], []
     for word in words:
         test = " ".join(line + [word])
-        bbox = draw.textbbox((0, 0), test, font=font, stroke_width=stroke)
-        if bbox[2] - bbox[0] > w * 0.85 and line:
+        bbox = draw.textbbox((0, 0), test, font=font)
+        if bbox[2] - bbox[0] > wrap_w and line:
             lines.append(" ".join(line))
             line = [word]
         else:
@@ -102,18 +125,10 @@ def render(
     if line:
         lines.append(" ".join(line))
 
-    line_h = font_size + max(8, font_size // 5)
-    total_h = line_h * len(lines)
-    y = (h - total_h) // 2
+    y = top_y
     for ln in lines:
-        bbox = draw.textbbox((0, 0), ln, font=font, stroke_width=stroke)
-        x = (w - (bbox[2] - bbox[0])) // 2
-        draw.text(
-            (x, y), ln, font=font,
-            fill=(255, 255, 255),
-            stroke_width=stroke,
-            stroke_fill=(0, 0, 0),
-        )
+        draw.text((margin_x + shadow, y + shadow), ln, font=font, fill=(0, 0, 0))
+        draw.text((margin_x, y), ln, font=font, fill=(255, 255, 255))
         y += line_h
 
     buf = io.BytesIO()
