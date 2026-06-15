@@ -19,7 +19,8 @@ export default function ScriptCollectionDetailPage() {
   const [confirmDelete, setConfirmDelete] = useState(false)
 
   const [adding, setAdding] = useState(false)
-  const [draft, setDraft] = useState('')
+  const [titleDraft, setTitleDraft] = useState('')
+  const [subtitleDraft, setSubtitleDraft] = useState('')
   const [saving, setSaving] = useState(false)
   const [using, setUsing] = useState(false)
 
@@ -76,14 +77,19 @@ export default function ScriptCollectionDetailPage() {
 
   async function saveScript(e) {
     e.preventDefault()
-    const content = draft.trim()
-    if (!content || saving) return
+    const title = titleDraft.trim()
+    if (!title || saving) return
+    const subtitle = subtitleDraft.trim()
+    // The renderer splits title/subtitle on the first blank line; title-only
+    // pages stay single-tier, matching legacy behavior.
+    const content = subtitle ? `${title}\n\n${subtitle}` : title
     setSaving(true)
     setNotice('')
     try {
       const { script } = await api.post(`/scripts/${collectionId}/pages`, { content })
       setScripts((prev) => [...prev, script])
-      setDraft('')
+      setTitleDraft('')
+      setSubtitleDraft('')
       setAdding(false)
     } catch (e) {
       setNotice(e.message)
@@ -139,12 +145,19 @@ export default function ScriptCollectionDetailPage() {
       {notice && <p className="auth-error" style={{ marginTop: '14px' }}>{notice}</p>}
 
       <div className="script-list">
-        {scripts.map((s) => (
-          <article key={s.id} className="script-page">
-            <div className="script-page__label">Page {s.position}</div>
-            <div className="script-page__body">{s.content}</div>
-          </article>
-        ))}
+        {scripts.map((s) => {
+          const [title, ...rest] = String(s.content || '').split('\n\n')
+          const subtitle = rest.join('\n\n')
+          return (
+            <article key={s.id} className="script-page">
+              <div className="script-page__label">Page {s.position}</div>
+              <div className="script-page__body">{title}</div>
+              {subtitle && (
+                <div className="dash-card__note" style={{ marginTop: '6px', whiteSpace: 'pre-wrap' }}>{subtitle}</div>
+              )}
+            </article>
+          )
+        })}
       </div>
 
       {isTemplate ? (
@@ -156,21 +169,29 @@ export default function ScriptCollectionDetailPage() {
         </div>
       ) : adding ? (
         <form className="script-add" onSubmit={saveScript}>
-          <label className="script-add__label" htmlFor="script-text">Page {scripts.length + 1}</label>
-          <textarea
-            id="script-text"
+          <label className="script-add__label" htmlFor="script-title">Page {scripts.length + 1}</label>
+          <input
+            id="script-title"
             className="script-add__input"
-            value={draft}
+            value={titleDraft}
             autoFocus
-            rows={6}
-            placeholder="Write the script for this page…"
-            onChange={(e) => setDraft(e.target.value)}
+            placeholder="Title (big text)…"
+            onChange={(e) => setTitleDraft(e.target.value)}
+          />
+          <textarea
+            id="script-subtitle"
+            className="script-add__input"
+            value={subtitleDraft}
+            rows={4}
+            placeholder="Subtitle (smaller text — optional)…"
+            onChange={(e) => setSubtitleDraft(e.target.value)}
+            style={{ marginTop: '8px' }}
           />
           <div className="modal__actions">
-            <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setAdding(false); setDraft('') }} disabled={saving}>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setAdding(false); setTitleDraft(''); setSubtitleDraft('') }} disabled={saving}>
               Cancel
             </button>
-            <button type="submit" className="btn btn--primary btn--sm" disabled={saving || !draft.trim()}>
+            <button type="submit" className="btn btn--primary btn--sm" disabled={saving || !titleDraft.trim()}>
               {saving ? 'Saving…' : 'Save script'}
             </button>
           </div>

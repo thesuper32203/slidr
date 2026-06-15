@@ -1,5 +1,9 @@
 # Progress Log
 
+## 2026-06-15 — Script page title + subtitle
+- Files changed: mcp_server/server.py, frontend/src/pages/dashboard/ScriptCollectionDetailPage.jsx
+- Pages can now carry an optional subtitle. Stored zero-migration in the existing `content` string: title, a blank line, then subtitle. Renderer (server.py /render) splits on the first blank line, draws the title at the current size and the subtitle at 0.62x with a gap; the fit-to-frame shrink loop now measures the combined title+gap+subtitle block so the whole unit never clips. Title-only pages are unchanged (legacy single-tier). Editor now has a Title input + optional Subtitle textarea that combine on save and split back on display.
+
 ## 2026-06-15 — Dashboard + tabs redesign (DESIGN.md)
 - Files changed: frontend/styles.css, frontend/src/components/dashboard/Sidebar.jsx, frontend/src/pages/dashboard/DashboardPage.jsx, CollectionsPage.jsx, SlideshowsPage.jsx, ScriptsPage.jsx, SettingsPage.jsx, DeveloperPage.jsx, frontend/src/pages/admin/AdminPage.jsx
 - Branch: design/dashboard-redesign. Full visual rethink of the authenticated app while preserving ALL functionality (every fetch, handler, route, modal, NavLink, signOut, billing/tiktok/api flows untouched).
