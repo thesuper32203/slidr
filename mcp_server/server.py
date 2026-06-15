@@ -168,7 +168,7 @@ def render(
         title_lines, t_over = _wrap(title_words, font)
 
         if sub_words:
-            sub_size = max(22, round(font_size * 0.62))
+            sub_size = max(22, round(font_size * 0.5))
             sub_font = _resize_font(font, sub_size)
             sub_line_h = round(sub_size * 1.32)
             gap = round(font_size * 0.5)
