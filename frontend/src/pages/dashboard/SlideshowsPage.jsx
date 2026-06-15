@@ -1,3 +1,4 @@
+import JSZip from 'jszip'
 import { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../../lib/api'
@@ -107,10 +108,23 @@ export default function SlideshowsPage() {
     setDownloading(s.id)
     setError('')
     try {
-      const res = await fetch(`/api/slideshows/${s.id}/download`, { credentials: 'include' })
-      if (!res.ok) throw new Error('Download failed')
-      const blob = await res.blob()
-      const url = URL.createObjectURL(blob)
+      let slides = slideshowDetailsCache[s.id]?.slides
+      if (!slides) {
+        const data = await api.get(`/slideshows/${s.id}`)
+        slideshowDetailsCache[s.id] = data.slideshow
+        slides = data.slideshow.slides || []
+      }
+      if (!slides.length) throw new Error('No slides to download')
+      const zip = new JSZip()
+      const folder = zip.folder(s.name || 'slideshow')
+      await Promise.all(slides.map(async (slide) => {
+        const res = await fetch(slide.image)
+        const blob = await res.blob()
+        const ext = blob.type.split('/')[1] || 'jpg'
+        folder.file(`${String(slide.position + 1).padStart(2, '0')}.${ext}`, blob)
+      }))
+      const content = await zip.generateAsync({ type: 'blob' })
+      const url = URL.createObjectURL(content)
       const a = document.createElement('a')
       a.href = url
       a.download = `${(s.name || 'slideshow').replace(/[^a-z0-9-_ ]/gi, '').trim() || 'slideshow'}.zip`
