@@ -1,16 +1,16 @@
-# Graph Report - slidr  (2026-06-14)
+# Graph Report - slidr  (2026-06-15)
 
 ## Corpus Check
-- 87 files · ~69,950 words
+- 87 files · ~71,709 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 436 nodes · 543 edges · 46 communities detected
+- 437 nodes · 544 edges · 47 communities detected
 - Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 59 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a1d63def`
+- Built from commit: `5bc0b914`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -54,13 +54,14 @@
 - [[_COMMUNITY_Community 36|Community 36]]
 - [[_COMMUNITY_Community 37|Community 37]]
 - [[_COMMUNITY_Community 38|Community 38]]
-- [[_COMMUNITY_Community 40|Community 40]]
-- [[_COMMUNITY_Community 41|Community 41]]
+- [[_COMMUNITY_Community 39|Community 39]]
+- [[_COMMUNITY_Community 42|Community 42]]
 - [[_COMMUNITY_Community 43|Community 43]]
-- [[_COMMUNITY_Community 59|Community 59]]
-- [[_COMMUNITY_Community 70|Community 70]]
+- [[_COMMUNITY_Community 45|Community 45]]
+- [[_COMMUNITY_Community 60|Community 60]]
 - [[_COMMUNITY_Community 71|Community 71]]
 - [[_COMMUNITY_Community 72|Community 72]]
+- [[_COMMUNITY_Community 73|Community 73]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSessionUser()` - 24 edges
@@ -94,61 +95,65 @@
 - **Slideshows Feature Set** — progress_slideshows_section, progress_parallel_render, progress_tiktok_preview_overlay, progress_delete_slideshow, file_frontend_slideshowspage, file_frontend_slideshowdetailpage, file_backend_slideshows [EXTRACTED 0.90]
 - **Free-Tier Limit Enforcement** — progress_free_user_limits, file_backend_limits, file_frontend_limits, file_frontend_upgrademodal, concept_free_tier_limits [EXTRACTED 0.95]
 
-## Communities (73 total, 32 thin omitted)
+## Communities (74 total, 32 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.09
 Nodes (23): handler(), handler(), handler(), handler(), handler(), better-auth Session/OAuth, handler(), handler() (+15 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.05
-Nodes (40): Better Auth Session Checker, Free-Tier Caps (5 albums, 10 images, 3 scripts), MCP OAuth 2.1 Authorization Server, Promise.allSettled Parallel Render Pattern, Railway Express Backend Convention, Supabase Storage (slidr-media bucket), api/dev-login.js, api/_lib/auth.js (+32 more)
+Cohesion: 0.07
+Nodes (11): AlbumDetailPage(), CollectionsPage(), prefetchAlbums(), DashboardLayout(), prefetchScripts(), ScriptsPage(), prefetchBilling(), SettingsPage() (+3 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.07
-Nodes (11): AlbumDetailPage(), CollectionsPage(), prefetchAlbums(), DashboardLayout(), prefetchScripts(), ScriptsPage(), prefetchBilling(), SettingsPage() (+3 more)
+Nodes (28): Free-Tier Caps (5 albums, 10 images, 3 scripts), Promise.allSettled Parallel Render Pattern, Railway Express Backend Convention, Supabase Storage (slidr-media bucket), api/_lib/db.js, api/_lib/storage.js, api/mcp.js, backend/src/routes/albums.js (+20 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.08
 Nodes (23): BaseHTTPMiddleware, BaseModel, add_album_images(), BearerAuthMiddleware, create_album(), get_album_pictures(), list_albums(), List all your slidr albums (image collections).      Returns each album's name (+15 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.1
-Nodes (18): TikTok OAuth 2.0 Flow, Vercel Hobby 12-Function Cap, backend/src/routes/slideshows.js, backend/src/routes/tiktok.js, Migrate Albums to Express Backend (Step 2: Cutover), Make Entire Banner Clickable, P0+P1 Dashboard Schema and Shell, Delete Slideshow from Slideshows Grid (+10 more)
+Cohesion: 0.13
+Nodes (14): TikTok OAuth 2.0 Flow, backend/src/routes/slideshows.js, backend/src/routes/tiktok.js, Make Entire Banner Clickable, P0+P1 Dashboard Schema and Shell, Delete Slideshow from Slideshows Grid, Redesign /mcp Page to Match vyral.farm/mcp, MCP Setup Page + Banner Link (+6 more)
 
 ### Community 5 - "Community 5"
 Cohesion: 0.15
 Nodes (17): Route /dashboard/collections, Route /login, Route /onboarding, App Router (Routes), CTAStrip Start free CTA, Footer Start free link, Hero Start free CTA, Navbar Get started CTA (+9 more)
 
 ### Community 6 - "Community 6"
+Cohesion: 0.14
+Nodes (16): Better Auth Session Checker, MCP OAuth 2.1 Authorization Server, Vercel Hobby 12-Function Cap, api/dev-login.js, api/_lib/auth.js, api/oauth-authorization-server.js, api/oauth-protected-resource.js, backend/src/lib/auth.js (+8 more)
+
+### Community 7 - "Community 7"
 Cohesion: 0.2
 Nodes (9): getLimitsForUser(), limitResponse(), isActiveStatus(), planForPriceId(), stripe(), stripeReady(), ensureCustomer(), handleStripeWebhook() (+1 more)
 
-### Community 7 - "Community 7"
+### Community 8 - "Community 8"
 Cohesion: 0.31
 Nodes (5): _connect(), get_user(), get_user_id(), handler, BaseHTTPRequestHandler
 
-### Community 8 - "Community 8"
+### Community 9 - "Community 9"
 Cohesion: 0.27
 Nodes (6): emit(), logError(), logInfo(), signMediaToken(), pollPublishStatus(), sleep()
 
-### Community 9 - "Community 9"
+### Community 10 - "Community 10"
 Cohesion: 0.24
 Nodes (11): Cloud Run Pinterest Scraper Service, mcp_server/_lib/pinterest.py, mcp_server/requirements.txt, mcp_server/Dockerfile, mcp_server/server.py, Caption Font Proportional Scaling, DejaVu Font Missing on Cloud Run Image Fix, Serve Public OAuth Protected-Resource Metadata on Cloud Run MCP (+3 more)
 
-### Community 10 - "Community 10"
+### Community 11 - "Community 11"
 Cohesion: 0.29
 Nodes (5): bufferBody(), buildServer(), handler(), makeRegister(), userIdFromToken()
 
-### Community 11 - "Community 11"
+### Community 12 - "Community 12"
 Cohesion: 0.42
 Nodes (8): add_image(), create_album(), get_album(), get_images(), get_user(), list_albums(), _run(), user_id_for_token()
 
-### Community 12 - "Community 12"
+### Community 13 - "Community 13"
 Cohesion: 0.31
 Nodes (9): MCP OAuth Login Resume Flow, Dev Login API Handler, isLocalHost Gate, next Param Same-Origin Redirect, Login Page Component, Dev Login Button (local-only), handleGoogle Sign-In Handler, oauthResume MCP Flow Resume (+1 more)
 
-### Community 43 - "Community 43"
+### Community 45 - "Community 45"
 Cohesion: 0.67
 Nodes (3): docs/onboarding-flow-spec.md, Onboarding Flow Spec (Draft), Onboarding Flow Spec v2 (6-page Founder Flow)
 
@@ -160,11 +165,11 @@ Nodes (3): docs/onboarding-flow-spec.md, Onboarding Flow Spec (Draft), Onboardin
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `getSessionUser()` connect `Community 0` to `Community 8`, `Community 6`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Why does `getSessionUser()` connect `Community 0` to `Community 9`, `Community 7`?**
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Why does `Onboarding Flow Pages (Build)` connect `Community 5` to `Community 4`?**
   _High betweenness centrality (0.015) - this node is a cross-community bridge._
-- **Why does `Slideshows Land in Slideshows Section (not Collections)` connect `Community 4` to `Community 1`?**
+- **Why does `Slideshows Land in Slideshows Section (not Collections)` connect `Community 4` to `Community 2`, `Community 6`?**
   _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getSessionUser()` has 6 INFERRED edges - model-reasoned connections that need verification._
