@@ -31,6 +31,7 @@ export default function CreateSlideshowPage() {
 
   const [building, setBuilding] = useState(false)
   const [result, setResult] = useState(null)
+  const [name, setName] = useState('')
 
   const pageCount = selectedScript?.page_count || 0
 
@@ -60,6 +61,7 @@ export default function CreateSlideshowPage() {
   async function chooseScript(c) {
     setSelectedScript(c)
     setSelected([])
+    setName(`Slideshow — ${c.name}`)
     setError('')
     try {
       const data = await api.get(`/scripts/${c.id}`)
@@ -123,6 +125,7 @@ export default function CreateSlideshowPage() {
       const data = await api.post('/slideshows', {
         scriptId: selectedScript.id,
         pictureIds: selected.map((s) => s.id),
+        name: name.trim(),
       })
       setResult(data.slideshow)
       setStep(3)
@@ -331,13 +334,25 @@ export default function CreateSlideshowPage() {
               <button className="btn btn--ghost btn--sm" onClick={() => setStep(1)} disabled={building}>Back</button>
               <button
                 className="btn btn--primary btn--sm"
-                disabled={!exactCount || building}
+                disabled={!exactCount || building || !name.trim()}
                 onClick={buildSlideshow}
               >
                 {building ? 'Building…' : 'Continue'}
               </button>
             </div>
           </div>
+
+          <label style={{ display: 'block', marginBottom: '18px', maxWidth: '420px' }}>
+            <span className="dash-card__note" style={{ display: 'block', marginBottom: '4px' }}>Slideshow name</span>
+            <input
+              className="input"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Name your slideshow"
+              disabled={building}
+              style={{ width: '100%' }}
+            />
+          </label>
 
           <div className="script-list">
             {selected.map((img, i) => (

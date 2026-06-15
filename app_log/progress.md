@@ -413,3 +413,7 @@
 - backend slideshows.js: new POST /api/slideshows { scriptId, pictureIds[] }. Loads script pages (templates readable), resolves ordered pictures (owned or template album), creates slideshows row, renders each page onto its picture in parallel via SCRAPER_URL/render (X-API-Key SCRAPER_API_KEY), uploads JPEG to storage, inserts slides, sets thumbnail to first slide. Returns slides with signed URLs for immediate preview. Mirrors api/mcp.js create_slideshow.
 - CreateSlideshowPage.jsx: added 4th "Preview" step. Review Continue → POST /slideshows (Building… state) → renders 9:16 frames grid of returned slides + "View in Slideshows" link to /dashboard/slideshows/:id.
 - Branch feat/slideshow-render-endpoint. Verified: backend node --check, frontend vite build pass. Needs Railway env SCRAPER_URL + SCRAPER_API_KEY (already used by MCP) and a Cloud Run redeploy for the new caption style.
+
+## 2026-06-15 — Name slideshow before rendering
+- Files changed: frontend/src/pages/dashboard/CreateSlideshowPage.jsx, backend/src/routes/slideshows.js
+- Added a "Slideshow name" input on the Review step (auto-prefilled "Slideshow — <script name>"); name is required before Continue and passed into POST /api/slideshows so the slideshow is created named. Preview step shows the named result. Removed the unused PATCH /api/slideshows/:id rename route.
