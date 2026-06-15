@@ -191,3 +191,63 @@ scriptsRouter.post('/:id/pages', loadCollection, async (req, res, next) => {
     res.status(201).json({ script: rows[0] })
   } catch (e) { next(e) }
 })
+
+scriptsRouter.patch('/:id/pages/:pageId', loadCollection, async (req, res, next) => {
+  try {
+    if (req.collection.is_template) return res.status(403).json({ error: 'Templates cannot be modified.' })
+    const content = (req.body?.content || '').trim()
+    if (!content) return res.status(400).json({ error: 'Script text is required' })
+
+    const { rows } = await pool.query(
+      `update public.scripts set content = $1
+        where id = $2 and collection_id = $3 and user_id = $4
+       returning id, position, content, created_at`,
+      [content, req.params.pageId, req.params.id, req.user.id]
+    )
+    if (!rows[0]) return res.status(404).json({ error: 'Page not found' })
+    res.json({ script: rows[0] })
+  } catch (e) { next(e) }
+})
+
+// Delete a page, then close the gap so positions stay contiguous 1..N
+// (e.g. deleting page 1 of two makes the old page 2 become page 1).
+scriptsRouter.delete('/:id/pages/:pageId', loadCollection, async (req, res, next) => {
+  const client = await pool.connect()
+  try {
+    if (req.collection.is_template) return res.status(403).json({ error: 'Templates cannot be modified.' })
+    await client.query('begin')
+    const { rowCount } = await client.query(
+      'delete from public.scripts where id = $1 and collection_id = $2 and user_id = $3',
+      [req.params.pageId, req.params.id, req.user.id]
+    )
+    if (!rowCount) {
+      await client.query('rollback')
+      return res.status(404).json({ error: 'Page not found' })
+    }
+    await client.query(
+      `update public.scripts s
+          set position = ranked.rn
+         from (
+           select id, row_number() over (order by position asc, created_at asc) as rn
+             from public.scripts
+            where collection_id = $1 and user_id = $2
+         ) ranked
+        where s.id = ranked.id and s.position <> ranked.rn`,
+      [req.params.id, req.user.id]
+    )
+    const { rows } = await client.query(
+      `select id, position, content, created_at
+         from public.scripts
+        where collection_id = $1 and user_id = $2
+        order by position asc, created_at asc`,
+      [req.params.id, req.user.id]
+    )
+    await client.query('commit')
+    res.json({ scripts: rows })
+  } catch (e) {
+    try { await client.query('rollback') } catch {}
+    next(e)
+  } finally {
+    client.release()
+  }
+})
