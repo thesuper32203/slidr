@@ -164,8 +164,8 @@
     "hash": "53cca844e05922357296161073f33ee5"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\App.jsx": {
-    "mtime": 1781477336.2481632,
-    "hash": "b62264c9ce3874edb9d54e5d1f14e14c"
+    "mtime": 1781535477.0918756,
+    "hash": "0adbddadb7c23c1e8d58d3a41736d5c6"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\main.jsx": {
     "mtime": 1781193842.5271952,
@@ -303,6 +303,10 @@
     "mtime": 1781480642.3560095,
     "hash": "f1617e00be67fdeeb39150f215ca82af"
   },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\CreateSlideshowPage.jsx": {
+    "mtime": 1781535477.0933762,
+    "hash": "2346efd9f32315cc345a86e09c2f3534"
+  },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\DashboardLayout.jsx": {
     "mtime": 1781373464.9612134,
     "hash": "daa1831478604cd4242cdb271804fc26"
@@ -320,8 +324,8 @@
     "hash": "1b8385349a699d1ff27fe42363f32a8f"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\ScriptsPage.jsx": {
-    "mtime": 1781533008.0952685,
-    "hash": "e9318223ee835a1b4f295c841192f111"
+    "mtime": 1781533808.6440585,
+    "hash": "6ca8b7e71e8c66c9583b694d8aabdb9e"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\SettingsPage.jsx": {
     "mtime": 1781373459.5603576,
@@ -332,8 +336,8 @@
     "hash": "e0d9ee457053ee42fcd921c95af984ec"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\SlideshowsPage.jsx": {
-    "mtime": 1781480642.357374,
-    "hash": "d585ecf50874957c119bbbed1b5d2f23"
+    "mtime": 1781535477.094376,
+    "hash": "43de7bd9f56fc5d24dd8edcae547127c"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\mcp_server\\server.py": {
     "mtime": 1781385734.7226074,
@@ -360,8 +364,8 @@
     "hash": "c4dad7c0e9cf9db97e792b12db9887f7"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\app_log\\progress.md": {
-    "mtime": 1781533008.0894144,
-    "hash": "e9e0ec3f93235d1f485ae3d5c0726b54"
+    "mtime": 1781535477.0908768,
+    "hash": "992b371895854db0654291442adec5ec"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\README.md": {
     "mtime": 1781227108.7427616,
