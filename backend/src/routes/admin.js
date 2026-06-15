@@ -237,6 +237,26 @@ adminRouter.post('/script-templates/:id/pages', async (req, res, next) => {
   } catch (e) { next(e) }
 })
 
+adminRouter.patch('/script-templates/:id/pages/:pageId', async (req, res, next) => {
+  try {
+    const content = (req.body?.content || '').trim()
+    if (!content) return res.status(400).json({ error: 'Script text is required' })
+    const { rows } = await pool.query(
+      `select s.id from public.scripts s
+         join public.script_collections c on c.id = s.collection_id
+        where s.id = $1 and s.collection_id = $2 and c.is_template = true`,
+      [req.params.pageId, req.params.id]
+    )
+    if (!rows[0]) return res.status(404).json({ error: 'Page not found' })
+    const { rows: updated } = await pool.query(
+      `update public.scripts set content = $1 where id = $2
+       returning id, position, content, created_at`,
+      [content, req.params.pageId]
+    )
+    res.json({ script: updated[0] })
+  } catch (e) { next(e) }
+})
+
 adminRouter.delete('/script-templates/:id/pages/:pageId', async (req, res, next) => {
   try {
     const { rows } = await pool.query(
