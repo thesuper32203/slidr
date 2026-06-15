@@ -132,32 +132,53 @@ def render(
     min_top = round(h * 0.12) + 10
     band_h = round(h * 0.80) - min_top  # vertical space available for the block
 
-    # Fit-to-frame: shrink the font until no line leaks past the right edge and
-    # the whole block fits inside the band. Guarantees text never leaves the photo.
-    words = body.text.split()
-    while True:
-        line_h = round(font_size * 1.32)
-        lines, line = [], []
-        overflow = False
-        for word in words:
+    # A caption can carry an optional subtitle: the first blank line splits the
+    # big title (above) from a smaller subtitle (below). No blank line means the
+    # whole caption is a title — identical to the legacy single-tier behavior.
+    normalized = body.text.replace("\r\n", "\n")
+    title_part, _, subtitle_part = normalized.partition("\n\n")
+    title_words = title_part.split()
+    sub_words = subtitle_part.split()
+
+    def _wrap(_words, _font):
+        # Wrap a word list to wrap_w; returns (lines, overflow) where overflow
+        # flags a single unbreakable word wider than the frame so the caller
+        # shrinks the font rather than running text off the edge.
+        lines, line, overflow = [], [], False
+        for word in _words:
             test = " ".join(line + [word])
-            bbox = draw.textbbox((0, 0), test, font=font)
-            tw = bbox[2] - bbox[0]
-            if tw > wrap_w and line:
+            bbox = draw.textbbox((0, 0), test, font=_font)
+            if bbox[2] - bbox[0] > wrap_w and line:
                 lines.append(" ".join(line))
                 line = [word]
             else:
                 line.append(word)
-            # A single word wider than wrap_w can't be broken — flag it so the
-            # font shrinks rather than running off the edge.
-            wb = draw.textbbox((0, 0), word, font=font)
+            wb = draw.textbbox((0, 0), word, font=_font)
             if wb[2] - wb[0] > wrap_w:
                 overflow = True
         if line:
             lines.append(" ".join(line))
+        return lines, overflow
 
-        block_h = len(lines) * line_h
-        if (not overflow and block_h <= band_h) or font_size <= 28:
+    # Fit-to-frame: shrink the title font (subtitle tracks it at 0.62x) until no
+    # line leaks past the right edge and the combined title + gap + subtitle
+    # block fits inside the band. Guarantees the whole unit never leaves the photo.
+    while True:
+        title_line_h = round(font_size * 1.32)
+        title_lines, t_over = _wrap(title_words, font)
+
+        if sub_words:
+            sub_size = max(22, round(font_size * 0.62))
+            sub_font = _resize_font(font, sub_size)
+            sub_line_h = round(sub_size * 1.32)
+            gap = round(font_size * 0.5)
+            sub_lines, s_over = _wrap(sub_words, sub_font)
+        else:
+            sub_size, sub_font, sub_line_h, gap = 0, None, 0, 0
+            sub_lines, s_over = [], False
+
+        block_h = len(title_lines) * title_line_h + gap + len(sub_lines) * sub_line_h
+        if (not t_over and not s_over and block_h <= band_h) or font_size <= 28:
             break
         font_size = max(28, round(font_size * 0.92))
         font = _resize_font(font, font_size)
@@ -173,10 +194,17 @@ def render(
         top_y = random.randint(min_top, max_top)
 
     y = top_y
-    for ln in lines:
+    for ln in title_lines:
         draw.text((margin_x + shadow, y + shadow), ln, font=font, fill=(0, 0, 0))
         draw.text((margin_x, y), ln, font=font, fill=(255, 255, 255))
-        y += line_h
+        y += title_line_h
+    if sub_lines:
+        y += gap
+        sub_shadow = max(2, sub_size // 22)
+        for ln in sub_lines:
+            draw.text((margin_x + sub_shadow, y + sub_shadow), ln, font=sub_font, fill=(0, 0, 0))
+            draw.text((margin_x, y), ln, font=sub_font, fill=(255, 255, 255))
+            y += sub_line_h
 
     buf = io.BytesIO()
     # JPEG (not PNG): TikTok's photo-post API only accepts JPEG/WebP, and JPEG
