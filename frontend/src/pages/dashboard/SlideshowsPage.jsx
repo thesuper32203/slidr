@@ -24,6 +24,7 @@ export default function SlideshowsPage() {
   const [error, setError] = useState('')
   const [confirm, setConfirm] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [downloading, setDownloading] = useState(null)
 
   const [preview, setPreview] = useState(null)
   const [previewIdx, setPreviewIdx] = useState(0)
@@ -102,6 +103,28 @@ export default function SlideshowsPage() {
     return () => window.removeEventListener('keydown', onKey)
   }, [preview, prevSlide, nextSlide])
 
+  async function downloadSlideshow(s) {
+    setDownloading(s.id)
+    setError('')
+    try {
+      const res = await fetch(`/api/slideshows/${s.id}/download`, { credentials: 'include' })
+      if (!res.ok) throw new Error('Download failed')
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `${(s.name || 'slideshow').replace(/[^a-z0-9-_ ]/gi, '').trim() || 'slideshow'}.zip`
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(url)
+    } catch (e) {
+      setError(e.message)
+    } finally {
+      setDownloading(null)
+    }
+  }
+
   async function handleDelete() {
     if (!confirm) return
     setDeleting(true)
@@ -154,6 +177,22 @@ export default function SlideshowsPage() {
                   <h3>{s.name}</h3>
                   <p>{s.slide_count} slide{s.slide_count === 1 ? '' : 's'}</p>
                 </div>
+              </button>
+              <button
+                className="album-card__download"
+                title="Download slideshow (.zip)"
+                disabled={downloading === s.id}
+                onClick={(e) => { e.preventDefault(); downloadSlideshow(s) }}
+              >
+                {downloading === s.id ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="spin">
+                    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" />
+                  </svg>
+                )}
               </button>
               <button
                 className="album-card__delete"

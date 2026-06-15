@@ -417,3 +417,9 @@
 ## 2026-06-15 — Name slideshow before rendering
 - Files changed: frontend/src/pages/dashboard/CreateSlideshowPage.jsx, backend/src/routes/slideshows.js
 - Added a "Slideshow name" input on the Review step (auto-prefilled "Slideshow — <script name>"); name is required before Continue and passed into POST /api/slideshows so the slideshow is created named. Preview step shows the named result. Removed the unused PATCH /api/slideshows/:id rename route.
+
+## 2026-06-15 — Download slideshow as ZIP
+- Files changed: backend/src/routes/slideshows.js, backend/package.json, backend/package-lock.json, frontend/src/pages/dashboard/SlideshowsPage.jsx, frontend/styles.css
+- New GET /api/slideshows/:id/download streams a .zip of all slides (ordered, named 01.jpg, 02.jpg…) via archiver (store mode — JPEGs already compressed); downloads each slide from Supabase storage and appends. Owner-only.
+- SlideshowsPage: download button on each card (hover, left of delete) fetches the zip with credentials and triggers a browser download; spinner while in progress. Added .album-card__download styles + spin keyframe.
+- New backend dep: archiver. Verified node --check + vite build.

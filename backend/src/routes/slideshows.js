@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import archiver from 'archiver'
 import { Router } from 'express'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
@@ -176,6 +177,45 @@ slideshowsRouter.get('/:id', async (req, res, next) => {
       image: s.image_url ? signedMap[s.image_url] ?? null : null,
     }))
     res.json({ slideshow: { ...showRes.rows[0], slides } })
+  } catch (e) { next(e) }
+})
+
+// Stream all slides as a single .zip, ordered and named 01.jpg, 02.jpg, …
+slideshowsRouter.get('/:id/download', async (req, res, next) => {
+  try {
+    if (!storageReady()) return res.status(503).json({ error: 'Storage not configured.' })
+
+    const showRes = await pool.query(
+      'select id, name from public.slideshows where id = $1 and user_id = $2',
+      [req.params.id, req.user.id]
+    )
+    if (!showRes.rows[0]) return res.status(404).json({ error: 'Slideshow not found' })
+
+    const { rows: slides } = await pool.query(
+      `select image_url, position from public.slides
+        where slideshow_id = $1 and user_id = $2
+        order by position asc, created_at asc`,
+      [req.params.id, req.user.id]
+    )
+    const paths = slides.flatMap((s) => (s.image_url ? [s.image_url] : []))
+    if (paths.length === 0) return res.status(404).json({ error: 'This slideshow has no slides.' })
+
+    const safeName = (showRes.rows[0].name || 'slideshow').replace(/[^a-z0-9-_ ]/gi, '').trim() || 'slideshow'
+    res.setHeader('Content-Type', 'application/zip')
+    res.setHeader('Content-Disposition', `attachment; filename="${safeName}.zip"`)
+
+    const archive = archiver('zip', { zlib: { level: 0 } }) // JPEGs are already compressed
+    archive.on('error', (err) => next(err))
+    archive.pipe(res)
+
+    for (let i = 0; i < paths.length; i++) {
+      const { data, error } = await bucket().download(paths[i])
+      if (error || !data) continue
+      const buf = Buffer.from(await data.arrayBuffer())
+      const ext = (paths[i].split('.').pop() || 'jpg').toLowerCase()
+      archive.append(buf, { name: `${String(i + 1).padStart(2, '0')}.${ext}` })
+    }
+    await archive.finalize()
   } catch (e) { next(e) }
 })
 

@@ -1191,6 +1191,30 @@ img, svg { display: block; }
 .album-card-wrap:hover .album-card__delete { opacity: 1; }
 .album-card__delete:hover { background: var(--danger, #e5484d); }
 .album-card__delete svg { width: 16px; height: 16px; }
+.album-card__download {
+  position: absolute;
+  top: 10px;
+  right: 48px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .15s ease, background .15s ease;
+}
+.album-card-wrap:hover .album-card__download { opacity: 1; }
+.album-card__download:hover { background: var(--accent, #6c5ce7); }
+.album-card__download:disabled { opacity: .6; cursor: default; }
+.album-card__download svg { width: 16px; height: 16px; }
+.album-card__download .spin { animation: album-card-spin .7s linear infinite; }
+@keyframes album-card-spin { to { transform: rotate(360deg); } }
 .album-card__cover {
   aspect-ratio: 4 / 3;
   background: var(--surface-2);
