@@ -22,8 +22,10 @@ export default function ScriptsPage() {
   const [rateLimitMsg, setRateLimitMsg] = useState('')
   const reached = useLimits()
 
+  const ownCount = collections.filter((c) => !c.is_template).length
+
   function startCreate() {
-    if (reached('scriptCollections', collections.length)) {
+    if (reached('scriptCollections', ownCount)) {
       setUpgrade(true)
       return
     }
@@ -90,7 +92,17 @@ export default function ScriptsPage() {
                 <span className="script-card__count">{c.page_count}/10</span>
               </div>
               <div className="album-card__body">
-                <h3>{c.name}</h3>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <h3 style={{ margin: 0 }}>{c.name}</h3>
+                  {c.is_template && (
+                    <span style={{
+                      fontSize: '12px', fontWeight: 600, letterSpacing: '0.04em',
+                      padding: '2px 6px', borderRadius: '4px',
+                      background: 'var(--surface-2)', color: 'var(--text-muted)',
+                      flexShrink: 0,
+                    }}>TEMPLATE</span>
+                  )}
+                </div>
                 <p>{c.page_count === 1 ? '1 page' : `${c.page_count} pages`}</p>
               </div>
             </Link>

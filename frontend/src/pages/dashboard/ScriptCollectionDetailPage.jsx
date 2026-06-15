@@ -21,7 +21,9 @@ export default function ScriptCollectionDetailPage() {
   const [adding, setAdding] = useState(false)
   const [draft, setDraft] = useState('')
   const [saving, setSaving] = useState(false)
+  const [using, setUsing] = useState(false)
 
+  const isTemplate = collection?.is_template
   const atLimit = scripts.length >= MAX_PAGES
 
   useEffect(() => {
@@ -59,6 +61,19 @@ export default function ScriptCollectionDetailPage() {
     }
   }
 
+  async function useTemplate() {
+    if (using) return
+    setUsing(true)
+    setNotice('')
+    try {
+      const { collection: copy } = await api.post(`/scripts/${collectionId}/use`)
+      navigate(`/dashboard/scripts/${copy.id}`)
+    } catch (e) {
+      setNotice(e.message)
+      setUsing(false)
+    }
+  }
+
   async function saveScript(e) {
     e.preventDefault()
     const content = draft.trim()
@@ -85,7 +100,7 @@ export default function ScriptCollectionDetailPage() {
       <header className="dash-head dash-head--row">
         <div>
           <Link className="dash-back" to="/dashboard/scripts">← Scripts</Link>
-          {editing ? (
+          {editing && !isTemplate ? (
             <input
               className="title-input"
               value={nameDraft}
@@ -94,16 +109,31 @@ export default function ScriptCollectionDetailPage() {
               onBlur={saveName}
               onKeyDown={(e) => { if (e.key === 'Enter') saveName(); if (e.key === 'Escape') setEditing(false) }}
             />
+          ) : isTemplate ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <h1 style={{ margin: 0 }}>{collection.name}</h1>
+              <span style={{
+                fontSize: '12px', fontWeight: 600, letterSpacing: '0.04em',
+                padding: '2px 6px', borderRadius: '4px',
+                background: 'var(--surface-2)', color: 'var(--text-muted)',
+              }}>TEMPLATE</span>
+            </div>
           ) : (
             <h1 className="title-edit" onClick={() => { setNameDraft(collection.name); setEditing(true) }} title="Click to rename">
               {collection.name}
             </h1>
           )}
-          <p>{scripts.length}/{MAX_PAGES} pages</p>
+          <p>{scripts.length}/{MAX_PAGES} pages{isTemplate && ' · read-only template'}</p>
         </div>
-        <button className="btn btn--ghost btn--sm btn--danger" onClick={() => setConfirmDelete(true)}>
-          Delete collection
-        </button>
+        {isTemplate ? (
+          <button className="btn btn--primary btn--sm" onClick={useTemplate} disabled={using}>
+            {using ? 'Copying…' : 'Use this template'}
+          </button>
+        ) : (
+          <button className="btn btn--ghost btn--sm btn--danger" onClick={() => setConfirmDelete(true)}>
+            Delete collection
+          </button>
+        )}
       </header>
 
       {notice && <p className="auth-error" style={{ marginTop: '14px' }}>{notice}</p>}
@@ -117,7 +147,14 @@ export default function ScriptCollectionDetailPage() {
         ))}
       </div>
 
-      {adding ? (
+      {isTemplate ? (
+        <div className="script-add-bar">
+          <button className="btn btn--primary btn--sm" onClick={useTemplate} disabled={using}>
+            {using ? 'Copying…' : 'Use this template'}
+          </button>
+          <span className="dash-card__note">Copy this template to your collections to edit it.</span>
+        </div>
+      ) : adding ? (
         <form className="script-add" onSubmit={saveScript}>
           <label className="script-add__label" htmlFor="script-text">Page {scripts.length + 1}</label>
           <textarea

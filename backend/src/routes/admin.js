@@ -161,3 +161,105 @@ adminRouter.delete('/templates/:id/images/:imageId', async (req, res, next) => {
     res.status(204).end()
   } catch (e) { next(e) }
 })
+
+const MAX_TEMPLATE_PAGES = 10
+
+adminRouter.get('/script-templates', async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(
+      `select c.id, c.name, c.created_at,
+              (select count(*)::int from public.scripts s where s.collection_id = c.id) as page_count
+         from public.script_collections c
+        where c.is_template = true
+        order by c.name asc`
+    )
+    res.json({ templates: rows })
+  } catch (e) { next(e) }
+})
+
+adminRouter.post('/script-templates', async (req, res, next) => {
+  try {
+    const name = (req.body?.name || '').trim()
+    if (!name) return res.status(400).json({ error: 'Name is required' })
+    const { rows } = await pool.query(
+      `insert into public.script_collections (user_id, name, is_template)
+       values (null, $1, true)
+       returning id, name, created_at`,
+      [name]
+    )
+    res.status(201).json({ template: { ...rows[0], page_count: 0 } })
+  } catch (e) { next(e) }
+})
+
+adminRouter.get('/script-templates/:id', async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(
+      `select id, name, created_at from public.script_collections where id = $1 and is_template = true`,
+      [req.params.id]
+    )
+    if (!rows[0]) return res.status(404).json({ error: 'Template not found' })
+    const { rows: pages } = await pool.query(
+      `select id, position, content, created_at
+         from public.scripts
+        where collection_id = $1
+        order by position asc, created_at asc`,
+      [req.params.id]
+    )
+    res.json({ template: rows[0], scripts: pages })
+  } catch (e) { next(e) }
+})
+
+adminRouter.post('/script-templates/:id/pages', async (req, res, next) => {
+  try {
+    const content = (req.body?.content || '').trim()
+    if (!content) return res.status(400).json({ error: 'Script text is required' })
+    const { rows: tplRows } = await pool.query(
+      `select id from public.script_collections where id = $1 and is_template = true`,
+      [req.params.id]
+    )
+    if (!tplRows[0]) return res.status(404).json({ error: 'Template not found' })
+
+    const { rows: countRows } = await pool.query(
+      'select count(*)::int as count from public.scripts where collection_id = $1',
+      [req.params.id]
+    )
+    const count = countRows[0].count
+    if (count >= MAX_TEMPLATE_PAGES) {
+      return res.status(400).json({ error: `This template already has the maximum of ${MAX_TEMPLATE_PAGES} pages` })
+    }
+    const { rows } = await pool.query(
+      `insert into public.scripts (user_id, collection_id, position, content)
+       values (null, $1, $2, $3)
+       returning id, position, content, created_at`,
+      [req.params.id, count + 1, content]
+    )
+    res.status(201).json({ script: rows[0] })
+  } catch (e) { next(e) }
+})
+
+adminRouter.delete('/script-templates/:id/pages/:pageId', async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(
+      `select s.id from public.scripts s
+         join public.script_collections c on c.id = s.collection_id
+        where s.id = $1 and s.collection_id = $2 and c.is_template = true`,
+      [req.params.pageId, req.params.id]
+    )
+    if (!rows[0]) return res.status(404).json({ error: 'Page not found' })
+    await pool.query('delete from public.scripts where id = $1', [req.params.pageId])
+    res.status(204).end()
+  } catch (e) { next(e) }
+})
+
+adminRouter.delete('/script-templates/:id', async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(
+      `select id from public.script_collections where id = $1 and is_template = true`,
+      [req.params.id]
+    )
+    if (!rows[0]) return res.status(404).json({ error: 'Template not found' })
+    await pool.query('delete from public.scripts where collection_id = $1', [req.params.id])
+    await pool.query('delete from public.script_collections where id = $1', [req.params.id])
+    res.status(204).end()
+  } catch (e) { next(e) }
+})
