@@ -1,5 +1,6 @@
 import io
 import os
+import random
 import sys
 
 import requests as req_lib
@@ -46,6 +47,11 @@ def search(
 class RenderRequest(BaseModel):
     image_url: str
     text: str
+    # Position of this slide in its slideshow. When provided, the caption's
+    # vertical anchor varies per slide (slide 0 stays high; later slides drop
+    # to a random spot within a band bounded by the text height so long
+    # captions never clip). When None, the legacy fixed anchor is used.
+    slide_index: int | None = None
 
 
 @app.post("/render")
@@ -106,7 +112,6 @@ def render(
     # portion of the frame, with a soft drop shadow (no hard outline) for
     # legibility on busy photos. Matches the reference TikTok slideshow style.
     margin_x = round(w * 0.06)
-    top_y = round(h * 0.22)
     shadow = max(2, font_size // 22)
     line_h = round(font_size * 1.32)
 
@@ -124,6 +129,20 @@ def render(
             line.append(word)
     if line:
         lines.append(" ".join(line))
+
+    # Vertical anchor. The band's bottom is fixed at 80% of the frame; its top
+    # at 12%. max_top is pulled up by the text block's own height so a tall
+    # caption can never run past the safe bottom (clamped if it can't fit).
+    block_h = len(lines) * line_h
+    min_top = round(h * 0.12)
+    max_top = round(h * 0.80) - block_h
+    if max_top < min_top:
+        max_top = min_top
+    if body.slide_index is None or body.slide_index == 0:
+        # Legacy path and the first slide both anchor high.
+        top_y = min_top if body.slide_index is not None else round(h * 0.22)
+    else:
+        top_y = random.randint(min_top, max_top)
 
     y = top_y
     for ln in lines:

@@ -93,7 +93,7 @@ slideshowsRouter.post('/', async (req, res, next) => {
         const r = await fetch(`${renderBase}/render`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
-          body: JSON.stringify({ image_url: bgUrl, text: caption }),
+          body: JSON.stringify({ image_url: bgUrl, text: caption, slide_index: i }),
           signal: AbortSignal.timeout(20000),
         })
         if (!r.ok) throw new Error(`render HTTP ${r.status}`)
