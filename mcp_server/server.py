@@ -10,7 +10,6 @@ from PIL import Image, ImageDraw, ImageFont
 from pydantic import BaseModel
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _lib import pinterest  # noqa: E402
 
 # Image-search service for slidr's MCP server (which runs on Vercel). Kept on
 # Cloud Run because pinscrape pulls in opencv/native libs that don't fit Vercel
@@ -36,6 +35,9 @@ def search(
     # Fail closed: no requests served unless the shared secret is configured and matches.
     if not API_KEY or x_api_key != API_KEY:
         raise HTTPException(status_code=401, detail="unauthorized")
+    # Imported lazily so /render can run without pinscrape/opencv (heavy native
+    # deps) installed locally; the Cloud Run image still bundles them.
+    from _lib import pinterest
     try:
         urls = pinterest.search(q, limit)
     except Exception:
