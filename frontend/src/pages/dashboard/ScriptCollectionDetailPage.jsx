@@ -24,6 +24,13 @@ export default function ScriptCollectionDetailPage() {
   const [saving, setSaving] = useState(false)
   const [using, setUsing] = useState(false)
 
+  const [editingId, setEditingId] = useState(null)
+  const [editTitle, setEditTitle] = useState('')
+  const [editSubtitle, setEditSubtitle] = useState('')
+  const [savingEdit, setSavingEdit] = useState(false)
+  const [deletePage, setDeletePage] = useState(null)
+  const [deleting, setDeleting] = useState(false)
+
   const isTemplate = collection?.is_template
   const atLimit = scripts.length >= MAX_PAGES
 
@@ -98,6 +105,49 @@ export default function ScriptCollectionDetailPage() {
     }
   }
 
+  function startEdit(s) {
+    const [title, ...rest] = String(s.content || '').split('\n\n')
+    setEditingId(s.id)
+    setEditTitle(title)
+    setEditSubtitle(rest.join('\n\n'))
+    setNotice('')
+  }
+
+  async function saveEdit(e) {
+    e.preventDefault()
+    const title = editTitle.trim()
+    if (!title || savingEdit) return
+    const subtitle = editSubtitle.trim()
+    const content = subtitle ? `${title}\n\n${subtitle}` : title
+    setSavingEdit(true)
+    setNotice('')
+    try {
+      const { script } = await api.patch(`/scripts/${collectionId}/pages/${editingId}`, { content })
+      setScripts((prev) => prev.map((p) => (p.id === script.id ? script : p)))
+      setEditingId(null)
+    } catch (e) {
+      setNotice(e.message)
+    } finally {
+      setSavingEdit(false)
+    }
+  }
+
+  async function handleDeletePage() {
+    if (!deletePage || deleting) return
+    setDeleting(true)
+    setNotice('')
+    try {
+      const { scripts: next } = await api.del(`/scripts/${collectionId}/pages/${deletePage.id}`)
+      setScripts(next || [])
+      if (editingId === deletePage.id) setEditingId(null)
+      setDeletePage(null)
+    } catch (e) {
+      setNotice(e.message)
+    } finally {
+      setDeleting(false)
+    }
+  }
+
   if (loading) return <div className="dash-page"><p className="dash-card__note">Loading…</p></div>
   if (error) return <div className="dash-page"><Link className="dash-back" to="/dashboard/scripts">← Scripts</Link><p className="auth-error">{error}</p></div>
 
@@ -148,13 +198,53 @@ export default function ScriptCollectionDetailPage() {
         {scripts.map((s) => {
           const [title, ...rest] = String(s.content || '').split('\n\n')
           const subtitle = rest.join('\n\n')
+          if (!isTemplate && editingId === s.id) {
+            return (
+              <form key={s.id} className="script-add" onSubmit={saveEdit}>
+                <label className="script-add__label">Page {s.position}</label>
+                <input
+                  className="script-add__input"
+                  value={editTitle}
+                  autoFocus
+                  placeholder="Title (big text)…"
+                  onChange={(e) => setEditTitle(e.target.value)}
+                />
+                <textarea
+                  className="script-add__input"
+                  value={editSubtitle}
+                  rows={4}
+                  placeholder="Subtitle (smaller text — optional)…"
+                  onChange={(e) => setEditSubtitle(e.target.value)}
+                  style={{ marginTop: '8px' }}
+                />
+                <div className="modal__actions">
+                  <button type="button" className="btn btn--ghost btn--sm" onClick={() => setEditingId(null)} disabled={savingEdit}>
+                    Cancel
+                  </button>
+                  <button type="submit" className="btn btn--primary btn--sm" disabled={savingEdit || !editTitle.trim()}>
+                    {savingEdit ? 'Saving…' : 'Save changes'}
+                  </button>
+                </div>
+              </form>
+            )
+          }
           return (
             <article key={s.id} className="script-page">
-              <div className="script-page__label">Page {s.position}</div>
-              <div className="script-page__body">{title}</div>
-              {subtitle && (
-                <div className="dash-card__note" style={{ marginTop: '6px', whiteSpace: 'pre-wrap' }}>{subtitle}</div>
-              )}
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div className="script-page__label">Page {s.position}</div>
+                  <div className="script-page__body">{title}</div>
+                  {subtitle && (
+                    <div className="dash-card__note" style={{ marginTop: '6px', whiteSpace: 'pre-wrap' }}>{subtitle}</div>
+                  )}
+                </div>
+                {!isTemplate && (
+                  <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
+                    <button className="btn btn--ghost btn--sm" onClick={() => startEdit(s)}>Edit</button>
+                    <button className="btn btn--ghost btn--sm btn--danger" onClick={() => setDeletePage(s)}>Delete</button>
+                  </div>
+                )}
+              </div>
             </article>
           )
         })}
@@ -225,6 +315,23 @@ export default function ScriptCollectionDetailPage() {
             <div className="modal__actions">
               <button className="btn btn--ghost btn--sm" onClick={() => setConfirmDelete(false)}>Cancel</button>
               <button className="btn btn--sm btn--danger-solid" onClick={handleDelete}>Delete</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {deletePage && (
+        <div className="modal" onMouseDown={() => !deleting && setDeletePage(null)}>
+          <div className="modal__card" onMouseDown={(e) => e.stopPropagation()}>
+            <h2 className="modal__title">Delete page {deletePage.position}?</h2>
+            <p className="dash-card__note" style={{ marginBottom: '22px' }}>
+              This page will be removed and the remaining pages will be renumbered.
+            </p>
+            <div className="modal__actions">
+              <button className="btn btn--ghost btn--sm" onClick={() => setDeletePage(null)} disabled={deleting}>Cancel</button>
+              <button className="btn btn--sm btn--danger-solid" onClick={handleDeletePage} disabled={deleting}>
+                {deleting ? 'Deleting…' : 'Delete'}
+              </button>
             </div>
           </div>
         </div>

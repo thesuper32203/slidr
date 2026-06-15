@@ -477,3 +477,8 @@
 ## 2026-06-15 — Caption fit-to-frame overflow guard
 - Files changed: mcp_server/server.py
 - Added auto-shrink fit loop: font size reduces (down to 28px floor) until no line exceeds wrap width (incl. unbreakable long words/URLs) and the block fits the vertical band, so captions never leak off the photo.
+
+## 2026-06-15 — Script page edit + delete with re-sequencing
+- Files changed: backend/src/routes/scripts.js, frontend/src/pages/dashboard/ScriptCollectionDetailPage.jsx
+- Added PATCH /scripts/:id/pages/:pageId (edit a page) and DELETE /scripts/:id/pages/:pageId. Delete runs in a transaction and renumbers remaining pages to stay contiguous 1..N (deleting page 1 of two makes old page 2 become page 1); returns the updated page list.
+- Frontend: per-page Edit/Delete buttons in ScriptCollectionDetailPage (hidden for read-only templates). Edit reuses the inline title+subtitle dual-input form, splitting existing content on the blank-line delimiter. Delete shows a confirm modal, then replaces local scripts with the re-sequenced list from the API.
