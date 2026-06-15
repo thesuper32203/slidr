@@ -423,3 +423,7 @@
 - New GET /api/slideshows/:id/download streams a .zip of all slides (ordered, named 01.jpg, 02.jpg…) via archiver (store mode — JPEGs already compressed); downloads each slide from Supabase storage and appends. Owner-only.
 - SlideshowsPage: download button on each card (hover, left of delete) fetches the zip with credentials and triggers a browser download; spinner while in progress. Added .album-card__download styles + spin keyframe.
 - New backend dep: archiver. Verified node --check + vite build.
+
+## 2026-06-15 — Per-slide caption Y variance
+- Files changed: mcp_server/server.py, backend/src/routes/slideshows.js
+- Caption vertical anchor now varies per slide instead of a fixed 22% on every page. Renderer accepts optional slide_index; slide 0 anchors high (12%), later slides pick a random Y within a band bounded by 12% top and 80% bottom minus the text block height, so long captions never clip. Backend passes the page index as slide_index. slide_index=None preserves legacy fixed behavior.
