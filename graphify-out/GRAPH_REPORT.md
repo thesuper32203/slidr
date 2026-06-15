@@ -1,16 +1,16 @@
 # Graph Report - slidr  (2026-06-15)
 
 ## Corpus Check
-- 88 files · ~73,173 words
+- 90 files · ~81,471 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 439 nodes · 545 edges · 46 communities detected
+- 444 nodes · 549 edges · 46 communities detected
 - Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 59 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `eab42477`
+- Built from commit: `f044d813`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -54,18 +54,18 @@
 - [[_COMMUNITY_Community 36|Community 36]]
 - [[_COMMUNITY_Community 37|Community 37]]
 - [[_COMMUNITY_Community 38|Community 38]]
-- [[_COMMUNITY_Community 41|Community 41]]
+- [[_COMMUNITY_Community 39|Community 39]]
 - [[_COMMUNITY_Community 42|Community 42]]
 - [[_COMMUNITY_Community 44|Community 44]]
-- [[_COMMUNITY_Community 60|Community 60]]
-- [[_COMMUNITY_Community 71|Community 71]]
-- [[_COMMUNITY_Community 72|Community 72]]
+- [[_COMMUNITY_Community 62|Community 62]]
 - [[_COMMUNITY_Community 73|Community 73]]
+- [[_COMMUNITY_Community 74|Community 74]]
+- [[_COMMUNITY_Community 75|Community 75]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSessionUser()` - 24 edges
 2. `readJson()` - 19 edges
-3. `signView()` - 14 edges
+3. `signView()` - 15 edges
 4. `getApiKeyUser()` - 13 edges
 5. `storageReady()` - 13 edges
 6. `bucket()` - 13 edges
@@ -94,7 +94,7 @@
 - **Slideshows Feature Set** — progress_slideshows_section, progress_parallel_render, progress_tiktok_preview_overlay, progress_delete_slideshow, file_frontend_slideshowspage, file_frontend_slideshowdetailpage, file_backend_slideshows [EXTRACTED 0.90]
 - **Free-Tier Limit Enforcement** — progress_free_user_limits, file_backend_limits, file_frontend_limits, file_frontend_upgrademodal, concept_free_tier_limits [EXTRACTED 0.95]
 
-## Communities (74 total, 32 thin omitted)
+## Communities (76 total, 32 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.09
@@ -117,53 +117,51 @@ Cohesion: 0.08
 Nodes (23): BaseHTTPMiddleware, BaseModel, add_album_images(), BearerAuthMiddleware, create_album(), get_album_pictures(), list_albums(), List all your slidr albums (image collections).      Returns each album's name (+15 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.15
-Nodes (17): Route /dashboard/collections, Route /login, Route /onboarding, App Router (Routes), CTAStrip Start free CTA, Footer Start free link, Hero Start free CTA, Navbar Get started CTA (+9 more)
+Cohesion: 0.11
+Nodes (19): Route /dashboard/collections, Route /login, Navbar session/sign-out, Onboarding Page (6-step), QUESTIONS config (5 steps), Onboarding Start button -> /login, TikTok OAuth 2.0 Flow, backend/src/routes/tiktok.js (+11 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.18
-Nodes (10): TikTok OAuth 2.0 Flow, backend/src/routes/tiktok.js, Make Entire Banner Clickable, P0+P1 Dashboard Schema and Shell, Redesign /mcp Page to Match vyral.farm/mcp, MCP Setup Page + Banner Link, Revert TikTok to Single Account, Scripts Tab (Script Collections + Pages) (+2 more)
-
-### Community 7 - "Community 7"
 Cohesion: 0.2
 Nodes (9): getLimitsForUser(), limitResponse(), isActiveStatus(), planForPriceId(), stripe(), stripeReady(), ensureCustomer(), handleStripeWebhook() (+1 more)
 
-### Community 8 - "Community 8"
+### Community 7 - "Community 7"
 Cohesion: 0.31
 Nodes (5): _connect(), get_user(), get_user_id(), handler, BaseHTTPRequestHandler
 
-### Community 9 - "Community 9"
+### Community 8 - "Community 8"
 Cohesion: 0.27
 Nodes (6): emit(), logError(), logInfo(), signMediaToken(), pollPublishStatus(), sleep()
 
-### Community 10 - "Community 10"
+### Community 9 - "Community 9"
 Cohesion: 0.29
 Nodes (5): bufferBody(), buildServer(), handler(), makeRegister(), userIdFromToken()
 
-### Community 11 - "Community 11"
+### Community 10 - "Community 10"
 Cohesion: 0.42
 Nodes (8): add_image(), create_album(), get_album(), get_images(), get_user(), list_albums(), _run(), user_id_for_token()
 
-### Community 12 - "Community 12"
+### Community 11 - "Community 11"
 Cohesion: 0.31
 Nodes (9): MCP OAuth Login Resume Flow, Dev Login API Handler, isLocalHost Gate, next Param Same-Origin Redirect, Login Page Component, Dev Login Button (local-only), handleGoogle Sign-In Handler, oauthResume MCP Flow Resume (+1 more)
+
+### Community 12 - "Community 12"
+Cohesion: 0.39
+Nodes (8): Route /onboarding, App Router (Routes), CTAStrip Start free CTA, Footer Start free link, Hero Start free CTA, Navbar Get started CTA, Pricing tier Get started CTAs, CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)
 
 ### Community 44 - "Community 44"
 Cohesion: 0.67
 Nodes (3): docs/onboarding-flow-spec.md, Onboarding Flow Spec (Draft), Onboarding Flow Spec v2 (6-page Founder Flow)
 
 ## Knowledge Gaps
-- **49 isolated node(s):** `BaseHTTPRequestHandler`, `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name` (+44 more)
+- **48 isolated node(s):** `BaseHTTPRequestHandler`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive` (+43 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `getSessionUser()` connect `Community 0` to `Community 9`, `Community 7`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
-- **Why does `Onboarding Flow Pages (Build)` connect `Community 5` to `Community 6`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `getSessionUser()` connect `Community 0` to `Community 8`, `Community 6`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Why does `Slideshows Land in Slideshows Section (not Collections)` connect `Community 3` to `Community 1`?**
   _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
@@ -174,3 +172,5 @@ _Questions this graph is uniquely positioned to answer:_
   _`getApiKeyUser()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 3 inferred relationships involving `storageReady()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`storageReady()` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `BaseHTTPRequestHandler`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name` to the rest of the system?**
+  _48 weakly-connected nodes found - possible documentation gaps or missing edges._
