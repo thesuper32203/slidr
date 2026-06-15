@@ -88,12 +88,9 @@ export default function ScriptsPage() {
         <div className="album-grid">
           {collections.map((c) => (
             <Link key={c.id} className="album-card" to={`/dashboard/scripts/${c.id}`}>
-              <div className="album-card__cover album-card__cover--script">
-                <span className="script-card__count">{c.page_count}/10</span>
-              </div>
               <div className="album-card__body">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <h3 style={{ margin: 0 }}>{c.name}</h3>
+                  <h3 style={{ margin: 0, flex: 1 }}>{c.name}</h3>
                   {c.is_template && (
                     <span style={{
                       fontSize: '12px', fontWeight: 600, letterSpacing: '0.04em',
@@ -102,8 +99,8 @@ export default function ScriptsPage() {
                       flexShrink: 0,
                     }}>TEMPLATE</span>
                   )}
+                  <span style={{ fontSize: '13px', color: 'var(--text-muted)', flexShrink: 0 }}>{c.page_count}/10</span>
                 </div>
-                <p>{c.page_count === 1 ? '1 page' : `${c.page_count} pages`}</p>
               </div>
             </Link>
           ))}
