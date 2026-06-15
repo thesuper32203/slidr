@@ -237,11 +237,27 @@ function ScriptTemplatesPanel() {
   const [newName, setNewName] = useState('')
   const [selected, setSelected] = useState(null)
   const [pages, setPages] = useState([])
-  const [draft, setDraft] = useState('')
+  const [titleDraft, setTitleDraft] = useState('')
+  const [subtitleDraft, setSubtitleDraft] = useState('')
   const [adding, setAdding] = useState(false)
+  const [editingId, setEditingId] = useState(null)
+  const [editTitle, setEditTitle] = useState('')
+  const [editSubtitle, setEditSubtitle] = useState('')
   const [notice, setNotice] = useState('')
 
   const MAX_PAGES = 10
+
+  // Title/subtitle share one content string: title, a blank line, then subtitle
+  // (the renderer splits on the first blank line). Title-only pages omit both.
+  function splitContent(content) {
+    const [title, ...rest] = String(content || '').split('\n\n')
+    return { title, subtitle: rest.join('\n\n') }
+  }
+  function joinContent(title, subtitle) {
+    const t = title.trim()
+    const s = subtitle.trim()
+    return s ? `${t}\n\n${s}` : t
+  }
 
   useEffect(() => {
     api.get('/admin/script-templates')
@@ -253,7 +269,9 @@ function ScriptTemplatesPanel() {
   async function loadTemplate(t) {
     setNotice('')
     setAdding(false)
-    setDraft('')
+    setTitleDraft('')
+    setSubtitleDraft('')
+    setEditingId(null)
     const data = await api.get(`/admin/script-templates/${t.id}`)
     setSelected(data.template)
     setPages(data.scripts || [])
@@ -282,15 +300,35 @@ function ScriptTemplatesPanel() {
 
   async function addPage(e) {
     e.preventDefault()
-    const content = draft.trim()
-    if (!content) return
+    if (!titleDraft.trim()) return
+    const content = joinContent(titleDraft, subtitleDraft)
     try {
       const { script } = await api.post(`/admin/script-templates/${selected.id}/pages`, { content })
       setPages((prev) => [...prev, script])
       setTemplates((prev) => prev.map((t) =>
         t.id === selected.id ? { ...t, page_count: (t.page_count || 0) + 1 } : t))
-      setDraft('')
+      setTitleDraft('')
+      setSubtitleDraft('')
       setAdding(false)
+    } catch (err) { setNotice(err.message) }
+  }
+
+  function startEdit(p) {
+    const { title, subtitle } = splitContent(p.content)
+    setEditingId(p.id)
+    setEditTitle(title)
+    setEditSubtitle(subtitle)
+    setAdding(false)
+  }
+
+  async function saveEdit(e) {
+    e.preventDefault()
+    if (!editTitle.trim()) return
+    const content = joinContent(editTitle, editSubtitle)
+    try {
+      const { script } = await api.patch(`/admin/script-templates/${selected.id}/pages/${editingId}`, { content })
+      setPages((prev) => prev.map((p) => (p.id === editingId ? script : p)))
+      setEditingId(null)
     } catch (err) { setNotice(err.message) }
   }
 
@@ -351,39 +389,86 @@ function ScriptTemplatesPanel() {
             </div>
 
             <div className="script-list">
-              {pages.map((p) => (
-                <article key={p.id} className="script-page">
-                  <div className="script-page__label">Page {p.position}</div>
-                  <div className="script-page__body">{p.content}</div>
-                  <button
-                    className="btn btn--ghost btn--sm btn--danger"
-                    style={{ marginTop: '8px' }}
-                    onClick={() => deletePage(p.id)}
-                  >Delete page</button>
-                </article>
-              ))}
+              {pages.map((p) => {
+                const { title, subtitle } = splitContent(p.content)
+                return (
+                  <article key={p.id} className="script-page">
+                    <div className="script-page__label">Page {p.position}</div>
+                    <div className="script-page__body">{title}</div>
+                    {subtitle && (
+                      <div className="dash-card__note" style={{ marginTop: '6px', whiteSpace: 'pre-wrap' }}>{subtitle}</div>
+                    )}
+                    <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
+                      <button className="btn btn--ghost btn--sm" onClick={() => startEdit(p)}>Edit</button>
+                      <button className="btn btn--ghost btn--sm btn--danger" onClick={() => deletePage(p.id)}>Delete page</button>
+                    </div>
+                  </article>
+                )
+              })}
             </div>
-
-            {adding && (
-              <form className="script-add" onSubmit={addPage} style={{ marginTop: '12px' }}>
-                <label className="script-add__label">Page {pages.length + 1}</label>
-                <textarea
-                  className="script-add__input"
-                  value={draft}
-                  autoFocus
-                  rows={6}
-                  placeholder="Write the script for this page…"
-                  onChange={(e) => setDraft(e.target.value)}
-                />
-                <div className="modal__actions">
-                  <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setAdding(false); setDraft('') }}>Cancel</button>
-                  <button type="submit" className="btn btn--primary btn--sm" disabled={!draft.trim()}>Save page</button>
-                </div>
-              </form>
-            )}
           </div>
         )}
       </div>
+
+      {adding && (
+        <div className="modal" onMouseDown={() => { setAdding(false); setTitleDraft(''); setSubtitleDraft('') }}>
+          <div className="modal__card" onMouseDown={(e) => e.stopPropagation()}>
+            <h2 className="modal__title">Page {pages.length + 1}</h2>
+            <form onSubmit={addPage}>
+              <input
+                className="script-add__input"
+                value={titleDraft}
+                autoFocus
+                placeholder="Title (big text)…"
+                onChange={(e) => setTitleDraft(e.target.value)}
+                style={{ width: '100%' }}
+              />
+              <textarea
+                className="script-add__input"
+                value={subtitleDraft}
+                rows={4}
+                placeholder="Subtitle (smaller text — optional)…"
+                onChange={(e) => setSubtitleDraft(e.target.value)}
+                style={{ width: '100%', marginTop: '8px' }}
+              />
+              <div className="modal__actions">
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setAdding(false); setTitleDraft(''); setSubtitleDraft('') }}>Cancel</button>
+                <button type="submit" className="btn btn--primary btn--sm" disabled={!titleDraft.trim()}>Save page</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {editingId && (
+        <div className="modal" onMouseDown={() => setEditingId(null)}>
+          <div className="modal__card" onMouseDown={(e) => e.stopPropagation()}>
+            <h2 className="modal__title">Edit page</h2>
+            <form onSubmit={saveEdit}>
+              <input
+                className="script-add__input"
+                value={editTitle}
+                autoFocus
+                placeholder="Title (big text)…"
+                onChange={(e) => setEditTitle(e.target.value)}
+                style={{ width: '100%' }}
+              />
+              <textarea
+                className="script-add__input"
+                value={editSubtitle}
+                rows={4}
+                placeholder="Subtitle (smaller text — optional)…"
+                onChange={(e) => setEditSubtitle(e.target.value)}
+                style={{ width: '100%', marginTop: '8px' }}
+              />
+              <div className="modal__actions">
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => setEditingId(null)}>Cancel</button>
+                <button type="submit" className="btn btn--primary btn--sm" disabled={!editTitle.trim()}>Save changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {creating && (
         <div className="modal" onMouseDown={() => setCreating(false)}>
