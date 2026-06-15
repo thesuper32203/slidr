@@ -391,32 +391,6 @@ function ScriptTemplatesPanel() {
             <div className="script-list">
               {pages.map((p) => {
                 const { title, subtitle } = splitContent(p.content)
-                if (editingId === p.id) {
-                  return (
-                    <form key={p.id} className="script-add" onSubmit={saveEdit}>
-                      <label className="script-add__label">Page {p.position}</label>
-                      <input
-                        className="script-add__input"
-                        value={editTitle}
-                        autoFocus
-                        placeholder="Title (big text)…"
-                        onChange={(e) => setEditTitle(e.target.value)}
-                      />
-                      <textarea
-                        className="script-add__input"
-                        value={editSubtitle}
-                        rows={4}
-                        placeholder="Subtitle (smaller text — optional)…"
-                        onChange={(e) => setEditSubtitle(e.target.value)}
-                        style={{ marginTop: '8px' }}
-                      />
-                      <div className="modal__actions">
-                        <button type="button" className="btn btn--ghost btn--sm" onClick={() => setEditingId(null)}>Cancel</button>
-                        <button type="submit" className="btn btn--primary btn--sm" disabled={!editTitle.trim()}>Save changes</button>
-                      </div>
-                    </form>
-                  )
-                }
                 return (
                   <article key={p.id} className="script-page">
                     <div className="script-page__label">Page {p.position}</div>
@@ -432,34 +406,69 @@ function ScriptTemplatesPanel() {
                 )
               })}
             </div>
-
-            {adding && (
-              <form className="script-add" onSubmit={addPage} style={{ marginTop: '12px' }}>
-                <label className="script-add__label">Page {pages.length + 1}</label>
-                <input
-                  className="script-add__input"
-                  value={titleDraft}
-                  autoFocus
-                  placeholder="Title (big text)…"
-                  onChange={(e) => setTitleDraft(e.target.value)}
-                />
-                <textarea
-                  className="script-add__input"
-                  value={subtitleDraft}
-                  rows={4}
-                  placeholder="Subtitle (smaller text — optional)…"
-                  onChange={(e) => setSubtitleDraft(e.target.value)}
-                  style={{ marginTop: '8px' }}
-                />
-                <div className="modal__actions">
-                  <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setAdding(false); setTitleDraft(''); setSubtitleDraft('') }}>Cancel</button>
-                  <button type="submit" className="btn btn--primary btn--sm" disabled={!titleDraft.trim()}>Save page</button>
-                </div>
-              </form>
-            )}
           </div>
         )}
       </div>
+
+      {adding && (
+        <div className="modal" onMouseDown={() => { setAdding(false); setTitleDraft(''); setSubtitleDraft('') }}>
+          <div className="modal__card" onMouseDown={(e) => e.stopPropagation()}>
+            <h2 className="modal__title">Page {pages.length + 1}</h2>
+            <form onSubmit={addPage}>
+              <input
+                className="script-add__input"
+                value={titleDraft}
+                autoFocus
+                placeholder="Title (big text)…"
+                onChange={(e) => setTitleDraft(e.target.value)}
+                style={{ width: '100%' }}
+              />
+              <textarea
+                className="script-add__input"
+                value={subtitleDraft}
+                rows={4}
+                placeholder="Subtitle (smaller text — optional)…"
+                onChange={(e) => setSubtitleDraft(e.target.value)}
+                style={{ width: '100%', marginTop: '8px' }}
+              />
+              <div className="modal__actions">
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setAdding(false); setTitleDraft(''); setSubtitleDraft('') }}>Cancel</button>
+                <button type="submit" className="btn btn--primary btn--sm" disabled={!titleDraft.trim()}>Save page</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {editingId && (
+        <div className="modal" onMouseDown={() => setEditingId(null)}>
+          <div className="modal__card" onMouseDown={(e) => e.stopPropagation()}>
+            <h2 className="modal__title">Edit page</h2>
+            <form onSubmit={saveEdit}>
+              <input
+                className="script-add__input"
+                value={editTitle}
+                autoFocus
+                placeholder="Title (big text)…"
+                onChange={(e) => setEditTitle(e.target.value)}
+                style={{ width: '100%' }}
+              />
+              <textarea
+                className="script-add__input"
+                value={editSubtitle}
+                rows={4}
+                placeholder="Subtitle (smaller text — optional)…"
+                onChange={(e) => setEditSubtitle(e.target.value)}
+                style={{ width: '100%', marginTop: '8px' }}
+              />
+              <div className="modal__actions">
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => setEditingId(null)}>Cancel</button>
+                <button type="submit" className="btn btn--primary btn--sm" disabled={!editTitle.trim()}>Save changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {creating && (
         <div className="modal" onMouseDown={() => setCreating(false)}>

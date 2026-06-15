@@ -167,35 +167,6 @@ export default function ScriptCollectionDetailPage() {
           </button>
           <span className="dash-card__note">Copy this template to your collections to edit it.</span>
         </div>
-      ) : adding ? (
-        <form className="script-add" onSubmit={saveScript}>
-          <label className="script-add__label" htmlFor="script-title">Page {scripts.length + 1}</label>
-          <input
-            id="script-title"
-            className="script-add__input"
-            value={titleDraft}
-            autoFocus
-            placeholder="Title (big text)…"
-            onChange={(e) => setTitleDraft(e.target.value)}
-          />
-          <textarea
-            id="script-subtitle"
-            className="script-add__input"
-            value={subtitleDraft}
-            rows={4}
-            placeholder="Subtitle (smaller text — optional)…"
-            onChange={(e) => setSubtitleDraft(e.target.value)}
-            style={{ marginTop: '8px' }}
-          />
-          <div className="modal__actions">
-            <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setAdding(false); setTitleDraft(''); setSubtitleDraft('') }} disabled={saving}>
-              Cancel
-            </button>
-            <button type="submit" className="btn btn--primary btn--sm" disabled={saving || !titleDraft.trim()}>
-              {saving ? 'Saving…' : 'Save script'}
-            </button>
-          </div>
-        </form>
       ) : (
         <div className="script-add-bar">
           <button
@@ -206,6 +177,41 @@ export default function ScriptCollectionDetailPage() {
             + Add script
           </button>
           {atLimit && <span className="dash-card__note">Maximum of {MAX_PAGES} pages reached.</span>}
+        </div>
+      )}
+
+      {adding && (
+        <div className="modal" onMouseDown={() => { setAdding(false); setTitleDraft(''); setSubtitleDraft('') }}>
+          <div className="modal__card" onMouseDown={(e) => e.stopPropagation()}>
+            <h2 className="modal__title">Page {scripts.length + 1}</h2>
+            <form onSubmit={saveScript}>
+              <input
+                id="script-title"
+                className="script-add__input"
+                value={titleDraft}
+                autoFocus
+                placeholder="Title (big text)…"
+                onChange={(e) => setTitleDraft(e.target.value)}
+              />
+              <textarea
+                id="script-subtitle"
+                className="script-add__input"
+                value={subtitleDraft}
+                rows={4}
+                placeholder="Subtitle (smaller text — optional)…"
+                onChange={(e) => setSubtitleDraft(e.target.value)}
+                style={{ marginTop: '8px' }}
+              />
+              <div className="modal__actions">
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setAdding(false); setTitleDraft(''); setSubtitleDraft('') }} disabled={saving}>
+                  Cancel
+                </button>
+                <button type="submit" className="btn btn--primary btn--sm" disabled={saving || !titleDraft.trim()}>
+                  {saving ? 'Saving…' : 'Save script'}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
 
