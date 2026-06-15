@@ -198,36 +198,6 @@ export default function ScriptCollectionDetailPage() {
         {scripts.map((s) => {
           const [title, ...rest] = String(s.content || '').split('\n\n')
           const subtitle = rest.join('\n\n')
-          if (!isTemplate && editingId === s.id) {
-            return (
-              <form key={s.id} className="script-add" onSubmit={saveEdit}>
-                <label className="script-add__label">Page {s.position}</label>
-                <input
-                  className="script-add__input"
-                  value={editTitle}
-                  autoFocus
-                  placeholder="Title (big text)…"
-                  onChange={(e) => setEditTitle(e.target.value)}
-                />
-                <textarea
-                  className="script-add__input"
-                  value={editSubtitle}
-                  rows={4}
-                  placeholder="Subtitle (smaller text — optional)…"
-                  onChange={(e) => setEditSubtitle(e.target.value)}
-                  style={{ marginTop: '8px' }}
-                />
-                <div className="modal__actions">
-                  <button type="button" className="btn btn--ghost btn--sm" onClick={() => setEditingId(null)} disabled={savingEdit}>
-                    Cancel
-                  </button>
-                  <button type="submit" className="btn btn--primary btn--sm" disabled={savingEdit || !editTitle.trim()}>
-                    {savingEdit ? 'Saving…' : 'Save changes'}
-                  </button>
-                </div>
-              </form>
-            )
-          }
           return (
             <article key={s.id} className="script-page">
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
@@ -298,6 +268,40 @@ export default function ScriptCollectionDetailPage() {
                 </button>
                 <button type="submit" className="btn btn--primary btn--sm" disabled={saving || !titleDraft.trim()}>
                   {saving ? 'Saving…' : 'Save script'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {editingId && (
+        <div className="modal" onMouseDown={() => { if (!savingEdit) setEditingId(null) }}>
+          <div className="modal__card" onMouseDown={(e) => e.stopPropagation()}>
+            <h2 className="modal__title">Edit page</h2>
+            <form onSubmit={saveEdit}>
+              <input
+                className="script-add__input"
+                value={editTitle}
+                autoFocus
+                placeholder="Title (big text)…"
+                onChange={(e) => setEditTitle(e.target.value)}
+                style={{ width: '100%' }}
+              />
+              <textarea
+                className="script-add__input"
+                value={editSubtitle}
+                rows={4}
+                placeholder="Subtitle (smaller text — optional)…"
+                onChange={(e) => setEditSubtitle(e.target.value)}
+                style={{ width: '100%', marginTop: '8px' }}
+              />
+              <div className="modal__actions">
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => setEditingId(null)} disabled={savingEdit}>
+                  Cancel
+                </button>
+                <button type="submit" className="btn btn--primary btn--sm" disabled={savingEdit || !editTitle.trim()}>
+                  {savingEdit ? 'Saving…' : 'Save changes'}
                 </button>
               </div>
             </form>
