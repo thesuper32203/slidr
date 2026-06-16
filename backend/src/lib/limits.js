@@ -31,6 +31,21 @@ export async function getLimitsForUser(userId) {
   return FREE_LIMITS
 }
 
+// True when the user has an active/trialing subscription on a known paid plan
+// (currently just Pro). Used to gate paid-only features like TikTok connect.
+export async function isPaidUser(userId) {
+  try {
+    const { rows } = await pool.query(
+      `select plan, status from public.subscriptions where user_id = $1`,
+      [userId]
+    )
+    const sub = rows[0]
+    return !!(sub && isActiveStatus(sub.status) && PLANS[sub.plan])
+  } catch {
+    return false
+  }
+}
+
 // Count a user's slideshow renders in the current calendar month. One row in
 // public.slideshows == one create_slideshow/render call, so this is the monthly
 // render usage. Used to gate against limits.rendersPerMonth.

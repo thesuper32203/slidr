@@ -63,10 +63,16 @@ export default function SettingsPage() {
   useEffect(() => {
     fetchTiktokStatus()
     fetchBilling()
-    if (searchParams.get('tiktok') === 'connected' || searchParams.get('billing')) {
+    if (searchParams.get('tiktok') === 'upgrade') {
+      setShowUpgrade(true)
+    }
+    if (searchParams.get('tiktok') || searchParams.get('billing')) {
       setSearchParams({}, { replace: true })
     }
   }, [])
+
+  const isPro = Boolean(billing && billing.plan !== 'free'
+    && (billing.status === 'active' || billing.status === 'trialing'))
 
   async function handleSignOut() {
     await signOut()
@@ -111,7 +117,12 @@ export default function SettingsPage() {
         <div className="dash-card__head">
           <h2>Connections</h2>
         </div>
-        <TikTokConnectCard connection={tiktokStatus} onDisconnect={() => fetchTiktokStatus({ force: true })} />
+        <TikTokConnectCard
+          connection={tiktokStatus}
+          isPro={isPro}
+          onUpgrade={() => setShowUpgrade(true)}
+          onDisconnect={() => fetchTiktokStatus({ force: true })}
+        />
       </section>
 
       <section className="dash-card">

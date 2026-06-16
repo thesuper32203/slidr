@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-16 — Gate TikTok connect behind Pro plan
+- Files changed: backend/src/lib/limits.js, backend/src/routes/tiktok.js, frontend/src/components/dashboard/TikTokConnectCard.jsx, frontend/src/pages/dashboard/SettingsPage.jsx
+- TikTok connect is now Pro-only. Defense in depth, two layers:
+  - Backend: added `isPaidUser(userId)` to limits.js (active/trialing sub on a known PLANS key). `/api/tiktok/connect` redirects non-Pro users to `/dashboard/settings?tiktok=upgrade` before starting OAuth — can't be bypassed by hitting the URL directly.
+  - Frontend: TikTokConnectCard takes `isPro` + `onUpgrade`. Free users see "Upgrade to Pro" (opens UpgradeModal) instead of "Connect TikTok", with copy explaining it's a Pro feature. SettingsPage computes `isPro` from billing status and auto-opens the upgrade modal when it sees `?tiktok=upgrade`.
+
 ## 2026-06-16 — Single "Pro" paid plan (collapse 3 tiers → 1)
 - Files changed: backend/src/lib/plans.js, api/mcp.js, frontend/src/components/Pricing.jsx, frontend/src/components/dashboard/UpgradeModal.jsx, .env.local
 - Replaced Starter/Growth/Scale with ONE paid plan **Pro** ($9.99/mo, unlimited usage). World is now Free + Pro. Free tier limits (limits.js FREE_LIMITS) untouched.
