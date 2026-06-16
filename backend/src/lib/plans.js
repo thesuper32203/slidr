@@ -1,12 +1,12 @@
 // Single source of truth mapping paid plans to their Stripe price + usage caps.
 // Plan keys match the marketing pricing page tiers (Starter/Growth/Scale).
 // Growth and Scale are effectively unlimited per the pricing copy.
-const UNLIMITED = { albums: Infinity, imagesPerAlbum: Infinity, scriptCollections: Infinity, slideshows: Infinity }
+const UNLIMITED = { albums: Infinity, imagesPerAlbum: Infinity, scriptCollections: Infinity, rendersPerMonth: Infinity }
 
 export const PLANS = {
   starter: {
     priceId: process.env.STRIPE_PRICE_STARTER,
-    limits: { albums: 30, imagesPerAlbum: 20, scriptCollections: 30, slideshows: 30 },
+    limits: { albums: 30, imagesPerAlbum: 20, scriptCollections: 30, rendersPerMonth: 30 },
   },
   growth: {
     priceId: process.env.STRIPE_PRICE_GROWTH,

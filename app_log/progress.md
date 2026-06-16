@@ -1,5 +1,11 @@
 # Progress Log
 
+## 2026-06-16 — Free-user quotas + paid-only MCP
+- Files changed: backend/src/lib/limits.js, backend/src/lib/plans.js, backend/src/routes/slideshows.js, api/mcp.js, frontend/src/lib/limits.js, frontend/src/components/Pricing.jsx
+- Free tier tightened: albums 5→2 (lifetime). Slideshow renders, previously UNCAPPED (GAP A), now gated at rendersPerMonth (free=4) — monthly metering via count of public.slideshows rows in the current calendar month (no new table needed; one create_slideshow = one row = one render). Added `monthlyRenderCount(userId)` to limits.js; gate added before render work in slideshows.js POST. Replaced unused lifetime `slideshows` limit key with `rendersPerMonth` across FREE_LIMITS + PLANS (starter=30/mo, growth/scale=unlimited). billing.js serializes new key to frontend automatically.
+- MCP made paid-only (closes GAP B/C without metering the scraper): api/mcp.js handler now checks `hasActivePaidPlan(userId)` (active/trialing sub on starter|growth|scale) right after token auth and returns 402 for free users — so no MCP tool needs its own quota check, and free users can't reach the Pinterest scraper at all. Decision: any paid plan unlocks MCP (incl. Starter); added "MCP support" to Starter pricing copy to match.
+- Open item (deferred, user choice): api/v1 REST API + api/api-keys still have NO plan check — anyone with a key can hit them, despite "API access" being marketed as Scale-only. Left untouched this pass.
+
 ## 2026-06-16 — Preload album pictures on Collections page (light)
 - Files changed: frontend/src/pages/dashboard/AlbumDetailPage.jsx, frontend/src/pages/dashboard/CollectionsPage.jsx
 - Added a shared `albumDetailCache` Map + `prefetchAlbumDetail()` in AlbumDetailPage. CollectionsPage now warms every album's detail (image-list JSON + first image preloaded via `new Image()`) with bounded concurrency (3 workers) once the album list loads. AlbumDetailPage seeds its state from the cache for instant paint, then revalidates in the background (stale-while-revalidate). Cache kept consistent on rename/upload/image-delete/album-delete. "Light" scope: only the first ~2 rows (WARM_COUNT=10) of each album are byte-preloaded so the above-the-fold view opens instantly; remaining thumbs lazy-load when the album is actually opened.

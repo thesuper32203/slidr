@@ -1,13 +1,16 @@
 import { pool } from './db.js'
 import { PLANS, isActiveStatus } from './plans.js'
 
-// Lifetime caps for free users. Free accounts (no active paid subscription)
-// get these; paid tiers get PLANS[plan].limits via getLimitsForUser.
+// Caps for free users. albums/imagesPerAlbum/scriptCollections are lifetime
+// (storage cost); rendersPerMonth is a per-calendar-month cap on slideshow
+// renders (Cloud Run cost), the one consumable that must renew each month.
+// Free accounts (no active paid subscription) get these; paid tiers get
+// PLANS[plan].limits via getLimitsForUser.
 const FREE_LIMITS = {
-  albums: 5,
+  albums: 2,
   imagesPerAlbum: 10,
   scriptCollections: 3,
-  slideshows: 7,
+  rendersPerMonth: 4,
 }
 
 // Resolve the usage caps for a user based on their subscription. No row, an
@@ -26,6 +29,18 @@ export async function getLimitsForUser(userId) {
     // On any lookup failure, fail safe to free limits.
   }
   return FREE_LIMITS
+}
+
+// Count a user's slideshow renders in the current calendar month. One row in
+// public.slideshows == one create_slideshow/render call, so this is the monthly
+// render usage. Used to gate against limits.rendersPerMonth.
+export async function monthlyRenderCount(userId) {
+  const { rows } = await pool.query(
+    `select count(*)::int as count from public.slideshows
+       where user_id = $1 and created_at >= date_trunc('month', now())`,
+    [userId]
+  )
+  return rows[0].count
 }
 
 // 403 payload the frontend recognizes (code: 'LIMIT_REACHED') to show the

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { Router } from 'express'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
+import { getLimitsForUser, monthlyRenderCount, limitResponse } from '../lib/limits.js'
 import { bucket, signView, signViewBatch, storageReady } from '../lib/storage.js'
 
 export const slideshowsRouter = Router()
@@ -30,6 +31,16 @@ slideshowsRouter.post('/', async (req, res, next) => {
     const pictureIds = Array.isArray(req.body?.pictureIds) ? req.body.pictureIds : []
     if (pictureIds.length === 0) {
       return res.status(400).json({ error: 'pictureIds are required' })
+    }
+
+    // Monthly render cap (Cloud Run cost gate). Skip when unlimited (paid).
+    const limits = await getLimitsForUser(req.user.id)
+    if (limits.rendersPerMonth != null && limits.rendersPerMonth !== Infinity) {
+      const used = await monthlyRenderCount(req.user.id)
+      if (used >= limits.rendersPerMonth) {
+        return limitResponse(res, 'rendersPerMonth', limits.rendersPerMonth,
+          `You've used all ${limits.rendersPerMonth} slideshow renders for this month. Upgrade your plan for more.`)
+      }
     }
 
     // Script is optional: when omitted, each picture becomes a caption-free slide.
