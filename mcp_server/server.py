@@ -189,15 +189,22 @@ def render(
     max_top = round(h * 0.80) - block_h
     if max_top < min_top:
         max_top = min_top
+    center_top = round((h - block_h) / 2)
     if body.slide_index == 0:
         # First slide: always vertically centered (left-middle), left align is
         # the default for every slide via margin_x.
-        top_y = max(min_top, min(max_top, round((h - block_h) / 2)))
+        top_y = max(min_top, min(max_top, center_top))
     elif body.slide_index is None:
         # Legacy path anchors high.
         top_y = round(h * 0.22)
     else:
-        top_y = random.randint(min_top, max_top)
+        # Random, but kept near the center so captions never sit too high or low.
+        jitter = round(h * 0.10)
+        lo = max(min_top, center_top - jitter)
+        hi = min(max_top, center_top + jitter)
+        if hi < lo:
+            lo, hi = min(lo, hi), max(lo, hi)
+        top_y = random.randint(lo, hi)
 
     y = top_y
     for ln in title_lines:
