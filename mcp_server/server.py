@@ -189,9 +189,13 @@ def render(
     max_top = round(h * 0.80) - block_h
     if max_top < min_top:
         max_top = min_top
-    if body.slide_index is None or body.slide_index == 0:
-        # Legacy path and the first slide both anchor high.
-        top_y = min_top if body.slide_index is not None else round(h * 0.22)
+    if body.slide_index == 0:
+        # First slide: always vertically centered (left-middle), left align is
+        # the default for every slide via margin_x.
+        top_y = max(min_top, min(max_top, round((h - block_h) / 2)))
+    elif body.slide_index is None:
+        # Legacy path anchors high.
+        top_y = round(h * 0.22)
     else:
         top_y = random.randint(min_top, max_top)
 
