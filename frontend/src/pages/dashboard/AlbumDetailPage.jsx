@@ -12,15 +12,20 @@ const MAX_BYTES = 4 * 1024 * 1024
 // warmed by CollectionsPage so opening an album paints instantly.
 export const albumDetailCache = new Map()
 
+// Number of images byte-preloaded per album (~first 2 rows of the grid).
+const WARM_COUNT = 10
+
 export function prefetchAlbumDetail(albumId) {
   if (albumDetailCache.has(albumId)) return Promise.resolve(albumDetailCache.get(albumId))
   return api.get(`/albums/${albumId}`)
     .then((data) => {
       const entry = { album: data.album, images: data.images || [] }
       albumDetailCache.set(albumId, entry)
-      // Light warm: preload only the first image so the grid's first paint is instant.
-      const first = entry.images[0]
-      if (first?.url) { const img = new Image(); img.src = first.url }
+      // Light warm: preload only the first ~2 rows (grid is ~5 cols) so the
+      // above-the-fold view is instant; the rest lazy-load when the album opens.
+      for (const img of entry.images.slice(0, WARM_COUNT)) {
+        if (img?.url) { const el = new Image(); el.src = img.url }
+      }
       return entry
     })
     .catch(() => null)
