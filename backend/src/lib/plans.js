@@ -1,19 +1,10 @@
-// Single source of truth mapping paid plans to their Stripe price + usage caps.
-// Plan keys match the marketing pricing page tiers (Starter/Growth/Scale).
-// Growth and Scale are effectively unlimited per the pricing copy.
+// Single source of truth mapping the paid plan to its Stripe price + usage caps.
+// One paid plan: Pro, unlimited usage. Free accounts get FREE_LIMITS (limits.js).
 const UNLIMITED = { albums: Infinity, imagesPerAlbum: Infinity, scriptCollections: Infinity, rendersPerMonth: Infinity }
 
 export const PLANS = {
-  starter: {
-    priceId: process.env.STRIPE_PRICE_STARTER,
-    limits: { albums: 30, imagesPerAlbum: 20, scriptCollections: 30, rendersPerMonth: 30 },
-  },
-  growth: {
-    priceId: process.env.STRIPE_PRICE_GROWTH,
-    limits: UNLIMITED,
-  },
-  scale: {
-    priceId: process.env.STRIPE_PRICE_SCALE,
+  pro: {
+    priceId: process.env.STRIPE_PRICE_PRO,
     limits: UNLIMITED,
   },
 }

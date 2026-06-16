@@ -1,5 +1,14 @@
 # Progress Log
 
+## 2026-06-16 — Single "Pro" paid plan (collapse 3 tiers → 1)
+- Files changed: backend/src/lib/plans.js, api/mcp.js, frontend/src/components/Pricing.jsx, frontend/src/components/dashboard/UpgradeModal.jsx, .env.local
+- Replaced Starter/Growth/Scale with ONE paid plan **Pro** ($9.99/mo, unlimited usage). World is now Free + Pro. Free tier limits (limits.js FREE_LIMITS) untouched.
+- plans.js: `PLANS = { pro: { priceId: STRIPE_PRICE_PRO, limits: UNLIMITED } }`. `planForPriceId` / `getLimitsForUser` / `billing.js` checkout need no change — they iterate PLANS, so any non-active-pro sub falls back to Free automatically.
+- api/mcp.js: `PAID_PLANS = new Set(['pro'])`.
+- Stripe: created live test price `price_1Tj6PyRWAbS72VbpWbPRqO4Y` (product "Slidr Pro", $9.99/mo) via Stripe MCP. Set `STRIPE_PRICE_PRO` in .env.local (replaced STARTER/GROWTH/SCALE). **TODO: set STRIPE_PRICE_PRO in Railway dashboard before prod deploy; remove old price env vars there.**
+- Pricing.jsx now shows Free + Pro cards; UpgradeModal shows single Pro option (`startCheckout('pro')`).
+- No DB migration: no live subscribers (only sandbox test sub).
+
 ## 2026-06-16 — Free-user quotas + paid-only MCP
 - Files changed: backend/src/lib/limits.js, backend/src/lib/plans.js, backend/src/routes/slideshows.js, api/mcp.js, frontend/src/lib/limits.js, frontend/src/components/Pricing.jsx
 - Free tier tightened: albums 5→2 (lifetime). Slideshow renders, previously UNCAPPED (GAP A), now gated at rendersPerMonth (free=4) — monthly metering via count of public.slideshows rows in the current calendar month (no new table needed; one create_slideshow = one row = one render). Added `monthlyRenderCount(userId)` to limits.js; gate added before render work in slideshows.js POST. Replaced unused lifetime `slideshows` limit key with `rendersPerMonth` across FREE_LIMITS + PLANS (starter=30/mo, growth/scale=unlimited). billing.js serializes new key to frontend automatically.
