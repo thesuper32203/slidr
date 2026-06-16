@@ -1276,6 +1276,11 @@ img, svg { display: block; }
   font-size: 19px;
   font-weight: 600;
 }
+.dash-card__sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
 .dash-card__note {
   color: var(--muted);
   font-size: 15px;
@@ -1825,6 +1830,7 @@ img, svg { display: block; }
 }
 .endpoint__method--get { color: #4ea1ff; border: 1px solid rgba(78,161,255,0.35); }
 .endpoint__method--post { color: var(--accent); border: 1px solid var(--accent-line); }
+.endpoint__method--mcp { color: #a78bfa; border: 1px solid rgba(167,139,250,0.35); }
 .endpoint__path {
   font-family: var(--font-mono);
   color: var(--text);
