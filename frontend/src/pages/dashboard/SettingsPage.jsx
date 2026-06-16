@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react'
 import { signOut } from '../../lib/auth-client'
 import PlanBadge from '../../components/dashboard/PlanBadge'
 import TikTokConnectCard from '../../components/dashboard/TikTokConnectCard'
-import ApiKeysCard from '../../components/dashboard/ApiKeysCard'
 import UpgradeModal from '../../components/dashboard/UpgradeModal'
 
 let tiktokStatusCache = null
@@ -114,8 +113,6 @@ export default function SettingsPage() {
         </div>
         <TikTokConnectCard connection={tiktokStatus} onDisconnect={() => fetchTiktokStatus({ force: true })} />
       </section>
-
-      <ApiKeysCard />
 
       <section className="dash-card">
         <div className="dash-card__head">

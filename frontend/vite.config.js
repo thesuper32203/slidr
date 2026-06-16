@@ -7,7 +7,7 @@ import react from '@vitejs/plugin-react'
 // (npm run dev) keeps proxying so the frontend can use the deployed API.
 const underVercelDev = !!process.env.VERCEL
 
-// Auth/issuer + Vercel-only routes (/api/auth, /api/api-keys, /api/mcp, …) go to
+// Auth/issuer + Vercel-only routes (/api/auth, /api/mcp, /api/oauth-*, …) go to
 // VITE_API_TARGET; default is prod. For full local dev this points at the local
 // `vercel dev` (http://localhost:3001). A local http target keeps the original
 // Host so Better Auth builds localhost URLs / validates the session cookie.
@@ -32,7 +32,7 @@ function buildProxy() {
       proxy[route] = { target: backendTarget, changeOrigin: false, secure: false }
     }
   }
-  // Catch-all for everything else under /api (auth, api-keys, mcp, oauth, v1).
+  // Catch-all for everything else under /api (auth, mcp, oauth).
   proxy['/api'] = { target: apiTarget, changeOrigin: !apiIsLocal, secure: !apiIsLocal }
   // OAuth discovery for MCP clients. Prod serves these via vercel.json rewrites;
   // locally they must reach `vercel dev` too, otherwise the SPA fallback returns
