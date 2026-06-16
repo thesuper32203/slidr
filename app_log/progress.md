@@ -1,5 +1,9 @@
 # Progress Log
 
+## 2026-06-16 — Preload album pictures on Collections page (light)
+- Files changed: frontend/src/pages/dashboard/AlbumDetailPage.jsx, frontend/src/pages/dashboard/CollectionsPage.jsx
+- Added a shared `albumDetailCache` Map + `prefetchAlbumDetail()` in AlbumDetailPage. CollectionsPage now warms every album's detail (image-list JSON + first image preloaded via `new Image()`) with bounded concurrency (3 workers) once the album list loads. AlbumDetailPage seeds its state from the cache for instant paint, then revalidates in the background (stale-while-revalidate). Cache kept consistent on rename/upload/image-delete/album-delete. "Light" scope: only the first ~2 rows (WARM_COUNT=10) of each album are byte-preloaded so the above-the-fold view opens instantly; remaining thumbs lazy-load when the album is actually opened.
+
 ## 2026-06-16 — TikTok growth KPIs on dashboard
 - Files changed: backend/src/routes/tiktok.js, frontend/src/pages/dashboard/DashboardPage.jsx, frontend/styles.css
 - Added GET /api/tiktok/kpis endpoint: fetches last 20 videos via TikTok video list API, aggregates total views, avg views/post, total shares, and engagement rate ((likes+comments+shares)/views %)

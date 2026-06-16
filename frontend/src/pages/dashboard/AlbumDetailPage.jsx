@@ -8,13 +8,37 @@ import { useLimits } from '../../lib/limits'
 const ACCEPT = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_BYTES = 4 * 1024 * 1024
 
+// Shared cache of album detail payloads ({ album, images }) keyed by album id,
+// warmed by CollectionsPage so opening an album paints instantly.
+export const albumDetailCache = new Map()
+
+// Number of images byte-preloaded per album (~first 2 rows of the grid).
+const WARM_COUNT = 10
+
+export function prefetchAlbumDetail(albumId) {
+  if (albumDetailCache.has(albumId)) return Promise.resolve(albumDetailCache.get(albumId))
+  return api.get(`/albums/${albumId}`)
+    .then((data) => {
+      const entry = { album: data.album, images: data.images || [] }
+      albumDetailCache.set(albumId, entry)
+      // Light warm: preload only the first ~2 rows (grid is ~5 cols) so the
+      // above-the-fold view is instant; the rest lazy-load when the album opens.
+      for (const img of entry.images.slice(0, WARM_COUNT)) {
+        if (img?.url) { const el = new Image(); el.src = img.url }
+      }
+      return entry
+    })
+    .catch(() => null)
+}
+
 export default function AlbumDetailPage() {
   const { albumId } = useParams()
   const navigate = useNavigate()
 
-  const [album, setAlbum] = useState(null)
-  const [images, setImages] = useState([])
-  const [loading, setLoading] = useState(true)
+  const cached = albumDetailCache.get(albumId)
+  const [album, setAlbum] = useState(cached?.album || null)
+  const [images, setImages] = useState(cached?.images || [])
+  const [loading, setLoading] = useState(!cached)
   const [error, setError] = useState('')
 
   const [editing, setEditing] = useState(false)
@@ -43,11 +67,13 @@ export default function AlbumDetailPage() {
     let active = true
     api.get(`/albums/${albumId}`)
       .then((data) => {
+        const entry = { album: data.album, images: data.images || [] }
+        albumDetailCache.set(albumId, entry)
         if (!active) return
-        setAlbum(data.album)
-        setImages(data.images || [])
+        setAlbum(entry.album)
+        setImages(entry.images)
       })
-      .catch((e) => { if (active) setError(e.message) })
+      .catch((e) => { if (active && !albumDetailCache.has(albumId)) setError(e.message) })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [albumId])
@@ -58,6 +84,7 @@ export default function AlbumDetailPage() {
     try {
       const { album: updated } = await api.patch(`/albums/${albumId}`, { name })
       setAlbum(updated)
+      albumDetailCache.set(albumId, { album: updated, images })
       setEditing(false)
     } catch (e) {
       setNotice(e.message)
@@ -67,6 +94,7 @@ export default function AlbumDetailPage() {
   async function handleDelete() {
     try {
       await api.del(`/albums/${albumId}`)
+      albumDetailCache.delete(albumId)
       navigate('/dashboard/collections')
     } catch (e) {
       setNotice(e.message)
@@ -101,7 +129,11 @@ export default function AlbumDetailPage() {
       }
       done += 1
     }
-    setImages((prev) => [...prev, ...added])
+    setImages((prev) => {
+      const next = [...prev, ...added]
+      if (album) albumDetailCache.set(albumId, { album, images: next })
+      return next
+    })
     setUploading(null)
     if (!hitLimit && rejected) setNotice(`${rejected} file(s) skipped — only JPG, PNG, WEBP under 4 MB.`)
   }
@@ -109,7 +141,11 @@ export default function AlbumDetailPage() {
   async function deleteImage(img) {
     try {
       await api.del(`/images/${img.id}`)
-      setImages((prev) => prev.filter((i) => i.id !== img.id))
+      setImages((prev) => {
+        const next = prev.filter((i) => i.id !== img.id)
+        if (album) albumDetailCache.set(albumId, { album, images: next })
+        return next
+      })
       setConfirmImg(null)
     } catch (e) {
       setNotice(e.message)
