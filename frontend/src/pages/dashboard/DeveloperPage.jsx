@@ -1,9 +1,3 @@
-const ENDPOINTS = [
-  { method: 'GET', path: '/api/v1/me', desc: 'Verify your API key; returns your account.' },
-  { method: 'GET', path: '/api/v1/albums', desc: 'List your albums.' },
-  { method: 'POST', path: '/api/v1/albums', desc: 'Create an album (body: name, search_query).' },
-]
-
 const MCP_TOOLS = [
   { name: 'verify_connection', params: '', desc: 'Verify credentials are working. Returns the authenticated account.' },
   { name: 'list_albums', params: '', desc: 'List all albums with picture counts and ids.' },
@@ -28,21 +22,6 @@ export default function DeveloperPage() {
           <p>The slidr API your MCP server calls. Authenticate with a key using <code>Authorization: Bearer sk_…</code></p>
         </div>
       </header>
-
-      <section className="dash-card">
-        <div className="dash-card__head">
-          <h2>REST Endpoints</h2>
-        </div>
-        <ul className="endpoint-list">
-          {ENDPOINTS.map((e) => (
-            <li key={e.method + e.path} className="endpoint">
-              <span className={`endpoint__method endpoint__method--${e.method.toLowerCase()}`}>{e.method}</span>
-              <code className="endpoint__path">{e.path}</code>
-              <span className="endpoint__desc">{e.desc}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <section className="dash-card">
         <div className="dash-card__head">
