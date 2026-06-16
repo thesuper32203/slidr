@@ -1,9 +1,13 @@
 import { useState } from 'react'
 
 const PLAN_OPTIONS = [
-  { key: 'starter', name: 'Starter', price: '$9', desc: '30 slideshows / month, 5 collections' },
-  { key: 'growth', name: 'Growth', price: '$20', desc: 'Unlimited slideshows & collections', featured: true },
-  { key: 'scale', name: 'Scale', price: '$69', desc: 'Team seats, API access, priority queue' },
+  {
+    key: 'pro',
+    name: 'Pro',
+    price: '$9.99',
+    desc: 'Unlimited collections & renders, auto-upload to TikTok, MCP access',
+    featured: true,
+  },
 ]
 
 export default function UpgradeModal({ onClose }) {

@@ -51,7 +51,7 @@ async function userIdFromToken(req) {
 // subscription on a known paid plan — mirrors getLimitsForUser in the backend's
 // limits.js (this Vercel function can't import that Railway module). Fails
 // closed (denies) on any lookup error, since this guards a paywall.
-const PAID_PLANS = new Set(['starter', 'growth', 'scale'])
+const PAID_PLANS = new Set(['pro'])
 async function hasActivePaidPlan(userId) {
   try {
     const { rows } = await pool.query(
