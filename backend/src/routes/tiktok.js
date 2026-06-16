@@ -4,6 +4,7 @@ import sharp from 'sharp'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
 import { signView, uploadTikTokImage, deleteTikTokImages } from '../lib/storage.js'
+import { isPaidUser } from '../lib/limits.js'
 import { logInfo, logError } from '../lib/logger.js'
 
 const PUBLIC_BASE_URL = process.env.TIKTOK_MEDIA_BASE_URL || 'https://slidr-production.up.railway.app'
@@ -31,6 +32,11 @@ tiktokRouter.get('/connect', async (req, res, next) => {
   try {
     const user = await getSessionUser(req)
     if (!user) return res.redirect('/login')
+
+    // TikTok connect/auto-posting is a Pro feature — send free users to upgrade.
+    if (!(await isPaidUser(user.id))) {
+      return res.redirect('/dashboard/settings?tiktok=upgrade')
+    }
 
     const state = randomBytes(24).toString('hex')
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000)

@@ -1,4 +1,4 @@
-export default function TikTokConnectCard({ connection, onDisconnect }) {
+export default function TikTokConnectCard({ connection, onDisconnect, isPro, onUpgrade }) {
   const connected = Boolean(connection?.connected)
 
   async function handleDisconnect() {
@@ -19,14 +19,18 @@ export default function TikTokConnectCard({ connection, onDisconnect }) {
           <p>
             {connected
               ? `Connected as @${connection.username}`
-              : 'Connect your TikTok account to automate slideshow posting.'}
+              : isPro
+                ? 'Connect your TikTok account to automate slideshow posting.'
+                : 'Auto-posting to TikTok is a Pro feature. Upgrade to connect your account.'}
           </p>
         </div>
       </div>
       {connected ? (
         <button className="btn btn--ghost btn--sm" onClick={handleDisconnect}>Disconnect</button>
-      ) : (
+      ) : isPro ? (
         <a className="btn btn--primary btn--sm" href="/api/tiktok/connect">Connect TikTok</a>
+      ) : (
+        <button className="btn btn--primary btn--sm" onClick={onUpgrade}>Upgrade to Pro</button>
       )}
     </div>
   )
