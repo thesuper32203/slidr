@@ -5,12 +5,25 @@ import EmptyState from '../../components/dashboard/EmptyState'
 import CreateAlbumModal from '../../components/dashboard/CreateAlbumModal'
 import UpgradeModal from '../../components/dashboard/UpgradeModal'
 import { useLimits } from '../../lib/limits'
+import { prefetchAlbumDetail } from './AlbumDetailPage'
 
 let albumsCache = null
 
 export function prefetchAlbums() {
   if (albumsCache !== null) return
   api.get('/albums').then((data) => { albumsCache = data.albums || [] }).catch(() => {})
+}
+
+// Warm each album's detail (image list + first image) with bounded concurrency
+// so opening an album from the grid is instant.
+function prefetchAllDetails(albums) {
+  const ids = albums.map((a) => a.id)
+  let i = 0
+  const worker = () => {
+    if (i >= ids.length) return Promise.resolve()
+    return prefetchAlbumDetail(ids[i++]).then(worker)
+  }
+  for (let n = 0; n < 3; n++) worker()
 }
 
 export default function CollectionsPage() {
@@ -42,6 +55,7 @@ export default function CollectionsPage() {
           albumsCache = fresh
           setAlbums(fresh)
         }
+        prefetchAllDetails(fresh)
       })
       .catch((e) => { if (active && albumsCache === null) setError(e.message) })
       .finally(() => { if (active) setLoading(false) })
