@@ -2340,6 +2340,12 @@ a.banner { display: block; text-decoration: none; color: inherit; cursor: pointe
   color: var(--faint);
   margin: 40px 0 16px;
 }
+.ov-kpi-note {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+  text-transform: none;
+}
 
 .ov-actions {
   display: grid;

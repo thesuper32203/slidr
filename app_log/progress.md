@@ -1,5 +1,10 @@
 # Progress Log
 
+## 2026-06-16 — TikTok growth KPIs on dashboard
+- Files changed: backend/src/routes/tiktok.js, frontend/src/pages/dashboard/DashboardPage.jsx, frontend/styles.css
+- Added GET /api/tiktok/kpis endpoint: fetches last 20 videos via TikTok video list API, aggregates total views, avg views/post, total shares, and engagement rate ((likes+comments+shares)/views %)
+- Dashboard fetches /api/tiktok/stats and /api/tiktok/kpis in parallel; shows a second "Performance" row with the 4 KPIs when connected and videos exist
+
 ## 2026-06-16 — TikTok media cleanup after publish
 - Files changed: backend/src/lib/storage.js, backend/src/routes/tiktok.js
 - Added `deleteTikTokImages` to storage.js; called fire-and-forget after `pollPublishStatus` in the publish endpoint so tiktok-media bucket files are removed after each publish (success or failure)

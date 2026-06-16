@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useSession } from '../../lib/auth-client'
 
 let dashboardStatsCache = null
+let dashboardKpisCache = null
 
 function formatNum(n) {
   if (n == null) return '—'
@@ -41,6 +42,7 @@ const ACTIONS = [
 export default function DashboardPage() {
   const { data: session } = useSession()
   const [stats, setStats] = useState(dashboardStatsCache)
+  const [kpis, setKpis] = useState(dashboardKpisCache)
   const [loading, setLoading] = useState(!dashboardStatsCache)
   const [error, setError] = useState(null)
 
@@ -48,12 +50,16 @@ export default function DashboardPage() {
     if (dashboardStatsCache) return
     let active = true
     setLoading(true)
-    fetch('/api/tiktok/stats')
-      .then(r => r.json())
-      .then(data => {
+    Promise.all([
+      fetch('/api/tiktok/stats').then(r => r.json()),
+      fetch('/api/tiktok/kpis').then(r => r.json()),
+    ])
+      .then(([statsData, kpisData]) => {
         if (!active) return
-        dashboardStatsCache = data
-        setStats(data)
+        dashboardStatsCache = statsData
+        dashboardKpisCache = kpisData
+        setStats(statsData)
+        setKpis(kpisData)
       })
       .catch(() => { if (active) setError('Failed to load stats.') })
       .finally(() => { if (active) setLoading(false) })
@@ -94,19 +100,44 @@ export default function DashboardPage() {
             <Link className="btn btn--primary btn--sm" to="/dashboard/settings">Connect in Settings</Link>
           </div>
         ) : (
-          <div className="ov-stats">
-            {[
-              { label: 'Followers', value: stats.follower_count },
-              { label: 'Following', value: stats.following_count },
-              { label: 'Videos', value: stats.video_count },
-              { label: 'Likes', value: stats.likes_count },
-            ].map(({ label, value }) => (
-              <div key={label} className="ov-stat">
-                <span className="ov-stat__value">{formatNum(value)}</span>
-                <span className="ov-stat__label">{label}</span>
-              </div>
-            ))}
-          </div>
+          <>
+            <div className="ov-stats">
+              {[
+                { label: 'Followers', value: stats.follower_count },
+                { label: 'Following', value: stats.following_count },
+                { label: 'Videos', value: stats.video_count },
+                { label: 'Likes', value: stats.likes_count },
+              ].map(({ label, value }) => (
+                <div key={label} className="ov-stat">
+                  <span className="ov-stat__value">{formatNum(value)}</span>
+                  <span className="ov-stat__label">{label}</span>
+                </div>
+              ))}
+            </div>
+
+            {kpis?.connected && !kpis?.no_videos && (
+              <>
+                <p className="ov-section-label" style={{ marginTop: '1.5rem' }}>
+                  Performance <span className="ov-kpi-note">(last {kpis.video_sample} posts)</span>
+                </p>
+                <div className="ov-stats">
+                  {[
+                    { label: 'Total Views', value: kpis.total_views },
+                    { label: 'Avg Views / Post', value: kpis.avg_views },
+                    { label: 'Total Shares', value: kpis.total_shares },
+                    { label: 'Engagement Rate', value: kpis.engagement_rate, suffix: '%' },
+                  ].map(({ label, value, suffix }) => (
+                    <div key={label} className="ov-stat">
+                      <span className="ov-stat__value">
+                        {suffix ? (value ?? '—') + suffix : formatNum(value)}
+                      </span>
+                      <span className="ov-stat__label">{label}</span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </>
         )
       )}
     </div>

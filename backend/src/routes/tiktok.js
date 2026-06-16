@@ -379,6 +379,60 @@ tiktokRouter.post('/publish', async (req, res, next) => {
   } catch (e) { next(e) }
 })
 
+// GET /api/tiktok/kpis — aggregate growth metrics from recent videos
+tiktokRouter.get('/kpis', async (req, res, next) => {
+  try {
+    const user = await getSessionUser(req)
+    if (!user) return res.status(401).json({ error: 'Unauthorized' })
+
+    const { rows } = await pool.query(
+      `select user_id, access_token, refresh_token, access_token_expires_at
+       from public.tiktok_connections where user_id = $1`,
+      [user.id]
+    )
+    if (!rows.length) return res.json({ connected: false })
+
+    let conn = rows[0]
+    let token = conn.access_token
+    if (conn.access_token_expires_at && new Date(conn.access_token_expires_at) <= new Date()) {
+      token = await refreshAccessToken(conn)
+    }
+
+    const listRes = await fetch(
+      'https://open.tiktokapis.com/v2/video/list/?fields=id,view_count,like_count,comment_count,share_count',
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8' },
+        body: JSON.stringify({ max_count: 20 }),
+      }
+    )
+    const listData = await listRes.json()
+    const videos = listData?.data?.videos ?? []
+
+    if (!videos.length) return res.json({ connected: true, no_videos: true })
+
+    const totalViews = videos.reduce((s, v) => s + (v.view_count ?? 0), 0)
+    const totalLikes = videos.reduce((s, v) => s + (v.like_count ?? 0), 0)
+    const totalComments = videos.reduce((s, v) => s + (v.comment_count ?? 0), 0)
+    const totalShares = videos.reduce((s, v) => s + (v.share_count ?? 0), 0)
+    const avgViews = Math.round(totalViews / videos.length)
+    const engagementRate = totalViews > 0
+      ? +((totalLikes + totalComments + totalShares) / totalViews * 100).toFixed(2)
+      : 0
+
+    res.json({
+      connected: true,
+      video_sample: videos.length,
+      total_views: totalViews,
+      avg_views: avgViews,
+      total_likes: totalLikes,
+      total_comments: totalComments,
+      total_shares: totalShares,
+      engagement_rate: engagementRate,
+    })
+  } catch (e) { next(e) }
+})
+
 // GET /api/tiktok/status
 tiktokRouter.get('/status', async (req, res, next) => {
   try {
