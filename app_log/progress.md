@@ -1,5 +1,9 @@
 # Progress Log
 
+## 2026-06-16 — Developer page: add MCP tools section
+- Files changed: frontend/src/pages/dashboard/DeveloperPage.jsx, frontend/styles.css
+- Added MCP Tools section listing all 11 tool definitions from /api/mcp with name, params, and description. Added purple badge style for MCP method labels (.endpoint__method--mcp) and .dash-card__sub for the section subtitle.
+
 ## 2026-06-15 — Create Slideshow: allow skipping the script
 - Files changed: backend/src/routes/slideshows.js, frontend/src/pages/dashboard/CreateSlideshowPage.jsx
 - POST /slideshows now treats scriptId as optional: when omitted, each selected picture becomes a caption-free slide (pages = pictureIds.map(content:'')). Name defaults to "Untitled slideshow". Wizard step 0 has a "Skip — no script" button; without a script the user picks 1–10 pictures (maxPictures), Next/Continue gate on canProceed (>=1 picture) instead of exact page-count match, review shows "No script · N pictures, no captions". Renderer already no-ops on empty text, so no renderer change.
@@ -482,3 +486,4 @@
 - Files changed: backend/src/routes/scripts.js, frontend/src/pages/dashboard/ScriptCollectionDetailPage.jsx
 - Added PATCH /scripts/:id/pages/:pageId (edit a page) and DELETE /scripts/:id/pages/:pageId. Delete runs in a transaction and renumbers remaining pages to stay contiguous 1..N (deleting page 1 of two makes old page 2 become page 1); returns the updated page list.
 - Frontend: per-page Edit/Delete buttons in ScriptCollectionDetailPage (hidden for read-only templates). Edit reuses the inline title+subtitle dual-input form, splitting existing content on the blank-line delimiter. Delete shows a confirm modal, then replaces local scripts with the re-sequenced list from the API.
+
