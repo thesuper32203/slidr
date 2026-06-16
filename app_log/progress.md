@@ -519,3 +519,7 @@
 ## 2026-06-16 — Tighten random caption placement toward center
 - Files changed: mcp_server/server.py
 - Non-first slides now jitter within +/-10% of frame height around the vertical center instead of the full 0.12h-0.80h band, so captions no longer sit too high or too low.
+
+## 2026-06-16 — Remove API keys (programmatic access)
+- Files changed: deleted api/api-keys.js, api/api-keys/[id].js, api/_lib/apikey.js, api/v1/albums.js, api/v1/me.js, frontend/src/components/dashboard/ApiKeysCard.jsx; edited frontend/src/pages/dashboard/SettingsPage.jsx (removed ApiKeysCard import + render), frontend/vite.config.js (stale comments)
+- Why: user does not want anyone using the site programmatically via the public REST API. Audit confirmed API keys only powered /api/v1/* (key-authed REST). Normal website uses Better-Auth sessions; MCP uses OAuth tokens — both unaffected. MCP intentionally kept. api_keys DB table left dormant (not dropped).
