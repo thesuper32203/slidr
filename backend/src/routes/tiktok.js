@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto'
 import sharp from 'sharp'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
-import { signView, uploadTikTokImage } from '../lib/storage.js'
+import { signView, uploadTikTokImage, deleteTikTokImages } from '../lib/storage.js'
 import { logInfo, logError } from '../lib/logger.js'
 
 const PUBLIC_BASE_URL = process.env.TIKTOK_MEDIA_BASE_URL || 'https://slidr-production.up.railway.app'
@@ -354,7 +354,11 @@ tiktokRouter.post('/publish', async (req, res, next) => {
     // PULL_FROM_URL is async — init success only means "accepted". Poll the
     // status endpoint so we confirm the draft actually landed (or surface the
     // real failure) instead of falsely reporting success.
+    const slideIds = slidesRes.rows.map((s) => s.id)
     const status = await pollPublishStatus(token, publishId, { userId: user.id })
+
+    deleteTikTokImages(slideIds).catch(() => {})
+
     if (status.failed) {
       logError('tiktok.publish.failed', {
         userId: user.id,

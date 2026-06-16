@@ -24,6 +24,12 @@ export async function signView(path, expiresIn = 3600) {
   return data?.signedUrl ?? null
 }
 
+export async function deleteTikTokImages(slideIds) {
+  if (!client || !slideIds.length) return
+  const paths = slideIds.map((id) => `${id}.jpg`)
+  await client.storage.from(TIKTOK_BUCKET).remove(paths)
+}
+
 export async function uploadTikTokImage(slideId, buffer) {
   if (!client) return null
   const path = `${slideId}.jpg`

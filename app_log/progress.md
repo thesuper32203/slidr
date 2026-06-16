@@ -1,5 +1,9 @@
 # Progress Log
 
+## 2026-06-16 — TikTok media cleanup after publish
+- Files changed: backend/src/lib/storage.js, backend/src/routes/tiktok.js
+- Added `deleteTikTokImages` to storage.js; called fire-and-forget after `pollPublishStatus` in the publish endpoint so tiktok-media bucket files are removed after each publish (success or failure)
+
 ## 2026-06-16 — Developer page: add MCP tools section
 - Files changed: frontend/src/pages/dashboard/DeveloperPage.jsx, frontend/styles.css
 - Added MCP Tools section listing all 11 tool definitions from /api/mcp with name, params, and description. Added purple badge style for MCP method labels (.endpoint__method--mcp) and .dash-card__sub for the section subtitle.
