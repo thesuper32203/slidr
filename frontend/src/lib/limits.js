@@ -5,10 +5,10 @@ import { api } from './api'
 // is the source of truth and enforces them; these power the client-side
 // pre-checks/upgrade prompts.
 const FREE_LIMITS = {
-  albums: 5,
+  albums: 2,
   imagesPerAlbum: 10,
   scriptCollections: 3,
-  slideshows: 7,
+  rendersPerMonth: 4,
 }
 
 // Cached across mounts so we don't refetch on every page. A limit value of

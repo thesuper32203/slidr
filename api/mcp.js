@@ -47,6 +47,24 @@ async function userIdFromToken(req) {
   return rows[0]?.uid ?? null
 }
 
+// MCP access is a paid feature. A user qualifies only with an active/trialing
+// subscription on a known paid plan — mirrors getLimitsForUser in the backend's
+// limits.js (this Vercel function can't import that Railway module). Fails
+// closed (denies) on any lookup error, since this guards a paywall.
+const PAID_PLANS = new Set(['starter', 'growth', 'scale'])
+async function hasActivePaidPlan(userId) {
+  try {
+    const { rows } = await pool.query(
+      `select plan, status from public.subscriptions where user_id = $1`,
+      [userId]
+    )
+    const sub = rows[0]
+    return !!(sub && (sub.status === 'active' || sub.status === 'trialing') && PAID_PLANS.has(sub.plan))
+  } catch {
+    return false
+  }
+}
+
 const text = (t) => ({ content: [{ type: 'text', text: t }] })
 
 // Max pages per script collection — matches the frontend Script tab cap
@@ -531,6 +549,18 @@ export default async function handler(req, res) {
     )
     res.setHeader('Content-Type', 'application/json')
     res.end('{"error":"unauthorized"}')
+    return
+  }
+
+  // MCP is paid-only: free users authenticate but cannot use any tool. This
+  // single gate is why the MCP tool handlers don't need their own quota checks.
+  if (!(await hasActivePaidPlan(userId))) {
+    res.statusCode = 402
+    res.setHeader('Content-Type', 'application/json')
+    res.end(JSON.stringify({
+      error: 'payment_required',
+      message: 'The slidr MCP requires an active paid plan. Upgrade your account to connect.',
+    }))
     return
   }
 

@@ -11,7 +11,7 @@ const tiers = [
     name: 'Starter',
     price: '$9',
     desc: 'For creators just getting started with consistent posting.',
-    items: ['30 slideshows / month', '5 photo collections', 'AI caption assist', 'Standard rendering'],
+    items: ['30 slideshows / month', '5 photo collections', 'AI caption assist', 'Standard rendering', 'MCP support'],
     cta: 'Get started',
     featured: false,
   },
