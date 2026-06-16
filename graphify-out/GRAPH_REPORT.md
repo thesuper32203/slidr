@@ -1,7 +1,7 @@
 # Graph Report - slidr  (2026-06-16)
 
 ## Corpus Check
-- 90 files · ~86,598 words
+- 84 files · ~85,545 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5617498a`
+- Built from commit: `8cf460a6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -70,9 +70,9 @@
 1. `getSessionUser()` - 24 edges
 2. `readJson()` - 19 edges
 3. `signView()` - 16 edges
-4. `getApiKeyUser()` - 13 edges
-5. `storageReady()` - 13 edges
-6. `bucket()` - 13 edges
+4. `storageReady()` - 13 edges
+5. `bucket()` - 13 edges
+6. `getApiKeyUser()` - 13 edges
 7. `handler` - 10 edges
 8. `Free-User Limits` - 10 edges
 9. `_run()` - 8 edges
@@ -106,7 +106,7 @@ Cohesion: 0.06
 Nodes (37): Better Auth Session Checker, Cloud Run Pinterest Scraper Service, MCP OAuth 2.1 Authorization Server, Promise.allSettled Parallel Render Pattern, Vercel Hobby 12-Function Cap, api/dev-login.js, api/_lib/auth.js, api/_lib/db.js (+29 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (17): handler(), handler(), handler(), better-auth Session/OAuth, handler(), handler(), requireAdmin(), getSessionUser() (+9 more)
 
 ### Community 3 - "Community 3"
@@ -146,7 +146,7 @@ Cohesion: 0.27
 Nodes (6): bufferBody(), buildServer(), handler(), hasActivePaidPlan(), makeRegister(), userIdFromToken()
 
 ### Community 12 - "Community 12"
-Cohesion: 0.33
+Cohesion: 0.39
 Nodes (6): planForPriceId(), stripe(), stripeReady(), ensureCustomer(), handleStripeWebhook(), upsertFromSubscription()
 
 ### Community 13 - "Community 13"
@@ -191,7 +191,7 @@ _Questions this graph is uniquely positioned to answer:_
   _`getSessionUser()` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 8 inferred relationships involving `readJson()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`readJson()` has 8 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 4 inferred relationships involving `getApiKeyUser()` (e.g. with `handler()` and `handler()`) actually correct?**
-  _`getApiKeyUser()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 3 inferred relationships involving `storageReady()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`storageReady()` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 3 inferred relationships involving `bucket()` (e.g. with `handler()` and `handler()`) actually correct?**
+  _`bucket()` has 3 INFERRED edges - model-reasoned connections that need verification._

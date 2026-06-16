@@ -3,10 +3,6 @@
     "mtime": 1781374293.5891316,
     "hash": "5dd65762ad286433d97af1d6f1e281d7"
   },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\api-keys.js": {
-    "mtime": 1781374293.5901313,
-    "hash": "acee7ac504eb71fba1c64043c4bebc53"
-  },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\dev-login.js": {
     "mtime": 1781304071.8742955,
     "hash": "09c2ee335c276fce8090744f46a6f47a"
@@ -39,10 +35,6 @@
     "mtime": 1780857929.6079524,
     "hash": "8c4fb6821b432ddc02bce4ddc0d179cf"
   },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\api-keys\\[id].js": {
-    "mtime": 1780862675.1521614,
-    "hash": "750297619e875b983e9779dedeb24d7d"
-  },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\auth\\[...all].js": {
     "mtime": 1780870602.6602266,
     "hash": "b789eb5bb64761bf3712d2f735c130ec"
@@ -58,18 +50,6 @@
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\scripts\\[id]\\pages.js": {
     "mtime": 1781221123.6545277,
     "hash": "37540c6f43803837e8ba0a4e432d4d84"
-  },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\v1\\albums.js": {
-    "mtime": 1780863549.2304146,
-    "hash": "5f1104b5bdc71e5200b95a9ce59f2a08"
-  },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\v1\\me.js": {
-    "mtime": 1780863549.2314131,
-    "hash": "5451cb78937fb4c6cc46dd57bf291727"
-  },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\_lib\\apikey.js": {
-    "mtime": 1780863549.2284186,
-    "hash": "969a32e7adb0481a6c516aa38e843aff"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\_lib\\auth.js": {
     "mtime": 1781481663.4691813,
@@ -160,8 +140,8 @@
     "hash": "ba8b79a50d7e658556138eee12316e61"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\vite.config.js": {
-    "mtime": 1781480642.3606396,
-    "hash": "53cca844e05922357296161073f33ee5"
+    "mtime": 1781651436.3610618,
+    "hash": "d4978962cc88f7a6fdc587b0367ead35"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\App.jsx": {
     "mtime": 1781535477.0918756,
@@ -222,10 +202,6 @@
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\ProtectedRoute.jsx": {
     "mtime": 1781193842.520195,
     "hash": "dd0f1f5a5906fd4389d3334f7ea59ed9"
-  },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\dashboard\\ApiKeysCard.jsx": {
-    "mtime": 1781374293.5925171,
-    "hash": "46b9479ebeb7c8c3c6c7c7947f472b33"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\dashboard\\CreateAlbumModal.jsx": {
     "mtime": 1781374293.5935175,
@@ -336,8 +312,8 @@
     "hash": "a0f8444ff62369502e1ec6a9a94d3aa5"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\SettingsPage.jsx": {
-    "mtime": 1781556404.202521,
-    "hash": "e3ac0eae0f0919e1a6679d77050cd20f"
+    "mtime": 1781651436.3600442,
+    "hash": "189f6946f0b70aacac5be6b3aeea23f3"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\SlideshowDetailPage.jsx": {
     "mtime": 1781262317.346034,
@@ -376,8 +352,8 @@
     "hash": "c4dad7c0e9cf9db97e792b12db9887f7"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\app_log\\progress.md": {
-    "mtime": 1781650667.8870184,
-    "hash": "05a368b9394ffd45c9716db04da4315a"
+    "mtime": 1781651436.3585281,
+    "hash": "6730995f512006d2f03d6aeff69c1b3e"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\README.md": {
     "mtime": 1781227108.7427616,
