@@ -1,13 +1,18 @@
-# Graph Report - .  (2026-06-16)
+# Graph Report - slidr  (2026-06-16)
 
 ## Corpus Check
-- 0 files · ~99,999 words
+- 90 files · ~83,733 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
 - 495 nodes · 605 edges · 49 communities detected
 - Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 73 edges (avg confidence: 0.84)
-- Token cost: 0 input · 61,958 output
+- Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `7328a15e`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - [[_COMMUNITY_Community 0|Community 0]]
@@ -164,7 +169,7 @@ Nodes (3): docs/onboarding-flow-spec.md, Onboarding Flow Spec (Draft), Onboardin
   frontend/src/pages/dashboard/ScriptCollectionDetailPage.jsx · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **62 isolated node(s):** `BaseHTTPRequestHandler`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name`, `Create a new image collection (album).      Args:         name: A descriptive` (+57 more)
+- **63 isolated node(s):** `BaseHTTPRequestHandler`, `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name` (+58 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
