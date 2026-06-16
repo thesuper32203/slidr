@@ -505,3 +505,11 @@
 - Files changed: backend/src/routes/tiktok.js, backend/src/lib/storage.js, vercel.json
 - Root cause: TikTok's crawler IPs are blocked by Railway/Cloudflare at the network level, so on-demand image serving from Railway never worked
 - Fix: During publish, pre-fetch each slide, transcode to JPEG, upload to public `tiktok-media` Supabase bucket; vercel.json rewrite now proxies /api/tiktok-media/* to Supabase public CDN; TIKTOK_MEDIA_BASE_URL must be set to https://slidr.cloud on Railway
+
+## 2026-06-16 — First slide left-middle in renderer
+- Files changed: mcp_server/server.py
+- First slide (slide_index == 0) now anchors vertically centered ("left-middle") instead of high; left alignment was already the default. All other slides keep random vertical placement; legacy null index unchanged.
+
+## 2026-06-16 — Tighten random caption placement toward center
+- Files changed: mcp_server/server.py
+- Non-first slides now jitter within +/-10% of frame height around the vertical center instead of the full 0.12h-0.80h band, so captions no longer sit too high or too low.
