@@ -487,3 +487,8 @@
 - Added PATCH /scripts/:id/pages/:pageId (edit a page) and DELETE /scripts/:id/pages/:pageId. Delete runs in a transaction and renumbers remaining pages to stay contiguous 1..N (deleting page 1 of two makes old page 2 become page 1); returns the updated page list.
 - Frontend: per-page Edit/Delete buttons in ScriptCollectionDetailPage (hidden for read-only templates). Edit reuses the inline title+subtitle dual-input form, splitting existing content on the blank-line delimiter. Delete shows a confirm modal, then replaces local scripts with the re-sequenced list from the API.
 
+
+## 2026-06-16 — Fix TikTok photo_pull_failed by pre-uploading images to public Supabase bucket
+- Files changed: backend/src/routes/tiktok.js, backend/src/lib/storage.js, vercel.json
+- Root cause: TikTok's crawler IPs are blocked by Railway/Cloudflare at the network level, so on-demand image serving from Railway never worked
+- Fix: During publish, pre-fetch each slide, transcode to JPEG, upload to public `tiktok-media` Supabase bucket; vercel.json rewrite now proxies /api/tiktok-media/* to Supabase public CDN; TIKTOK_MEDIA_BASE_URL must be set to https://slidr.cloud on Railway

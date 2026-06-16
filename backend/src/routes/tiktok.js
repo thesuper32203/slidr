@@ -1,8 +1,9 @@
 import { Router } from 'express'
 import { randomBytes } from 'node:crypto'
+import sharp from 'sharp'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
-import { signMediaToken } from './tiktok-media.js'
+import { signView, uploadTikTokImage } from '../lib/storage.js'
 import { logInfo, logError } from '../lib/logger.js'
 
 const PUBLIC_BASE_URL = process.env.TIKTOK_MEDIA_BASE_URL || 'https://slidr-production.up.railway.app'
@@ -257,7 +258,7 @@ tiktokRouter.post('/publish', async (req, res, next) => {
     if (!showRes.rows[0]) return res.status(404).json({ error: 'Slideshow not found' })
 
     const slidesRes = await pool.query(
-      `select id from public.slides
+      `select id, image_url from public.slides
         where slideshow_id = $1 and user_id = $2 and image_url is not null
         order by position asc, created_at asc`,
       [slideshowId, user.id]
@@ -277,9 +278,20 @@ tiktokRouter.post('/publish', async (req, res, next) => {
       token = await refreshAccessToken(conn)
     }
 
-    const exp = Date.now() + 60 * 60 * 1000
-    const photoImages = slidesRes.rows.map(
-      (s) => `${PUBLIC_BASE_URL}/api/tiktok-media/${s.id}.jpg?exp=${exp}&sig=${signMediaToken(s.id, exp)}`
+    const photoImages = await Promise.all(
+      slidesRes.rows.map(async (s) => {
+        const signedUrl = await signView(s.image_url, 3600)
+        if (!signedUrl) throw Object.assign(new Error('Could not sign image URL'), { slideId: s.id })
+        const upstream = await fetch(signedUrl)
+        if (!upstream.ok) throw Object.assign(new Error('Could not fetch slide image'), { slideId: s.id })
+        const sourceType = upstream.headers.get('content-type') || 'image/png'
+        const sourceBuf = Buffer.from(await upstream.arrayBuffer())
+        const outBuf = sourceType === 'image/jpeg'
+          ? sourceBuf
+          : await sharp(sourceBuf).flatten({ background: '#000000' }).jpeg({ quality: 90 }).toBuffer()
+        await uploadTikTokImage(s.id, outBuf)
+        return `${PUBLIC_BASE_URL}/api/tiktok-media/${s.id}.jpg`
+      })
     )
 
     logInfo('tiktok.publish.init.request', {
