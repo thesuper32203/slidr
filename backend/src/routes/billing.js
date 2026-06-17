@@ -89,6 +89,7 @@ billingRouter.post('/checkout', async (req, res, next) => {
       mode: 'subscription',
       customer: customerId,
       client_reference_id: req.user.id,
+      allow_promotion_codes: true,
       line_items: [{ price: cfg.priceId, quantity: 1 }],
       success_url: `${settingsUrl(req)}?billing=success`,
       cancel_url: `${settingsUrl(req)}?billing=cancelled`,
