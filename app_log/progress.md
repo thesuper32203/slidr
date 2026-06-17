@@ -546,3 +546,9 @@
 ## 2026-06-17 — Add MCP dashboard tab
 - Files changed: frontend/src/pages/dashboard/McpPage.jsx (new), frontend/src/App.jsx, frontend/src/components/dashboard/Sidebar.jsx
 - Added an "MCP" tab to the dashboard sidebar (/dashboard/mcp) with the MCP server URL, connect-in-3-steps, supported clients, and the tool catalog. Reuses existing mcp-* and dash-card CSS. Build passes.
+
+## 2026-06-17 — Open MCP connection to all users, paywall moved to tools
+- Files changed: api/mcp.js
+- Removed the connection-level 402 paywall that blocked free users from connecting at all (this was the "Slidr returned an error when connecting" OAuth failure). Every authenticated user can now connect.
+- Paid plan is now checked per-tool: makeRegister takes isPaid + requiresPaid; buildServer exposes `tool` (open) and `paidTool` (Pro-only). Free users calling a Pro tool get a non-fatal upgrade prompt instead of a hard connect failure.
+- Gated tools (Pro-only, the cost drivers): search_images, add_album_images, create_slideshow. Open to all: verify_connection, list_albums, create_album, get_album_pictures, create_script, welcome, get_tutorial, set_intro_preference.
