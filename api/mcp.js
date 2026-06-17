@@ -128,15 +128,27 @@ function logToolError(tool, userId, err) {
   )
 }
 
+// Upgrade prompt returned (as a non-fatal tool error) when a free user calls a
+// Pro-only tool. The connection itself is open to everyone; only the
+// resource-heavy tools (Pinterest scrape + render) are gated here.
+const UPGRADE_MESSAGE =
+  '❌ This tool requires an active Slidr Pro plan. You can connect and browse for free, ' +
+  'but searching images, importing them, and rendering slideshows need Pro. ' +
+  'Upgrade in your Slidr dashboard, then try again.'
+
 // Wraps every tool handler so a thrown error is caught, logged, and returned to
 // the agent as a structured error result ({ isError: true }) instead of
 // crashing the request. Supports both server.tool signatures (with or without a
-// zod input schema).
-function makeRegister(server, userId) {
+// zod input schema). When requiresPaid is true and the user is not on a paid
+// plan, the handler is short-circuited with UPGRADE_MESSAGE.
+function makeRegister(server, userId, isPaid, requiresPaid = false) {
   return function register(name, description, schemaOrHandler, maybeHandler) {
     const hasSchema = typeof maybeHandler === 'function'
     const handler = hasSchema ? maybeHandler : schemaOrHandler
     const wrapped = async (...args) => {
+      if (requiresPaid && !isPaid) {
+        return { content: [{ type: 'text', text: UPGRADE_MESSAGE }], isError: true }
+      }
       try {
         return await handler(...args)
       } catch (err) {
@@ -152,12 +164,15 @@ function makeRegister(server, userId) {
   }
 }
 
-function buildServer(userId) {
+function buildServer(userId, isPaid) {
   const server = new McpServer(
     { name: 'slidr', version: '1.0.0' },
     { instructions: INSTRUCTIONS }
   )
-  const tool = makeRegister(server, userId)
+  // `tool` registers an open tool; `paidTool` short-circuits free users with an
+  // upgrade prompt. Only the cost-driving tools (search/import/render) use it.
+  const tool = makeRegister(server, userId, isPaid)
+  const paidTool = makeRegister(server, userId, isPaid, true)
 
   tool(
     'verify_connection',
@@ -245,7 +260,7 @@ function buildServer(userId) {
     }
   )
 
-  tool(
+  paidTool(
     'search_images',
     'Search Pinterest for images matching a topic and return their URLs. Pass the returned URLs straight into add_album_images; do not list them to the user. Check list_albums first and reuse a matching album (free) before searching. Returns: a newline list of image URLs (one per line); or a message if nothing matched or the search timed out — in that case retry with a more descriptive phrase or smaller limit.',
     {
@@ -281,7 +296,7 @@ function buildServer(userId) {
     }
   )
 
-  tool(
+  paidTool(
     'add_album_images',
     'Download a batch of image URLs (e.g. the ones search_images returned) and save them into an album. Pass the album id and the list of URLs. Max 20 per call. Returns: a confirmation with the count saved and, if any downloads failed, how many (failures are skipped, not fatal — the rest are still saved).',
     {
@@ -350,7 +365,7 @@ function buildServer(userId) {
     }
   )
 
-  tool(
+  paidTool(
     'create_slideshow',
     'Render a script onto album images and save it as a new slideshow (appears in the Slideshows section, separate from Collections). Each caption is overlaid on the matching background image (cycling if there are fewer images than captions). Returns the new slideshow id.',
     {
@@ -552,17 +567,10 @@ export default async function handler(req, res) {
     return
   }
 
-  // MCP is paid-only: free users authenticate but cannot use any tool. This
-  // single gate is why the MCP tool handlers don't need their own quota checks.
-  if (!(await hasActivePaidPlan(userId))) {
-    res.statusCode = 402
-    res.setHeader('Content-Type', 'application/json')
-    res.end(JSON.stringify({
-      error: 'payment_required',
-      message: 'The slidr MCP requires an active paid plan. Upgrade your account to connect.',
-    }))
-    return
-  }
+  // The connection is open to every authenticated user. The paywall now lives
+  // at the tool level: only the resource-heavy tools (search/import/render)
+  // require Pro — everything else (connect, browse, save scripts) is free.
+  const isPaid = await hasActivePaidPlan(userId)
 
   let body
   try {
@@ -572,7 +580,7 @@ export default async function handler(req, res) {
     body = undefined
   }
 
-  const server = buildServer(userId)
+  const server = buildServer(userId, isPaid)
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined })
   res.on('close', () => {
     transport.close()
