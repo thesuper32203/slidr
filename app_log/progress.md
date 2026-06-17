@@ -538,3 +538,7 @@
 ## 2026-06-16 — Remove API keys (programmatic access)
 - Files changed: deleted api/api-keys.js, api/api-keys/[id].js, api/_lib/apikey.js, api/v1/albums.js, api/v1/me.js, frontend/src/components/dashboard/ApiKeysCard.jsx; edited frontend/src/pages/dashboard/SettingsPage.jsx (removed ApiKeysCard import + render), frontend/vite.config.js (stale comments)
 - Why: user does not want anyone using the site programmatically via the public REST API. Audit confirmed API keys only powered /api/v1/* (key-authed REST). Normal website uses Better-Auth sessions; MCP uses OAuth tokens — both unaffected. MCP intentionally kept. api_keys DB table left dormant (not dropped).
+
+## 2026-06-17 — Add Vercel Speed Insights + Web Analytics
+- Files changed: frontend/package.json, frontend/package-lock.json, frontend/src/main.jsx
+- Installed @vercel/analytics and @vercel/speed-insights; mounted <Analytics /> and <SpeedInsights /> at the React root in main.jsx so Vercel auto-collects analytics + perf metrics for the deployed frontend.
