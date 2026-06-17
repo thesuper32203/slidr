@@ -1,5 +1,9 @@
 # Progress Log
 
+## 2026-06-17 — Enable promotion codes on Stripe checkout
+- Files changed: backend/src/routes/billing.js
+- Added `allow_promotion_codes: true` to the checkout session so a promo-code field appears on the hosted Checkout page. Enables launch discounts and lets a 100%-off coupon run a real $0 subscription end-to-end (validates the live webhook → DB plan flip without spending money).
+
 ## 2026-06-16 — Gate TikTok connect behind Pro plan
 - Files changed: backend/src/lib/limits.js, backend/src/routes/tiktok.js, frontend/src/components/dashboard/TikTokConnectCard.jsx, frontend/src/pages/dashboard/SettingsPage.jsx
 - TikTok connect is now Pro-only. Defense in depth, two layers:
