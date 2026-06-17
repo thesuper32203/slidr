@@ -5,6 +5,9 @@
 **Error:** <message> | **Cause:** <root cause> | **Fix:** <what was done> | **Files:** <list>
 -->
 
+## MCP connect fails: "Your account was authorized, but Slidr returned an error when connecting"
+**Error:** MCP OAuth handshake succeeds, then the first request to `api/mcp` fails with a generic client message (ref `ofid_...`). | **Cause:** Two issues. (1) `api/mcp.js` returned `402` for any non-paid user *at connect time*, surfacing as a connect failure instead of a usable session. (2) The single-Pro-plan refactor left a stale subscription row: the account's `plan` was still the legacy `scale`, which no code recognizes (`PLANS`/`PAID_PLANS` only know `pro`), so an active paying user was treated as free → `402`. | **Fix:** (1) Removed the connection-level paywall; moved Pro gating into the resource-heavy tools only (search_images, add_album_images, create_slideshow) via `paidTool` in makeRegister. (2) Migrated the stale row: `update public.subscriptions set plan='pro' where plan='scale'`. | **Files:** api/mcp.js, public.subscriptions (data)
+
 ## Cloud Run scraper /search returns 500 (then []) instead of Pinterest URLs
 **Error:** `GET /search` → 500 `TypeError: Object of type ... is not JSON serializable` (some queries); after a first fix, every query → `[]`. | **Cause:** pinscrape's `PinImage.url` is a pydantic `HttpUrl`, not a `str`, so `json.dumps` can't serialize the list; the first fix filtered by `isinstance(u, str)`, which dropped every HttpUrl → empty. | **Fix:** in `pinterest.search`, `str()`-coerce each result then keep only `http`-prefixed strings (`[str(u) for u in raw][...]`). | **Files:** mcp_server/_lib/pinterest.py, mcp_server/server.py
 
