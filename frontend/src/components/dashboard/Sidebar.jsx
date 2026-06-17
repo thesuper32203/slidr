@@ -69,6 +69,15 @@ const NAV = [
       </svg>
     ),
   },
+  {
+    to: '/dashboard/mcp',
+    label: 'MCP',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+        <path d="M4 17l6-6-6-6M12 19h8" />
+      </svg>
+    ),
+  },
 ]
 
 export default function Sidebar() {
