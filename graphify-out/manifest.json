@@ -8,8 +8,8 @@
     "hash": "09c2ee335c276fce8090744f46a6f47a"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\mcp.js": {
-    "mtime": 1781650667.8843317,
-    "hash": "21cedba8295ac22640d1cc12596e610e"
+    "mtime": 1781653032.2725701,
+    "hash": "1a06633e7584980829b0dca6b71704b4"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\api\\mcppy.py": {
     "mtime": 1781306652.9630306,
@@ -84,16 +84,16 @@
     "hash": "b7fcd043cfdc6df6f60620945c18e1fd"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\lib\\limits.js": {
-    "mtime": 1781650667.8890364,
-    "hash": "b0f8d41fd59a89eed74358fd5348ab52"
+    "mtime": 1781653722.1885555,
+    "hash": "9a69373c58b39e5954c0e4666fc7aa58"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\lib\\logger.js": {
     "mtime": 1781295748.6546836,
     "hash": "a5468e50c46ca54974e959bc8f24fdc9"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\lib\\plans.js": {
-    "mtime": 1781650667.8900347,
-    "hash": "0bffe858b04888e4f7d2074f20838e6d"
+    "mtime": 1781653032.277807,
+    "hash": "0ccdb71a8f0d69108de5c69243d8435c"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\lib\\storage.js": {
     "mtime": 1781639984.6508243,
@@ -136,8 +136,8 @@
     "hash": "a615e74238a1c9547b49b570eb2b6e84"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\src\\routes\\tiktok.js": {
-    "mtime": 1781641481.0076249,
-    "hash": "ba8b79a50d7e658556138eee12316e61"
+    "mtime": 1781653722.1896973,
+    "hash": "f4ec773be9667689c7ecd9aba01bd55d"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\vite.config.js": {
     "mtime": 1781651436.3610618,
@@ -192,8 +192,8 @@
     "hash": "a5a82bafe6523f876a6d652a0672468e"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\Pricing.jsx": {
-    "mtime": 1781650667.8930306,
-    "hash": "b8ac33dc5a636448307bdda36a7f8822"
+    "mtime": 1781653032.279806,
+    "hash": "0ea934b6a7b453155a0984160b7e04b2"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\ProblemStat.jsx": {
     "mtime": 1781556404.1914923,
@@ -228,12 +228,12 @@
     "hash": "f42fb7cdf07cfcc26efed053499f44cb"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\dashboard\\TikTokConnectCard.jsx": {
-    "mtime": 1781300455.0704045,
-    "hash": "10910628b49f1996e656351dc3f99816"
+    "mtime": 1781653722.1922112,
+    "hash": "1ba9351598f9a3e602a55cc868b051b8"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\dashboard\\UpgradeModal.jsx": {
-    "mtime": 1781367658.1419299,
-    "hash": "b410d9df80f8953283ce52d4304bea1b"
+    "mtime": 1781653032.2828224,
+    "hash": "2d586996e315580db72c4ffd54b77b7c"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\lib\\api.js": {
     "mtime": 1781303994.7690485,
@@ -312,8 +312,8 @@
     "hash": "a0f8444ff62369502e1ec6a9a94d3aa5"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\SettingsPage.jsx": {
-    "mtime": 1781651436.3600442,
-    "hash": "189f6946f0b70aacac5be6b3aeea23f3"
+    "mtime": 1781653722.194356,
+    "hash": "26601e8a11c7f39b38cf52f531f4658d"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\SlideshowDetailPage.jsx": {
     "mtime": 1781262317.346034,
@@ -352,8 +352,8 @@
     "hash": "c4dad7c0e9cf9db97e792b12db9887f7"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\app_log\\progress.md": {
-    "mtime": 1781651436.3585281,
-    "hash": "6730995f512006d2f03d6aeff69c1b3e"
+    "mtime": 1781653722.1870487,
+    "hash": "bea2003a571dfad2ec89b1d603a871da"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\README.md": {
     "mtime": 1781227108.7427616,
@@ -374,10 +374,6 @@
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\docs\\handoff-admin-allowlist-disclosure.md": {
     "mtime": 1781560196.3131368,
     "hash": "e957e9499548b3c05ba59bf1da1ed1bc"
-  },
-  "C:\\Users\\Thesu\\VSCode projects\\slidr\\docs\\handoff-free-user-quotas.md": {
-    "mtime": 1781648797.1047733,
-    "hash": "7c19fa46476fac7980c059aa2f307175"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\docs\\handoff-hmac-constant-time-compare.md": {
     "mtime": 1781560196.3153124,

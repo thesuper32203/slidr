@@ -1,16 +1,16 @@
 # Graph Report - slidr  (2026-06-16)
 
 ## Corpus Check
-- 84 files · ~85,545 words
+- 84 files · ~84,889 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 501 nodes · 619 edges · 50 communities detected
-- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 73 edges (avg confidence: 0.84)
+- 502 nodes · 622 edges · 51 communities detected
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 74 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8cf460a6`
+- Built from commit: `dfdbd4d9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -59,12 +59,13 @@
 - [[_COMMUNITY_Community 41|Community 41]]
 - [[_COMMUNITY_Community 42|Community 42]]
 - [[_COMMUNITY_Community 43|Community 43]]
-- [[_COMMUNITY_Community 46|Community 46]]
-- [[_COMMUNITY_Community 48|Community 48]]
-- [[_COMMUNITY_Community 66|Community 66]]
-- [[_COMMUNITY_Community 77|Community 77]]
+- [[_COMMUNITY_Community 44|Community 44]]
+- [[_COMMUNITY_Community 47|Community 47]]
+- [[_COMMUNITY_Community 49|Community 49]]
+- [[_COMMUNITY_Community 67|Community 67]]
 - [[_COMMUNITY_Community 78|Community 78]]
 - [[_COMMUNITY_Community 79|Community 79]]
+- [[_COMMUNITY_Community 80|Community 80]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSessionUser()` - 24 edges
@@ -95,23 +96,23 @@
 - **Script page edit/delete CRUD across admin + user + backend** — admin_patchScriptTemplatePage, scriptdetail_pageEditDelete, admin_scriptsTable [INFERRED 0.75]
 - **Centered modal overlay UI pattern** — adminpage_centeredModals, scriptdetail_centeredModals, createslideshow_component [INFERRED 0.75]
 
-## Communities (80 total, 32 thin omitted)
+## Communities (81 total, 32 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.07
-Nodes (31): Route /dashboard/collections, Route /login, Route /onboarding, App Router (Routes), CTAStrip Start free CTA, Footer Start free link, Hero Start free CTA, Navbar Get started CTA (+23 more)
+Cohesion: 0.13
+Nodes (18): handler(), handler(), handler(), better-auth Session/OAuth, handler(), handler(), requireAdmin(), getSessionUser() (+10 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.06
-Nodes (37): Better Auth Session Checker, Cloud Run Pinterest Scraper Service, MCP OAuth 2.1 Authorization Server, Promise.allSettled Parallel Render Pattern, Vercel Hobby 12-Function Cap, api/dev-login.js, api/_lib/auth.js, api/_lib/db.js (+29 more)
+Cohesion: 0.07
+Nodes (32): Better Auth Session Checker, Cloud Run Pinterest Scraper Service, MCP OAuth 2.1 Authorization Server, Promise.allSettled Parallel Render Pattern, Vercel Hobby 12-Function Cap, api/dev-login.js, api/_lib/auth.js, api/mcp.js (+24 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.13
-Nodes (17): handler(), handler(), handler(), better-auth Session/OAuth, handler(), handler(), requireAdmin(), getSessionUser() (+9 more)
-
-### Community 3 - "Community 3"
 Cohesion: 0.07
 Nodes (12): AlbumDetailPage(), prefetchAlbumDetail(), CollectionsPage(), prefetchAlbums(), DashboardLayout(), prefetchScripts(), ScriptsPage(), prefetchBilling() (+4 more)
+
+### Community 3 - "Community 3"
+Cohesion: 0.09
+Nodes (23): Route /dashboard/collections, Route /login, Navbar session/sign-out, Onboarding Page (6-step), QUESTIONS config (5 steps), Onboarding Start button -> /login, TikTok OAuth 2.0 Flow, backend/src/routes/slideshows.js (+15 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.08
@@ -119,15 +120,15 @@ Nodes (23): BaseHTTPMiddleware, BaseModel, add_album_images(), BearerAuthMiddlew
 
 ### Community 5 - "Community 5"
 Cohesion: 0.09
-Nodes (26): _lib.pinterest module, Script page title + subtitle feature, ScriptCollectionDetailPage component, api client (frontend), saveEdit handler, saveScript handler, startEdit (split content), title/subtitle blank-line join convention (+18 more)
+Nodes (23): Free-Tier Caps (5 albums, 10 images, 3 scripts), Railway Express Backend Convention, Supabase Storage (slidr-media bucket), api/_lib/db.js, api/_lib/storage.js, backend/src/routes/albums.js, backend/src/routes/images.js, backend/src/index.js (+15 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.14
-Nodes (10): handler(), handler(), handler(), getApiKeyUser(), readJson(), handler(), handler(), handler() (+2 more)
+Cohesion: 0.09
+Nodes (26): _lib.pinterest module, Script page title + subtitle feature, ScriptCollectionDetailPage component, api client (frontend), saveEdit handler, saveScript handler, startEdit (split content), title/subtitle blank-line join convention (+18 more)
 
 ### Community 7 - "Community 7"
-Cohesion: 0.11
-Nodes (18): Free-Tier Caps (5 albums, 10 images, 3 scripts), Railway Express Backend Convention, Supabase Storage (slidr-media bucket), backend/src/routes/albums.js, backend/src/routes/images.js, backend/src/index.js, backend/src/lib/db.js, backend/src/lib/limits.js (+10 more)
+Cohesion: 0.14
+Nodes (10): handler(), handler(), handler(), getApiKeyUser(), readJson(), handler(), handler(), handler() (+2 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.31
@@ -161,11 +162,15 @@ Nodes (9): MCP OAuth Login Resume Flow, Dev Login API Handler, isLocalHost Gate,
 Cohesion: 0.25
 Nodes (9): CreateSlideshowPage wizard, skipScript / no-script flow, Constant-time HMAC token compare, Why remote HMAC timing attack is not practical, SSRF in add_album_images, assertPublicHttpsUrl / isBlockedIp guard, Optional-script slide build (caption-free), POST /slideshows (build slideshow) (+1 more)
 
-### Community 30 - "Community 30"
+### Community 16 - "Community 16"
+Cohesion: 0.39
+Nodes (8): Route /onboarding, App Router (Routes), CTAStrip Start free CTA, Footer Start free link, Hero Start free CTA, Navbar Get started CTA, Pricing tier Get started CTAs, CTA entry points (Navbar/Hero/CTAStrip/Pricing/Footer)
+
+### Community 31 - "Community 31"
 Cohesion: 0.5
 Nodes (4): adminRouter (admin templates API), requireAdmin middleware mount, Admin allowlist disclosure in 403, Why allowlist disclosure is Low not a vuln
 
-### Community 48 - "Community 48"
+### Community 49 - "Community 49"
 Cohesion: 0.67
 Nodes (3): docs/onboarding-flow-spec.md, Onboarding Flow Spec (Draft), Onboarding Flow Spec v2 (6-page Founder Flow)
 
@@ -183,9 +188,9 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **What is the exact relationship between `slideshowsRouter` and `Script page edit/delete with renumbering`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `getSessionUser()` connect `Community 2` to `Community 9`, `Community 12`, `Community 6`?**
+- **Why does `getSessionUser()` connect `Community 0` to `Community 9`, `Community 12`, `Community 7`?**
   _High betweenness centrality (0.021) - this node is a cross-community bridge._
-- **Why does `signView()` connect `Community 2` to `Community 9`, `Community 11`, `Community 6`?**
+- **Why does `signView()` connect `Community 0` to `Community 9`, `Community 11`, `Community 7`?**
   _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getSessionUser()` has 6 INFERRED edges - model-reasoned connections that need verification._
