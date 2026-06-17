@@ -542,3 +542,7 @@
 ## 2026-06-17 — Add Vercel Speed Insights + Web Analytics
 - Files changed: frontend/package.json, frontend/package-lock.json, frontend/src/main.jsx
 - Installed @vercel/analytics and @vercel/speed-insights; mounted <Analytics /> and <SpeedInsights /> at the React root in main.jsx so Vercel auto-collects analytics + perf metrics for the deployed frontend.
+
+## 2026-06-17 — Add MCP dashboard tab
+- Files changed: frontend/src/pages/dashboard/McpPage.jsx (new), frontend/src/App.jsx, frontend/src/components/dashboard/Sidebar.jsx
+- Added an "MCP" tab to the dashboard sidebar (/dashboard/mcp) with the MCP server URL, connect-in-3-steps, supported clients, and the tool catalog. Reuses existing mcp-* and dash-card CSS. Build passes.

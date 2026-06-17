@@ -16,6 +16,7 @@ import CreateSlideshowPage from './pages/dashboard/CreateSlideshowPage'
 import SlideshowDetailPage from './pages/dashboard/SlideshowDetailPage'
 import SettingsPage from './pages/dashboard/SettingsPage'
 import DeveloperPage from './pages/dashboard/DeveloperPage'
+import McpPage from './pages/dashboard/McpPage'
 import DashboardPage from './pages/dashboard/DashboardPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import FeedbackButton from './components/FeedbackButton'
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="slideshows/:slideshowId" element={<SlideshowDetailPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="developer" element={<DeveloperPage />} />
+          <Route path="mcp" element={<McpPage />} />
         </Route>
       </Routes>
       <FeedbackButton />
