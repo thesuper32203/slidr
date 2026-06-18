@@ -575,3 +575,8 @@
 - Modal: per-batch "Send to drafts" / "Post to public" toggle with a hint (inbox vs live+music, audit caveat, Music Usage Confirmation). List rows show "· Draft/Public" next to the time.
 - HARD DEPENDENCY: public/direct posting only works once the TikTok app passes TikTok's Content Posting API audit. Until then, public posts fail with 'public_not_allowed'; drafts work today.
 - Verified: frontend build OK; backend node --check OK.
+
+## 2026-06-17 — Manual "Post to TikTok" gets the draft/public toggle
+- Files changed: frontend/src/components/dashboard/PostToTikTokModal.jsx
+- Added the same Send-to-drafts / Post-to-public toggle (reusing .schedule-toggle styles) to the manual post modal; passes `privacy` to POST /api/tiktok/publish (backend already supported it). Success screen now says "Posted to your profile" (public) vs "Sent to your TikTok drafts" (draft). Frontend-only; no backend change.
+- Verified: frontend build OK.

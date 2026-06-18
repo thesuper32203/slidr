@@ -6,6 +6,7 @@ export default function PostToTikTokModal({ onClose }) {
   const [slideshows, setSlideshows] = useState(null)
   const [selected, setSelected] = useState(null)
   const [caption, setCaption] = useState('')
+  const [privacy, setPrivacy] = useState('draft') // 'draft' | 'public'
   const [posting, setPosting] = useState(false)
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
@@ -34,7 +35,7 @@ export default function PostToTikTokModal({ onClose }) {
     setPosting(true)
     setError('')
     try {
-      await api.post('/tiktok/publish', { slideshowId: selected.id, caption })
+      await api.post('/tiktok/publish', { slideshowId: selected.id, caption, privacy })
       setDone(true)
     } catch (e) {
       setError(e.message || 'Failed to post to TikTok')
@@ -63,9 +64,13 @@ export default function PostToTikTokModal({ onClose }) {
 
         {status?.connected && done && (
           <>
-            <h2 className="modal__title">Sent to your TikTok drafts</h2>
+            <h2 className="modal__title">
+              {privacy === 'public' ? 'Posted to your profile' : 'Sent to your TikTok drafts'}
+            </h2>
             <p className="tiktok-post__msg">
-              Open the TikTok app to review and finish posting your slideshow.
+              {privacy === 'public'
+                ? 'Your slideshow is live on TikTok with auto-added music.'
+                : 'Open the TikTok app to review and finish posting your slideshow.'}
             </p>
             <div className="modal__actions">
               <button type="button" className="btn btn--primary btn--sm" onClick={onClose}>Done</button>
@@ -111,6 +116,32 @@ export default function PostToTikTokModal({ onClose }) {
                   placeholder="Write a caption…"
                 />
               </label>
+            )}
+
+            {selected && (
+              <div className="schedule-modal__destination">
+                <div className="schedule-toggle" role="radiogroup" aria-label="Where to post">
+                  <button
+                    type="button"
+                    className={`schedule-toggle__opt${privacy === 'draft' ? ' is-active' : ''}`}
+                    onClick={() => setPrivacy('draft')}
+                  >
+                    Send to drafts
+                  </button>
+                  <button
+                    type="button"
+                    className={`schedule-toggle__opt${privacy === 'public' ? ' is-active' : ''}`}
+                    onClick={() => setPrivacy('public')}
+                  >
+                    Post to public
+                  </button>
+                </div>
+                <p className="schedule-modal__hint">
+                  {privacy === 'draft'
+                    ? 'Lands in your TikTok inbox — you finish posting in the app.'
+                    : 'Posts live to your profile with TikTok auto-adding music. Requires a TikTok-approved (audited) app; otherwise it will fail with a notice. By posting you agree to TikTok’s Music Usage Confirmation.'}
+                </p>
+              </div>
             )}
 
             {error && <p className="tiktok-post__error">{error}</p>}
