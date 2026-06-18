@@ -21,7 +21,8 @@ const apiIsLocal = apiTarget.startsWith('http://')
 const backendTarget = process.env.VITE_BACKEND_TARGET
 const DATA_ROUTES = [
   '/api/scripts', '/api/albums', '/api/images', '/api/slideshows',
-  '/api/tiktok-media', '/api/tiktok', '/api/billing', '/api/feedback', '/api/admin',
+  '/api/tiktok-media', '/api/tiktok', '/api/scheduled-posts', '/api/billing',
+  '/api/feedback', '/api/admin',
 ]
 
 function buildProxy() {
