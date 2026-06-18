@@ -556,3 +556,22 @@
 - Removed the connection-level 402 paywall that blocked free users from connecting at all (this was the "Slidr returned an error when connecting" OAuth failure). Every authenticated user can now connect.
 - Paid plan is now checked per-tool: makeRegister takes isPaid + requiresPaid; buildServer exposes `tool` (open) and `paidTool` (Pro-only). Free users calling a Pro tool get a non-fatal upgrade prompt instead of a hard connect failure.
 - Gated tools (Pro-only, the cost drivers): search_images, add_album_images, create_slideshow. Open to all: verify_connection, list_albums, create_album, get_album_pictures, create_script, welcome, get_tutorial, set_intro_preference.
+
+## 2026-06-17 — Scheduled TikTok posts (pick date/time per video)
+- Files changed: backend/src/lib/tiktok-publish.js (new), backend/src/lib/scheduler.js (new), backend/src/routes/scheduled-posts.js (new), backend/src/routes/tiktok.js, backend/src/index.js, vercel.json, frontend/src/pages/dashboard/ScheduledPostsPage.jsx (new), frontend/src/components/dashboard/CreateScheduleModal.jsx (new), frontend/src/App.jsx, frontend/src/components/dashboard/Sidebar.jsx, frontend/styles.css
+- New feature: users schedule slideshows to auto-post to TikTok at an explicit date+time each. New "Scheduled Posts" page lists upcoming/past posts with status badges; "Create schedule" modal multi-selects slideshows and sets a datetime-local + caption per video.
+- DB: new `public.scheduled_posts` table (id, user_id→user, slideshow_id→slideshows ON DELETE CASCADE, caption, scheduled_at, status check[pending/posting/posted/failed], tiktok_publish_id, error, posted_at). Indexed on (status, scheduled_at) for the poller. RLS enabled (no policies) — backend uses service-role pool which bypasses it.
+- Refactor: extracted the TikTok publish core (refreshAccessToken, pollPublishStatus, publishSlideshowToTikTok, PublishError) out of routes/tiktok.js into lib/tiktok-publish.js so both POST /api/tiktok/publish and the cron worker share one code path. tiktok.js /publish is now a thin wrapper.
+- Scheduler: in-process poll in lib/scheduler.js, started after app.listen. Every 60s (SCHEDULER_POLL_MS) it atomically claims due rows (UPDATE pending→posting … FOR UPDATE SKIP LOCKED, batch 5) and posts each, marking posted/failed. SCHEDULER_DISABLED=1 to turn off on extra replicas. ~1min posting precision.
+- API: GET/POST/PATCH/DELETE /api/scheduled-posts (POST gated to paid via isPaidUser; PATCH/DELETE only act on pending/failed). vercel.json rewrites added for same-origin reach.
+- Note: a dormant `public.autopilots` table (schedule_cron/next_run_at) from an earlier recurring-cron attempt was left untouched — different model.
+- Verified: frontend `npm run build` OK; backend node --check OK on all changed files. End-to-end posting needs the user's connected TikTok + a scheduled time to elapse.
+
+## 2026-06-17 — Scheduled posts: draft vs public choice + auto-add music
+- Files changed: backend/src/lib/tiktok-publish.js, backend/src/routes/tiktok.js, backend/src/routes/scheduled-posts.js, backend/src/lib/scheduler.js, frontend/src/components/dashboard/CreateScheduleModal.jsx, frontend/src/pages/dashboard/ScheduledPostsPage.jsx, frontend/styles.css
+- DB: added `privacy text not null default 'draft' check (privacy in ('draft','public'))` to public.scheduled_posts.
+- publishSlideshowToTikTok now takes `privacy`: 'draft' = MEDIA_UPLOAD + SELF_ONLY (TikTok inbox, unchanged default); 'public' = DIRECT_POST + PUBLIC_TO_EVERYONE + auto_add_music:true (TikTok auto-picks a song). Public path first calls creator_info/query and, if PUBLIC_TO_EVERYONE isn't in privacy_level_options (i.e. app not audited), throws PublishError code 'public_not_allowed' with a clear message instead of silently drafting.
+- Router stores/returns privacy per post; scheduler selects + passes it; manual /api/tiktok/publish accepts optional privacy (defaults draft, so existing manual flow unchanged).
+- Modal: per-batch "Send to drafts" / "Post to public" toggle with a hint (inbox vs live+music, audit caveat, Music Usage Confirmation). List rows show "· Draft/Public" next to the time.
+- HARD DEPENDENCY: public/direct posting only works once the TikTok app passes TikTok's Content Posting API audit. Until then, public posts fail with 'public_not_allowed'; drafts work today.
+- Verified: frontend build OK; backend node --check OK.
