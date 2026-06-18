@@ -21,7 +21,7 @@ async function claimDuePosts() {
          limit $1
          for update skip locked
       )
-      returning id, user_id, slideshow_id, caption`,
+      returning id, user_id, slideshow_id, caption, privacy`,
     [BATCH]
   )
   return rows
@@ -38,6 +38,7 @@ async function tick() {
           userId: post.user_id,
           slideshowId: post.slideshow_id,
           caption: post.caption,
+          privacy: post.privacy,
         })
         await pool.query(
           `update public.scheduled_posts

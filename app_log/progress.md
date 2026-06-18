@@ -566,3 +566,12 @@
 - API: GET/POST/PATCH/DELETE /api/scheduled-posts (POST gated to paid via isPaidUser; PATCH/DELETE only act on pending/failed). vercel.json rewrites added for same-origin reach.
 - Note: a dormant `public.autopilots` table (schedule_cron/next_run_at) from an earlier recurring-cron attempt was left untouched — different model.
 - Verified: frontend `npm run build` OK; backend node --check OK on all changed files. End-to-end posting needs the user's connected TikTok + a scheduled time to elapse.
+
+## 2026-06-17 — Scheduled posts: draft vs public choice + auto-add music
+- Files changed: backend/src/lib/tiktok-publish.js, backend/src/routes/tiktok.js, backend/src/routes/scheduled-posts.js, backend/src/lib/scheduler.js, frontend/src/components/dashboard/CreateScheduleModal.jsx, frontend/src/pages/dashboard/ScheduledPostsPage.jsx, frontend/styles.css
+- DB: added `privacy text not null default 'draft' check (privacy in ('draft','public'))` to public.scheduled_posts.
+- publishSlideshowToTikTok now takes `privacy`: 'draft' = MEDIA_UPLOAD + SELF_ONLY (TikTok inbox, unchanged default); 'public' = DIRECT_POST + PUBLIC_TO_EVERYONE + auto_add_music:true (TikTok auto-picks a song). Public path first calls creator_info/query and, if PUBLIC_TO_EVERYONE isn't in privacy_level_options (i.e. app not audited), throws PublishError code 'public_not_allowed' with a clear message instead of silently drafting.
+- Router stores/returns privacy per post; scheduler selects + passes it; manual /api/tiktok/publish accepts optional privacy (defaults draft, so existing manual flow unchanged).
+- Modal: per-batch "Send to drafts" / "Post to public" toggle with a hint (inbox vs live+music, audit caveat, Music Usage Confirmation). List rows show "· Draft/Public" next to the time.
+- HARD DEPENDENCY: public/direct posting only works once the TikTok app passes TikTok's Content Posting API audit. Until then, public posts fail with 'public_not_allowed'; drafts work today.
+- Verified: frontend build OK; backend node --check OK.

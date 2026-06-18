@@ -180,10 +180,10 @@ tiktokRouter.post('/publish', async (req, res, next) => {
     const user = await getSessionUser(req)
     if (!user) return res.status(401).json({ error: 'Unauthorized' })
 
-    const { slideshowId, caption } = req.body || {}
+    const { slideshowId, caption, privacy } = req.body || {}
     if (!slideshowId) return res.status(400).json({ error: 'slideshowId is required' })
 
-    const result = await publishSlideshowToTikTok({ userId: user.id, slideshowId, caption })
+    const result = await publishSlideshowToTikTok({ userId: user.id, slideshowId, caption, privacy })
     res.json({ ok: true, ...result })
   } catch (e) {
     if (e instanceof PublishError) {

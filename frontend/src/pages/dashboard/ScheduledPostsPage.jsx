@@ -69,7 +69,9 @@ export default function ScheduledPostsPage() {
               </div>
               <div className="schedule-row__main">
                 <span className="schedule-row__name">{p.slideshow_name || 'Deleted slideshow'}</span>
-                <span className="schedule-row__when">{formatWhen(p.scheduled_at)}</span>
+                <span className="schedule-row__when">
+                  {formatWhen(p.scheduled_at)} · {p.privacy === 'public' ? 'Public' : 'Draft'}
+                </span>
                 {p.caption && <span className="schedule-row__caption">{p.caption}</span>}
                 {p.status === 'failed' && p.error && (
                   <span className="schedule-row__err">{p.error}</span>

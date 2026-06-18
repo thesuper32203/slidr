@@ -13,6 +13,7 @@ export default function CreateScheduleModal({ onClose, onScheduled }) {
   const [status, setStatus] = useState(null) // null = loading tiktok status
   const [slideshows, setSlideshows] = useState(null)
   const [picks, setPicks] = useState(() => new Map()) // id -> { show, scheduledAt, caption }
+  const [privacy, setPrivacy] = useState('draft') // 'draft' | 'public'
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
@@ -63,6 +64,7 @@ export default function CreateScheduleModal({ onClose, onScheduled }) {
           slideshowId: p.show.id,
           scheduledAt: new Date(p.scheduledAt).toISOString(),
           caption: p.caption,
+          privacy,
         })),
       })
       onScheduled?.()
@@ -118,6 +120,32 @@ export default function CreateScheduleModal({ onClose, onScheduled }) {
                     <span className="tiktok-post__count">{s.slide_count} slides</span>
                   </button>
                 ))}
+              </div>
+            )}
+
+            {picks.size > 0 && (
+              <div className="schedule-modal__destination">
+                <div className="schedule-toggle" role="radiogroup" aria-label="Where to post">
+                  <button
+                    type="button"
+                    className={`schedule-toggle__opt${privacy === 'draft' ? ' is-active' : ''}`}
+                    onClick={() => setPrivacy('draft')}
+                  >
+                    Send to drafts
+                  </button>
+                  <button
+                    type="button"
+                    className={`schedule-toggle__opt${privacy === 'public' ? ' is-active' : ''}`}
+                    onClick={() => setPrivacy('public')}
+                  >
+                    Post to public
+                  </button>
+                </div>
+                <p className="schedule-modal__hint">
+                  {privacy === 'draft'
+                    ? 'Lands in your TikTok inbox — you finish posting in the app.'
+                    : 'Posts live to your profile with TikTok auto-adding music. Requires a TikTok-approved (audited) app; otherwise it will fail with a notice. By posting you agree to TikTok’s Music Usage Confirmation.'}
+                </p>
               </div>
             )}
 

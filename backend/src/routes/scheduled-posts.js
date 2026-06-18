@@ -19,7 +19,7 @@ scheduledPostsRouter.use(async (req, res, next) => {
 scheduledPostsRouter.get('/', async (req, res, next) => {
   try {
     const { rows } = await pool.query(
-      `select sp.id, sp.slideshow_id, sp.caption, sp.scheduled_at, sp.status,
+      `select sp.id, sp.slideshow_id, sp.caption, sp.scheduled_at, sp.status, sp.privacy,
               sp.tiktok_publish_id, sp.error, sp.posted_at, sp.created_at,
               s.name as slideshow_name, s.thumbnail_url
          from public.scheduled_posts sp
@@ -37,6 +37,7 @@ scheduledPostsRouter.get('/', async (req, res, next) => {
       caption: r.caption,
       scheduled_at: r.scheduled_at,
       status: r.status,
+      privacy: r.privacy,
       publish_id: r.tiktok_publish_id,
       error: r.error,
       posted_at: r.posted_at,
@@ -71,6 +72,7 @@ scheduledPostsRouter.post('/', async (req, res, next) => {
         slideshowId: String(slideshowId),
         scheduledAt: when.toISOString(),
         caption: (it.caption || '').trim().slice(0, 2000) || null,
+        privacy: it.privacy === 'public' ? 'public' : 'draft',
       })
     }
 
@@ -88,9 +90,9 @@ scheduledPostsRouter.post('/', async (req, res, next) => {
     const inserted = []
     for (const c of cleaned) {
       const { rows } = await pool.query(
-        `insert into public.scheduled_posts (user_id, slideshow_id, caption, scheduled_at, status)
-         values ($1, $2, $3, $4, 'pending') returning id`,
-        [req.user.id, c.slideshowId, c.caption, c.scheduledAt]
+        `insert into public.scheduled_posts (user_id, slideshow_id, caption, scheduled_at, privacy, status)
+         values ($1, $2, $3, $4, $5, 'pending') returning id`,
+        [req.user.id, c.slideshowId, c.caption, c.scheduledAt, c.privacy]
       )
       inserted.push(rows[0].id)
     }

@@ -1596,6 +1596,27 @@ img, svg { display: block; }
 
 /* ---------- Schedule modal ---------- */
 .schedule-modal { max-width: 600px; }
+.schedule-modal__destination { margin: 6px 0 2px; }
+.schedule-toggle {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+.schedule-toggle__opt {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.schedule-toggle__opt.is-active { background: var(--accent); color: #1a1206; }
+.schedule-modal__hint { font-size: 12px; color: var(--faint); margin: 8px 0 0; line-height: 1.5; }
 .schedule-modal__picks {
   display: flex;
   flex-direction: column;

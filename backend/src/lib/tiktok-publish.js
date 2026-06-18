@@ -89,12 +89,39 @@ export async function pollPublishStatus(token, publishId, { attempts = 6, interv
   return { failed: false, status: 'PROCESSING' }
 }
 
+// Query the creator's posting capabilities. Direct (public) posts must use a
+// privacy level the account actually allows; unaudited apps only ever get
+// SELF_ONLY back here, which is how we detect "can't post publicly yet".
+async function fetchCreatorInfo(token, userId) {
+  const r = await fetch('https://open.tiktokapis.com/v2/post/publish/creator_info/query/', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json; charset=UTF-8',
+    },
+  })
+  const data = await r.json()
+  logInfo('tiktok.creator_info', {
+    userId,
+    httpStatus: r.status,
+    privacyOptions: data?.data?.privacy_level_options ?? null,
+    tiktokCode: data?.error?.code ?? null,
+    tiktokMessage: data?.error?.message ?? null,
+  })
+  if (data?.error && data.error.code && data.error.code !== 'ok') {
+    throw new PublishError(data.error.message || 'Could not load TikTok account info', data.error.code, 502)
+  }
+  return data?.data ?? {}
+}
+
 // Core publish flow shared by the on-demand route (POST /api/tiktok/publish)
 // and the scheduler worker. Resolves a slideshow's rendered slides, pushes them
 // to the tiktok-media bucket, hands the public URLs to TikTok's PULL_FROM_URL
-// init, and polls until the draft lands. Throws PublishError on expected
-// failures; returns { publish_id, status } on success.
-export async function publishSlideshowToTikTok({ userId, slideshowId, caption }) {
+// init, and polls until it lands. `privacy` is 'draft' (MEDIA_UPLOAD -> the
+// user's TikTok inbox, default) or 'public' (DIRECT_POST -> live, with TikTok
+// auto-adding music). Throws PublishError on expected failures; returns
+// { publish_id, status } on success.
+export async function publishSlideshowToTikTok({ userId, slideshowId, caption, privacy = 'draft' }) {
   const showRes = await pool.query(
     'select id, name from public.slideshows where id = $1 and user_id = $2',
     [slideshowId, userId]
@@ -138,9 +165,44 @@ export async function publishSlideshowToTikTok({ userId, slideshowId, caption })
     })
   )
 
+  const title = caption || showRes.rows[0].name || ''
+  const isPublic = privacy === 'public'
+
+  let postMode
+  let postInfo
+  if (isPublic) {
+    // Direct post must use a privacy level the account allows. Unaudited apps
+    // only get SELF_ONLY, so this is where "public" cleanly fails until the
+    // TikTok app passes the Content Posting audit.
+    const info = await fetchCreatorInfo(token, userId)
+    const options = info.privacy_level_options || []
+    if (!options.includes('PUBLIC_TO_EVERYONE')) {
+      throw new PublishError(
+        'This TikTok app can only post privately (to drafts) until it passes TikTok’s Content Posting audit. Public posting isn’t available yet.',
+        'public_not_allowed',
+        400
+      )
+    }
+    postMode = 'DIRECT_POST'
+    postInfo = {
+      title,
+      privacy_level: 'PUBLIC_TO_EVERYONE',
+      disable_comment: false,
+      auto_add_music: true,
+    }
+  } else {
+    postMode = 'MEDIA_UPLOAD'
+    postInfo = {
+      title,
+      privacy_level: 'SELF_ONLY',
+    }
+  }
+
   logInfo('tiktok.publish.init.request', {
     userId,
     slideshowId,
+    privacy,
+    postMode,
     slideCount: photoImages.length,
     firstImageUrl: photoImages[0] ?? null,
   })
@@ -152,16 +214,13 @@ export async function publishSlideshowToTikTok({ userId, slideshowId, caption })
       'Content-Type': 'application/json; charset=UTF-8',
     },
     body: JSON.stringify({
-      post_info: {
-        title: caption || showRes.rows[0].name || '',
-        privacy_level: 'SELF_ONLY',
-      },
+      post_info: postInfo,
       source_info: {
         source: 'PULL_FROM_URL',
         photo_cover_index: 0,
         photo_images: photoImages,
       },
-      post_mode: 'MEDIA_UPLOAD',
+      post_mode: postMode,
       media_type: 'PHOTO',
     }),
   })
