@@ -14,6 +14,7 @@ import ScriptCollectionDetailPage from './pages/dashboard/ScriptCollectionDetail
 import SlideshowsPage from './pages/dashboard/SlideshowsPage'
 import CreateSlideshowPage from './pages/dashboard/CreateSlideshowPage'
 import SlideshowDetailPage from './pages/dashboard/SlideshowDetailPage'
+import ScheduledPostsPage from './pages/dashboard/ScheduledPostsPage'
 import SettingsPage from './pages/dashboard/SettingsPage'
 import DeveloperPage from './pages/dashboard/DeveloperPage'
 import McpPage from './pages/dashboard/McpPage'
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="slideshows" element={<SlideshowsPage />} />
           <Route path="slideshows/create" element={<CreateSlideshowPage />} />
           <Route path="slideshows/:slideshowId" element={<SlideshowDetailPage />} />
+          <Route path="scheduled" element={<ScheduledPostsPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="developer" element={<DeveloperPage />} />
           <Route path="mcp" element={<McpPage />} />
