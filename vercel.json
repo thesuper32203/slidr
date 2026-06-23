@@ -2,6 +2,7 @@
   "installCommand": "npm install && npm install --prefix frontend",
   "buildCommand": "npm run build --prefix frontend",
   "outputDirectory": "frontend/dist",
+  "cleanUrls": true,
   "functions": { "api/mcp.js": { "maxDuration": 60 } },
   "headers": [
     {
