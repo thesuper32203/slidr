@@ -77,6 +77,7 @@ function DeltaBadge({ delta }) {
 }
 
 function TrendChart({ series, postSeries, metric, range, onRange }) {
+  const [hover, setHover] = useState(null)
   const rangeButtons = (
     <div className="an-chart__range an-seg" role="tablist" aria-label="Timeframe">
       {RANGES.map((r) => (
@@ -118,6 +119,16 @@ function TrendChart({ series, postSeries, metric, range, onRange }) {
   // Y-axis ticks: highest / middle / lowest value across the timeframe.
   const tickVals = max === min ? [max] : [max, (max + min) / 2, min]
   const ticks = tickVals.map((v) => ({ v, top: (y(v) / H) * 100 }))
+  // Hover points in % of the SVG box (which the overlay matches exactly).
+  const hoverPts = pts.map((v, i) => ({
+    xPct: ((PAD + (i / (pts.length - 1)) * (W - PAD * 2)) / W) * 100,
+    yPct: (y(v) / H) * 100,
+    value: v,
+    date: series2[i].date,
+  }))
+  const metricLabel = METRICS.find((m) => m.key === metric)?.label || metric
+  const fmtFull = (s) => new Date(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+  const hp = hover != null ? hoverPts[hover] : null
   return (
     <div className="an-chart">
       <div className="an-chart__plot">
@@ -140,6 +151,25 @@ function TrendChart({ series, postSeries, metric, range, onRange }) {
           <path d={area} fill="url(#anFill)" />
           <path d={line} fill="none" stroke="var(--accent)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </svg>
+        <div
+          className="an-chart__overlay"
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect()
+            const f = (e.clientX - rect.left) / rect.width
+            const approx = ((f * W - PAD) / (W - PAD * 2)) * (pts.length - 1)
+            setHover(Math.max(0, Math.min(pts.length - 1, Math.round(approx))))
+          }}
+          onMouseLeave={() => setHover(null)}
+        >
+          {hp && <div className="an-chart__cursor" style={{ left: `${hp.xPct}%` }} />}
+          {hp && <div className="an-chart__dot" style={{ left: `${hp.xPct}%`, top: `${hp.yPct}%` }} />}
+          {hp && (
+            <div className={`an-chart__tip ${hp.xPct > 60 ? 'is-left' : ''}`} style={{ left: `${hp.xPct}%`, top: `${hp.yPct}%` }}>
+              <strong>{formatNum(hp.value)}</strong>
+              <span>{metricLabel} · {fmtFull(hp.date)}</span>
+            </div>
+          )}
+        </div>
       </div>
       <div className="an-chart__axis">
         <span>{fmtDate(series2[0].date)}</span>

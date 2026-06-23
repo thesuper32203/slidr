@@ -600,3 +600,7 @@
 ## 2026-06-23 — Timeframe buttons moved into the graph
 - Files changed: frontend/src/pages/dashboard/DashboardPage.jsx, frontend/styles.css
 - Moved the 7/30/90/all-time segmented control from above the Performance section into the bottom-right corner of the chart (overlaid on the plot, with a translucent backdrop). Buttons also render in the empty/"trends build up" state so range is always switchable. Replaced the earlier engraved timeframe watermark.
+
+## 2026-06-23 — Trend chart hover tooltip
+- Files changed: frontend/src/pages/dashboard/DashboardPage.jsx, frontend/styles.css
+- Added an interactive hover overlay on the trend chart: tracks the mouse, snaps to the nearest data point, draws a vertical cursor line + dot, and shows a tooltip with the metric value and full date. Tooltip flips left near the right edge to avoid clipping. Overlay sits below the corner timeframe buttons so they stay clickable.
