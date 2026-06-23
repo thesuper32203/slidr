@@ -5,6 +5,10 @@ import Home from './pages/Home'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import McpSetup from './pages/McpSetup'
+import HowToMakeTikTokSlideshow from './pages/HowToMakeTikTokSlideshow'
+import TikTokSlideshowIdeas from './pages/TikTokSlideshowIdeas'
+import HowToScheduleTikTokPosts from './pages/HowToScheduleTikTokPosts'
+import SlideshowVsVideo from './pages/SlideshowVsVideo'
 import FeedbackButton from './components/FeedbackButton'
 
 function RootLayout() {
@@ -31,6 +35,10 @@ export const routes = [
       { path: 'privacy', element: <Privacy /> },
       { path: 'terms', element: <Terms /> },
       { path: 'mcp', element: <McpSetup /> },
+      { path: 'how-to-make-a-tiktok-slideshow', element: <HowToMakeTikTokSlideshow /> },
+      { path: 'tiktok-photo-slideshow-ideas', element: <TikTokSlideshowIdeas /> },
+      { path: 'how-to-schedule-tiktok-posts', element: <HowToScheduleTikTokPosts /> },
+      { path: 'tiktok-slideshow-vs-video', element: <SlideshowVsVideo /> },
       { path: 'login', lazy: lazy(() => import('./pages/Login')) },
       { path: 'signup', lazy: lazy(() => import('./pages/Signup')) },
       { path: 'onboarding', lazy: lazy(() => import('./pages/Onboarding')) },

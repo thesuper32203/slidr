@@ -21,12 +21,12 @@ export default function Footer() {
             </ul>
           </div>
           <div className="footer__col">
-            <h4>Company</h4>
+            <h4>Guides</h4>
             <ul>
-              <li><a href="#">About</a></li>
-              <li><a href="#">Blog</a></li>
-              <li><a href="#">Careers</a></li>
-              <li><a href="#">Contact</a></li>
+              <li><Link to="/how-to-make-a-tiktok-slideshow">Make a slideshow</Link></li>
+              <li><Link to="/tiktok-photo-slideshow-ideas">Slideshow ideas</Link></li>
+              <li><Link to="/how-to-schedule-tiktok-posts">Schedule posts</Link></li>
+              <li><Link to="/tiktok-slideshow-vs-video">Slideshow vs video</Link></li>
             </ul>
           </div>
           <div className="footer__col">

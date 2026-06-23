@@ -1,10 +1,17 @@
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import SeoHead from '../components/SeoHead'
 
 export default function Terms() {
   return (
     <>
+      <SeoHead
+        title="Terms of Service | Slidr"
+        description="The terms that govern your use of Slidr, the TikTok slideshow automation tool."
+        path="/terms"
+        ogType="website"
+      />
       <Navbar />
 
       <section className="legal-hero">

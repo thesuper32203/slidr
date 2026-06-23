@@ -1,5 +1,12 @@
 # Progress Log
 
+## 2026-06-23 — AEO content pages + per-page SEO head migration
+- Files changed: frontend/src/components/SeoHead.jsx (new), frontend/src/components/ContentLayout.jsx (new), frontend/src/pages/HowToMakeTikTokSlideshow.jsx (new), frontend/src/pages/TikTokSlideshowIdeas.jsx (new), frontend/src/pages/HowToScheduleTikTokPosts.jsx (new), frontend/src/pages/SlideshowVsVideo.jsx (new), frontend/src/App.jsx, frontend/vite.config.js, frontend/index.html, frontend/src/pages/{Home,Privacy,Terms,McpSetup}.jsx, frontend/src/components/Footer.jsx, frontend/public/sitemap.xml
+- Built the 4 answer-first content pages from AI-OVERVIEW-HANDOFF.md (how-to-make / ideas / how-to-schedule / slideshow-vs-video). Each is a new eager route, added to vite.config PRERENDER whitelist, prerenders to static HTML (387–668 words, h1, TOC, internal links). Reused legal* CSS — no new styles. Article JSON-LD via shared SeoHead (no FAQPage/HowTo schema by design).
+- Migrated SEO head off hardcoded index.html into per-page vite-react-ssg <Head> (SeoHead component). index.html now holds only invariant tags + a fallback <title> for the app shell. Home/Privacy/Terms/Mcp each got their own SeoHead so they don't regress (Home keeps the SoftwareApplication JSON-LD + og:type=website). Fixes the duplicate/conflicting canonical that the naive approach produced.
+- Footer "Company" dead-link column replaced with a "Guides" column linking the 4 pages; sitemap.xml expanded to all 8 public URLs.
+- Verified: `npm run build` prerenders all 8 pages; head audit shows exactly 1 self-canonical, page-specific title first, 1 OG set, correct JSON-LD per page. vite preview: clean hydration (no console warnings), 550 visible words, no horizontal overflow, correct runtime document.title + single canonical.
+
 ## 2026-06-17 — Enable promotion codes on Stripe checkout
 - Files changed: backend/src/routes/billing.js
 - Added `allow_promotion_codes: true` to the checkout session so a promo-code field appears on the hosted Checkout page. Enables launch discounts and lets a 100%-off coupon run a real $0 subscription end-to-end (validates the live webhook → DB plan flip without spending money).

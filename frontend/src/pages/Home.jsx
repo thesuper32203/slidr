@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useSession } from '../lib/auth-client'
+import SeoHead from '../components/SeoHead'
 import Banner from '../components/Banner'
 import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
@@ -59,6 +60,23 @@ export default function Home() {
 
   return (
     <>
+      <SeoHead
+        title="Slidr — TikTok Slideshow Automation"
+        description="Slidr automates TikTok photo slideshows — generate images, add captions, and schedule slideshow posts to TikTok in minutes."
+        path="/"
+        ogType="website"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: 'Slidr',
+          applicationCategory: 'MultimediaApplication',
+          operatingSystem: 'Web',
+          url: 'https://slidr.cloud/',
+          description: 'Slidr automates TikTok photo slideshows — generate images, add captions, and schedule slideshow posts to TikTok in minutes.',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          publisher: { '@type': 'Organization', name: 'Slidr', url: 'https://slidr.cloud/' },
+        }}
+      />
       <Banner />
       <Navbar />
       <Hero />

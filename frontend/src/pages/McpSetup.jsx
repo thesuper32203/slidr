@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import SeoHead from '../components/SeoHead'
 
 const SERVER_URL = 'https://slidr.cloud/api/mcp'
 
@@ -46,6 +47,12 @@ const TOOL_GROUPS = [
 export default function McpSetup() {
   return (
     <>
+      <SeoHead
+        title="Connect Slidr to AI Agents over MCP | Slidr"
+        description="Set up Slidr's MCP server so AI agents can build TikTok photo slideshows for you — create albums, write captions, and render slideshows programmatically."
+        path="/mcp"
+        ogType="website"
+      />
       <Navbar />
 
       <section className="mcp-hero">

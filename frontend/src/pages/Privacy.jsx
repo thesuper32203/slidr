@@ -1,10 +1,17 @@
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import SeoHead from '../components/SeoHead'
 
 export default function Privacy() {
   return (
     <>
+      <SeoHead
+        title="Privacy Policy | Slidr"
+        description="How Slidr collects, uses, and protects your data when you use our TikTok slideshow automation tool. We don't sell your data or train models on your photos."
+        path="/privacy"
+        ogType="website"
+      />
       <Navbar />
 
       <section className="legal-hero">
