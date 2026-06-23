@@ -69,7 +69,7 @@
       "source_file": "api/dev-login.js",
       "source_location": "L1",
       "id": "api_dev_login_js",
-      "community": 39,
+      "community": 38,
       "norm_label": "dev-login.js"
     },
     {
@@ -78,7 +78,7 @@
       "source_file": "api/dev-login.js",
       "source_location": "L7",
       "id": "api_dev_login_islocalhost",
-      "community": 39,
+      "community": 38,
       "norm_label": "islocalhost()"
     },
     {
@@ -87,7 +87,7 @@
       "source_file": "api/dev-login.js",
       "source_location": "L12",
       "id": "api_dev_login_handler",
-      "community": 39,
+      "community": 38,
       "norm_label": "handler()"
     },
     {
@@ -195,7 +195,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L1",
       "id": "api_mcppy_py",
-      "community": 6,
+      "community": 7,
       "norm_label": "mcppy.py"
     },
     {
@@ -204,7 +204,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L19",
       "id": "api_mcppy_connect",
-      "community": 6,
+      "community": 7,
       "norm_label": "_connect()"
     },
     {
@@ -213,7 +213,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L23",
       "id": "api_mcppy_get_user_id",
-      "community": 6,
+      "community": 7,
       "norm_label": "get_user_id()"
     },
     {
@@ -222,7 +222,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L40",
       "id": "api_mcppy_get_user",
-      "community": 6,
+      "community": 7,
       "norm_label": "get_user()"
     },
     {
@@ -231,7 +231,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L53",
       "id": "api_mcppy_handler",
-      "community": 6,
+      "community": 7,
       "norm_label": "handler"
     },
     {
@@ -240,7 +240,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "",
       "id": "basehttprequesthandler",
-      "community": 6,
+      "community": 7,
       "norm_label": "basehttprequesthandler"
     },
     {
@@ -249,7 +249,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L54",
       "id": "api_mcppy_handler_cors",
-      "community": 6,
+      "community": 7,
       "norm_label": "._cors()"
     },
     {
@@ -258,7 +258,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L60",
       "id": "api_mcppy_handler_send",
-      "community": 6,
+      "community": 7,
       "norm_label": "._send()"
     },
     {
@@ -267,7 +267,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L72",
       "id": "api_mcppy_handler_unauthorized",
-      "community": 6,
+      "community": 7,
       "norm_label": "._unauthorized()"
     },
     {
@@ -276,7 +276,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L79",
       "id": "api_mcppy_handler_user_id",
-      "community": 6,
+      "community": 7,
       "norm_label": "._user_id()"
     },
     {
@@ -285,7 +285,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L84",
       "id": "api_mcppy_handler_do_options",
-      "community": 6,
+      "community": 7,
       "norm_label": ".do_options()"
     },
     {
@@ -294,7 +294,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L89",
       "id": "api_mcppy_handler_do_delete",
-      "community": 6,
+      "community": 7,
       "norm_label": ".do_delete()"
     },
     {
@@ -303,7 +303,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L94",
       "id": "api_mcppy_handler_do_get",
-      "community": 6,
+      "community": 7,
       "norm_label": ".do_get()"
     },
     {
@@ -312,7 +312,7 @@
       "source_file": "api/mcppy.py",
       "source_location": "L100",
       "id": "api_mcppy_handler_do_post",
-      "community": 6,
+      "community": 7,
       "norm_label": ".do_post()"
     },
     {
@@ -321,7 +321,7 @@
       "source_file": "api/oauth-authorization-server.js",
       "source_location": "L1",
       "id": "api_oauth_authorization_server_js",
-      "community": 58,
+      "community": 57,
       "norm_label": "oauth-authorization-server.js"
     },
     {
@@ -330,7 +330,7 @@
       "source_file": "api/oauth-authorization-server.js",
       "source_location": "L12",
       "id": "api_oauth_authorization_server_handler",
-      "community": 58,
+      "community": 57,
       "norm_label": "handler()"
     },
     {
@@ -339,7 +339,7 @@
       "source_file": "api/oauth-protected-resource.js",
       "source_location": "L1",
       "id": "api_oauth_protected_resource_js",
-      "community": 59,
+      "community": 58,
       "norm_label": "oauth-protected-resource.js"
     },
     {
@@ -348,7 +348,7 @@
       "source_file": "api/oauth-protected-resource.js",
       "source_location": "L1",
       "id": "api_oauth_protected_resource_handler",
-      "community": 59,
+      "community": 58,
       "norm_label": "handler()"
     },
     {
@@ -411,7 +411,7 @@
       "source_file": "api/auth/[...all].js",
       "source_location": "L1",
       "id": "api_auth_all_js",
-      "community": 40,
+      "community": 39,
       "norm_label": "[...all].js"
     },
     {
@@ -420,7 +420,7 @@
       "source_file": "api/auth/[...all].js",
       "source_location": "L3",
       "id": "auth_all_bufferbody",
-      "community": 40,
+      "community": 39,
       "norm_label": "bufferbody()"
     },
     {
@@ -429,7 +429,7 @@
       "source_file": "api/auth/[...all].js",
       "source_location": "L12",
       "id": "auth_all_handler",
-      "community": 40,
+      "community": 39,
       "norm_label": "handler()"
     },
     {
@@ -510,7 +510,7 @@
       "source_file": "api/_lib/db.js",
       "source_location": "L1",
       "id": "api_lib_db_js",
-      "community": 77,
+      "community": 76,
       "norm_label": "db.js"
     },
     {
@@ -591,7 +591,7 @@
       "source_file": "backend/src/index.js",
       "source_location": "L1",
       "id": "backend_src_index_js",
-      "community": 78,
+      "community": 77,
       "norm_label": "index.js"
     },
     {
@@ -627,7 +627,7 @@
       "source_file": "backend/src/lib/db.js",
       "source_location": "L1",
       "id": "backend_src_lib_db_js",
-      "community": 79,
+      "community": 78,
       "norm_label": "db.js"
     },
     {
@@ -735,7 +735,7 @@
       "source_file": "backend/src/lib/plans.js",
       "source_location": "L13",
       "id": "lib_plans_planforpriceid",
-      "community": 12,
+      "community": 13,
       "norm_label": "planforpriceid()"
     },
     {
@@ -879,7 +879,7 @@
       "source_file": "backend/src/lib/stripe.js",
       "source_location": "L1",
       "id": "backend_src_lib_stripe_js",
-      "community": 12,
+      "community": 13,
       "norm_label": "stripe.js"
     },
     {
@@ -888,7 +888,7 @@
       "source_file": "backend/src/lib/stripe.js",
       "source_location": "L8",
       "id": "lib_stripe_stripeready",
-      "community": 12,
+      "community": 13,
       "norm_label": "stripeready()"
     },
     {
@@ -897,7 +897,7 @@
       "source_file": "backend/src/lib/stripe.js",
       "source_location": "L12",
       "id": "lib_stripe_stripe",
-      "community": 12,
+      "community": 13,
       "norm_label": "stripe()"
     },
     {
@@ -1050,7 +1050,7 @@
       "source_file": "backend/src/routes/billing.js",
       "source_location": "L1",
       "id": "backend_src_routes_billing_js",
-      "community": 12,
+      "community": 13,
       "norm_label": "billing.js"
     },
     {
@@ -1059,7 +1059,7 @@
       "source_file": "backend/src/routes/billing.js",
       "source_location": "L14",
       "id": "routes_billing_settingsurl",
-      "community": 12,
+      "community": 13,
       "norm_label": "settingsurl()"
     },
     {
@@ -1068,7 +1068,7 @@
       "source_file": "backend/src/routes/billing.js",
       "source_location": "L55",
       "id": "routes_billing_ensurecustomer",
-      "community": 12,
+      "community": 13,
       "norm_label": "ensurecustomer()"
     },
     {
@@ -1077,7 +1077,7 @@
       "source_file": "backend/src/routes/billing.js",
       "source_location": "L121",
       "id": "routes_billing_upsertfromsubscription",
-      "community": 12,
+      "community": 13,
       "norm_label": "upsertfromsubscription()"
     },
     {
@@ -1086,7 +1086,7 @@
       "source_file": "backend/src/routes/billing.js",
       "source_location": "L138",
       "id": "routes_billing_handlestripewebhook",
-      "community": 12,
+      "community": 13,
       "norm_label": "handlestripewebhook()"
     },
     {
@@ -1095,7 +1095,7 @@
       "source_file": "backend/src/routes/feedback.js",
       "source_location": "L1",
       "id": "backend_src_routes_feedback_js",
-      "community": 60,
+      "community": 59,
       "norm_label": "feedback.js"
     },
     {
@@ -1104,7 +1104,7 @@
       "source_file": "backend/src/routes/feedback.js",
       "source_location": "L7",
       "id": "routes_feedback_getratelimitkey",
-      "community": 60,
+      "community": 59,
       "norm_label": "getratelimitkey()"
     },
     {
@@ -1194,7 +1194,7 @@
       "source_file": "frontend/vite.config.js",
       "source_location": "L1",
       "id": "frontend_vite_config_js",
-      "community": 61,
+      "community": 60,
       "norm_label": "vite.config.js"
     },
     {
@@ -1203,7 +1203,7 @@
       "source_file": "frontend/vite.config.js",
       "source_location": "L28",
       "id": "frontend_vite_config_buildproxy",
-      "community": 61,
+      "community": 60,
       "norm_label": "buildproxy()"
     },
     {
@@ -1212,7 +1212,7 @@
       "source_file": "frontend/src/App.jsx",
       "source_location": "L1",
       "id": "frontend_src_app_jsx",
-      "community": 27,
+      "community": 26,
       "norm_label": "app.jsx"
     },
     {
@@ -1221,7 +1221,7 @@
       "source_file": "frontend/src/App.jsx",
       "source_location": "L26",
       "id": "src_app_app",
-      "community": 27,
+      "community": 26,
       "norm_label": "app()"
     },
     {
@@ -1230,7 +1230,7 @@
       "source_file": "frontend/src/main.jsx",
       "source_location": "L1",
       "id": "frontend_src_main_jsx",
-      "community": 80,
+      "community": 79,
       "norm_label": "main.jsx"
     },
     {
@@ -1239,7 +1239,7 @@
       "source_file": "frontend/src/components/Banner.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_banner_jsx",
-      "community": 41,
+      "community": 40,
       "norm_label": "banner.jsx"
     },
     {
@@ -1248,7 +1248,7 @@
       "source_file": "frontend/src/components/Banner.jsx",
       "source_location": "L3",
       "id": "components_banner_banner",
-      "community": 41,
+      "community": 40,
       "norm_label": "banner()"
     },
     {
@@ -1257,7 +1257,7 @@
       "source_file": "frontend/src/components/CTAStrip.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_ctastrip_jsx",
-      "community": 28,
+      "community": 27,
       "norm_label": "ctastrip.jsx"
     },
     {
@@ -1266,7 +1266,7 @@
       "source_file": "frontend/src/components/CTAStrip.jsx",
       "source_location": "L3",
       "id": "components_ctastrip_ctastrip",
-      "community": 28,
+      "community": 27,
       "norm_label": "ctastrip()"
     },
     {
@@ -1275,7 +1275,7 @@
       "source_file": "frontend/src/components/FAQ.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_faq_jsx",
-      "community": 42,
+      "community": 41,
       "norm_label": "faq.jsx"
     },
     {
@@ -1284,7 +1284,7 @@
       "source_file": "frontend/src/components/FAQ.jsx",
       "source_location": "L24",
       "id": "components_faq_faq",
-      "community": 42,
+      "community": 41,
       "norm_label": "faq()"
     },
     {
@@ -1293,7 +1293,7 @@
       "source_file": "frontend/src/components/Features.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_features_jsx",
-      "community": 43,
+      "community": 42,
       "norm_label": "features.jsx"
     },
     {
@@ -1302,7 +1302,7 @@
       "source_file": "frontend/src/components/Features.jsx",
       "source_location": "L36",
       "id": "components_features_features",
-      "community": 43,
+      "community": 42,
       "norm_label": "features()"
     },
     {
@@ -1311,7 +1311,7 @@
       "source_file": "frontend/src/components/FeedbackButton.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_feedbackbutton_jsx",
-      "community": 62,
+      "community": 61,
       "norm_label": "feedbackbutton.jsx"
     },
     {
@@ -1320,7 +1320,7 @@
       "source_file": "frontend/src/components/FeedbackButton.jsx",
       "source_location": "L3",
       "id": "components_feedbackbutton_feedbackbutton",
-      "community": 62,
+      "community": 61,
       "norm_label": "feedbackbutton()"
     },
     {
@@ -1329,7 +1329,7 @@
       "source_file": "frontend/src/components/Footer.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_footer_jsx",
-      "community": 29,
+      "community": 28,
       "norm_label": "footer.jsx"
     },
     {
@@ -1338,7 +1338,7 @@
       "source_file": "frontend/src/components/Footer.jsx",
       "source_location": "L3",
       "id": "components_footer_footer",
-      "community": 29,
+      "community": 28,
       "norm_label": "footer()"
     },
     {
@@ -1347,7 +1347,7 @@
       "source_file": "frontend/src/components/Hero.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_hero_jsx",
-      "community": 24,
+      "community": 23,
       "norm_label": "hero.jsx"
     },
     {
@@ -1356,7 +1356,7 @@
       "source_file": "frontend/src/components/Hero.jsx",
       "source_location": "L23",
       "id": "components_hero_phone",
-      "community": 24,
+      "community": 23,
       "norm_label": "phone()"
     },
     {
@@ -1365,7 +1365,7 @@
       "source_file": "frontend/src/components/Hero.jsx",
       "source_location": "L49",
       "id": "components_hero_hero",
-      "community": 24,
+      "community": 23,
       "norm_label": "hero()"
     },
     {
@@ -1374,7 +1374,7 @@
       "source_file": "frontend/src/components/HowItWorks.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_howitworks_jsx",
-      "community": 44,
+      "community": 43,
       "norm_label": "howitworks.jsx"
     },
     {
@@ -1383,7 +1383,7 @@
       "source_file": "frontend/src/components/HowItWorks.jsx",
       "source_location": "L7",
       "id": "components_howitworks_howitworks",
-      "community": 44,
+      "community": 43,
       "norm_label": "howitworks()"
     },
     {
@@ -1392,7 +1392,7 @@
       "source_file": "frontend/src/components/Marquee.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_marquee_jsx",
-      "community": 63,
+      "community": 62,
       "norm_label": "marquee.jsx"
     },
     {
@@ -1401,7 +1401,7 @@
       "source_file": "frontend/src/components/Marquee.jsx",
       "source_location": "L3",
       "id": "components_marquee_marquee",
-      "community": 63,
+      "community": 62,
       "norm_label": "marquee()"
     },
     {
@@ -1410,7 +1410,7 @@
       "source_file": "frontend/src/components/Navbar.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_navbar_jsx",
-      "community": 25,
+      "community": 24,
       "norm_label": "navbar.jsx"
     },
     {
@@ -1419,7 +1419,7 @@
       "source_file": "frontend/src/components/Navbar.jsx",
       "source_location": "L3",
       "id": "components_navbar_navbar",
-      "community": 25,
+      "community": 24,
       "norm_label": "navbar()"
     },
     {
@@ -1428,7 +1428,7 @@
       "source_file": "frontend/src/components/Pricing.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_pricing_jsx",
-      "community": 26,
+      "community": 25,
       "norm_label": "pricing.jsx"
     },
     {
@@ -1437,7 +1437,7 @@
       "source_file": "frontend/src/components/Pricing.jsx",
       "source_location": "L3",
       "id": "components_pricing_check",
-      "community": 26,
+      "community": 25,
       "norm_label": "check()"
     },
     {
@@ -1446,7 +1446,7 @@
       "source_file": "frontend/src/components/Pricing.jsx",
       "source_location": "L37",
       "id": "components_pricing_pricing",
-      "community": 26,
+      "community": 25,
       "norm_label": "pricing()"
     },
     {
@@ -1455,7 +1455,7 @@
       "source_file": "frontend/src/components/ProblemStat.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_problemstat_jsx",
-      "community": 64,
+      "community": 63,
       "norm_label": "problemstat.jsx"
     },
     {
@@ -1464,7 +1464,7 @@
       "source_file": "frontend/src/components/ProblemStat.jsx",
       "source_location": "L3",
       "id": "components_problemstat_problemstat",
-      "community": 64,
+      "community": 63,
       "norm_label": "problemstat()"
     },
     {
@@ -1473,7 +1473,7 @@
       "source_file": "frontend/src/components/ProtectedRoute.jsx",
       "source_location": "L1",
       "id": "c_users_thesu_vscode_projects_slidr_src_components_protectedroute_jsx",
-      "community": 45,
+      "community": 44,
       "norm_label": "protectedroute.jsx"
     },
     {
@@ -1482,7 +1482,7 @@
       "source_file": "frontend/src/components/ProtectedRoute.jsx",
       "source_location": "L4",
       "id": "components_protectedroute_protectedroute",
-      "community": 45,
+      "community": 44,
       "norm_label": "protectedroute()"
     },
     {
@@ -1491,7 +1491,7 @@
       "source_file": "frontend/src/components/dashboard/CreateAlbumModal.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dashboard_createalbummodal_jsx",
-      "community": 30,
+      "community": 29,
       "norm_label": "createalbummodal.jsx"
     },
     {
@@ -1500,7 +1500,7 @@
       "source_file": "frontend/src/components/dashboard/CreateAlbumModal.jsx",
       "source_location": "L4",
       "id": "dashboard_createalbummodal_createalbummodal",
-      "community": 30,
+      "community": 29,
       "norm_label": "createalbummodal()"
     },
     {
@@ -1509,7 +1509,7 @@
       "source_file": "frontend/src/components/dashboard/CreateScheduleModal.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dashboard_createschedulemodal_jsx",
-      "community": 46,
+      "community": 45,
       "norm_label": "createschedulemodal.jsx"
     },
     {
@@ -1518,7 +1518,7 @@
       "source_file": "frontend/src/components/dashboard/CreateScheduleModal.jsx",
       "source_location": "L6",
       "id": "dashboard_createschedulemodal_localmin",
-      "community": 46,
+      "community": 45,
       "norm_label": "localmin()"
     },
     {
@@ -1527,7 +1527,7 @@
       "source_file": "frontend/src/components/dashboard/CreateScheduleModal.jsx",
       "source_location": "L12",
       "id": "dashboard_createschedulemodal_createschedulemodal",
-      "community": 46,
+      "community": 45,
       "norm_label": "createschedulemodal()"
     },
     {
@@ -1536,7 +1536,7 @@
       "source_file": "frontend/src/components/dashboard/CreateScriptCollectionModal.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dashboard_createscriptcollectionmodal_jsx",
-      "community": 65,
+      "community": 64,
       "norm_label": "createscriptcollectionmodal.jsx"
     },
     {
@@ -1545,7 +1545,7 @@
       "source_file": "frontend/src/components/dashboard/CreateScriptCollectionModal.jsx",
       "source_location": "L4",
       "id": "dashboard_createscriptcollectionmodal_createscriptcollectionmodal",
-      "community": 65,
+      "community": 64,
       "norm_label": "createscriptcollectionmodal()"
     },
     {
@@ -1554,7 +1554,7 @@
       "source_file": "frontend/src/components/dashboard/EmptyState.jsx",
       "source_location": "L1",
       "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_emptystate_jsx",
-      "community": 47,
+      "community": 46,
       "norm_label": "emptystate.jsx"
     },
     {
@@ -1563,7 +1563,7 @@
       "source_file": "frontend/src/components/dashboard/EmptyState.jsx",
       "source_location": "L1",
       "id": "dashboard_emptystate_emptystate",
-      "community": 47,
+      "community": 46,
       "norm_label": "emptystate()"
     },
     {
@@ -1572,7 +1572,7 @@
       "source_file": "frontend/src/components/dashboard/PlanBadge.jsx",
       "source_location": "L1",
       "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_planbadge_jsx",
-      "community": 48,
+      "community": 47,
       "norm_label": "planbadge.jsx"
     },
     {
@@ -1581,7 +1581,7 @@
       "source_file": "frontend/src/components/dashboard/PlanBadge.jsx",
       "source_location": "L1",
       "id": "dashboard_planbadge_planbadge",
-      "community": 48,
+      "community": 47,
       "norm_label": "planbadge()"
     },
     {
@@ -1590,7 +1590,7 @@
       "source_file": "frontend/src/components/dashboard/PostToTikTokModal.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dashboard_posttotiktokmodal_jsx",
-      "community": 66,
+      "community": 65,
       "norm_label": "posttotiktokmodal.jsx"
     },
     {
@@ -1599,7 +1599,7 @@
       "source_file": "frontend/src/components/dashboard/PostToTikTokModal.jsx",
       "source_location": "L4",
       "id": "dashboard_posttotiktokmodal_posttotiktokmodal",
-      "community": 66,
+      "community": 65,
       "norm_label": "posttotiktokmodal()"
     },
     {
@@ -1608,7 +1608,7 @@
       "source_file": "frontend/src/components/dashboard/Sidebar.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dashboard_sidebar_jsx",
-      "community": 31,
+      "community": 30,
       "norm_label": "sidebar.jsx"
     },
     {
@@ -1617,7 +1617,7 @@
       "source_file": "frontend/src/components/dashboard/Sidebar.jsx",
       "source_location": "L93",
       "id": "dashboard_sidebar_sidebar",
-      "community": 31,
+      "community": 30,
       "norm_label": "sidebar()"
     },
     {
@@ -1626,7 +1626,7 @@
       "source_file": "frontend/src/components/dashboard/TikTokConnectCard.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dashboard_tiktokconnectcard_jsx",
-      "community": 32,
+      "community": 31,
       "norm_label": "tiktokconnectcard.jsx"
     },
     {
@@ -1635,7 +1635,7 @@
       "source_file": "frontend/src/components/dashboard/TikTokConnectCard.jsx",
       "source_location": "L1",
       "id": "dashboard_tiktokconnectcard_tiktokconnectcard",
-      "community": 32,
+      "community": 31,
       "norm_label": "tiktokconnectcard()"
     },
     {
@@ -1644,7 +1644,7 @@
       "source_file": "frontend/src/components/dashboard/UpgradeModal.jsx",
       "source_location": "L1",
       "id": "frontend_src_components_dashboard_upgrademodal_jsx",
-      "community": 67,
+      "community": 66,
       "norm_label": "upgrademodal.jsx"
     },
     {
@@ -1653,7 +1653,7 @@
       "source_file": "frontend/src/components/dashboard/UpgradeModal.jsx",
       "source_location": "L13",
       "id": "dashboard_upgrademodal_upgrademodal",
-      "community": 67,
+      "community": 66,
       "norm_label": "upgrademodal()"
     },
     {
@@ -1662,7 +1662,7 @@
       "source_file": "frontend/src/lib/api.js",
       "source_location": "L1",
       "id": "frontend_src_lib_api_js",
-      "community": 33,
+      "community": 32,
       "norm_label": "api.js"
     },
     {
@@ -1671,7 +1671,7 @@
       "source_file": "frontend/src/lib/api.js",
       "source_location": "L3",
       "id": "lib_api_request",
-      "community": 33,
+      "community": 32,
       "norm_label": "request()"
     },
     {
@@ -1680,7 +1680,7 @@
       "source_file": "frontend/src/lib/auth-client.js",
       "source_location": "L1",
       "id": "frontend_src_lib_auth_client_js",
-      "community": 81,
+      "community": 80,
       "norm_label": "auth-client.js"
     },
     {
@@ -1707,7 +1707,7 @@
       "source_file": "frontend/src/pages/Home.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_home_jsx",
-      "community": 49,
+      "community": 48,
       "norm_label": "home.jsx"
     },
     {
@@ -1716,7 +1716,7 @@
       "source_file": "frontend/src/pages/Home.jsx",
       "source_location": "L16",
       "id": "pages_home_home",
-      "community": 49,
+      "community": 48,
       "norm_label": "home()"
     },
     {
@@ -1725,7 +1725,7 @@
       "source_file": "frontend/src/pages/Login.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_login_jsx",
-      "community": 34,
+      "community": 33,
       "norm_label": "login.jsx"
     },
     {
@@ -1734,7 +1734,7 @@
       "source_file": "frontend/src/pages/Login.jsx",
       "source_location": "L5",
       "id": "pages_login_login",
-      "community": 34,
+      "community": 33,
       "norm_label": "login()"
     },
     {
@@ -1743,7 +1743,7 @@
       "source_file": "frontend/src/pages/McpSetup.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_mcpsetup_jsx",
-      "community": 68,
+      "community": 67,
       "norm_label": "mcpsetup.jsx"
     },
     {
@@ -1752,7 +1752,7 @@
       "source_file": "frontend/src/pages/McpSetup.jsx",
       "source_location": "L46",
       "id": "pages_mcpsetup_mcpsetup",
-      "community": 68,
+      "community": 67,
       "norm_label": "mcpsetup()"
     },
     {
@@ -1761,7 +1761,7 @@
       "source_file": "frontend/src/pages/Onboarding.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_onboarding_jsx",
-      "community": 50,
+      "community": 49,
       "norm_label": "onboarding.jsx"
     },
     {
@@ -1770,7 +1770,7 @@
       "source_file": "frontend/src/pages/Onboarding.jsx",
       "source_location": "L71",
       "id": "pages_onboarding_onboarding",
-      "community": 50,
+      "community": 49,
       "norm_label": "onboarding()"
     },
     {
@@ -1779,7 +1779,7 @@
       "source_file": "frontend/src/pages/Privacy.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_privacy_jsx",
-      "community": 51,
+      "community": 50,
       "norm_label": "privacy.jsx"
     },
     {
@@ -1788,7 +1788,7 @@
       "source_file": "frontend/src/pages/Privacy.jsx",
       "source_location": "L5",
       "id": "pages_privacy_privacy",
-      "community": 51,
+      "community": 50,
       "norm_label": "privacy()"
     },
     {
@@ -1797,7 +1797,7 @@
       "source_file": "frontend/src/pages/Signup.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_signup_jsx",
-      "community": 52,
+      "community": 51,
       "norm_label": "signup.jsx"
     },
     {
@@ -1806,7 +1806,7 @@
       "source_file": "frontend/src/pages/Signup.jsx",
       "source_location": "L4",
       "id": "pages_signup_signup",
-      "community": 52,
+      "community": 51,
       "norm_label": "signup()"
     },
     {
@@ -1815,7 +1815,7 @@
       "source_file": "frontend/src/pages/Terms.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_terms_jsx",
-      "community": 69,
+      "community": 68,
       "norm_label": "terms.jsx"
     },
     {
@@ -1824,7 +1824,7 @@
       "source_file": "frontend/src/pages/Terms.jsx",
       "source_location": "L5",
       "id": "pages_terms_terms",
-      "community": 69,
+      "community": 68,
       "norm_label": "terms()"
     },
     {
@@ -1833,7 +1833,7 @@
       "source_file": "frontend/src/pages/admin/AdminPage.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_admin_adminpage_jsx",
-      "community": 53,
+      "community": 52,
       "norm_label": "adminpage.jsx"
     },
     {
@@ -1842,7 +1842,7 @@
       "source_file": "frontend/src/pages/admin/AdminPage.jsx",
       "source_location": "L7",
       "id": "admin_adminpage_adminpage",
-      "community": 53,
+      "community": 52,
       "norm_label": "adminpage()"
     },
     {
@@ -1851,7 +1851,7 @@
       "source_file": "frontend/src/pages/admin/AdminPage.jsx",
       "source_location": "L232",
       "id": "admin_adminpage_scripttemplatespanel",
-      "community": 53,
+      "community": 52,
       "norm_label": "scripttemplatespanel()"
     },
     {
@@ -1923,7 +1923,7 @@
       "source_file": "frontend/src/pages/dashboard/CreateSlideshowPage.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_dashboard_createslideshowpage_jsx",
-      "community": 70,
+      "community": 69,
       "norm_label": "createslideshowpage.jsx"
     },
     {
@@ -1932,7 +1932,7 @@
       "source_file": "frontend/src/pages/dashboard/CreateSlideshowPage.jsx",
       "source_location": "L7",
       "id": "dashboard_createslideshowpage_createslideshowpage",
-      "community": 70,
+      "community": 69,
       "norm_label": "createslideshowpage()"
     },
     {
@@ -1959,7 +1959,7 @@
       "source_file": "frontend/src/pages/dashboard/DashboardPage.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_dashboard_dashboardpage_jsx",
-      "community": 13,
+      "community": 14,
       "norm_label": "dashboardpage.jsx"
     },
     {
@@ -1968,7 +1968,7 @@
       "source_file": "frontend/src/pages/dashboard/DashboardPage.jsx",
       "source_location": "L10",
       "id": "dashboard_dashboardpage_formatnum",
-      "community": 13,
+      "community": 14,
       "norm_label": "formatnum()"
     },
     {
@@ -1977,7 +1977,7 @@
       "source_file": "frontend/src/pages/dashboard/DashboardPage.jsx",
       "source_location": "L58",
       "id": "dashboard_dashboardpage_skeleton",
-      "community": 13,
+      "community": 14,
       "norm_label": "skeleton()"
     },
     {
@@ -1986,7 +1986,7 @@
       "source_file": "frontend/src/pages/dashboard/DashboardPage.jsx",
       "source_location": "L69",
       "id": "dashboard_dashboardpage_deltabadge",
-      "community": 13,
+      "community": 14,
       "norm_label": "deltabadge()"
     },
     {
@@ -1995,7 +1995,7 @@
       "source_file": "frontend/src/pages/dashboard/DashboardPage.jsx",
       "source_location": "L79",
       "id": "dashboard_dashboardpage_trendchart",
-      "community": 13,
+      "community": 14,
       "norm_label": "trendchart()"
     },
     {
@@ -2004,7 +2004,7 @@
       "source_file": "frontend/src/pages/dashboard/DashboardPage.jsx",
       "source_location": "L187",
       "id": "dashboard_dashboardpage_postcaption",
-      "community": 13,
+      "community": 14,
       "norm_label": "postcaption()"
     },
     {
@@ -2013,7 +2013,7 @@
       "source_file": "frontend/src/pages/dashboard/DashboardPage.jsx",
       "source_location": "L191",
       "id": "dashboard_dashboardpage_recentpostsgrid",
-      "community": 13,
+      "community": 14,
       "norm_label": "recentpostsgrid()"
     },
     {
@@ -2022,7 +2022,7 @@
       "source_file": "frontend/src/pages/dashboard/DashboardPage.jsx",
       "source_location": "L227",
       "id": "dashboard_dashboardpage_toppoststable",
-      "community": 13,
+      "community": 14,
       "norm_label": "toppoststable()"
     },
     {
@@ -2031,7 +2031,7 @@
       "source_file": "frontend/src/pages/dashboard/DashboardPage.jsx",
       "source_location": "L259",
       "id": "dashboard_dashboardpage_dashboardpage",
-      "community": 13,
+      "community": 14,
       "norm_label": "dashboardpage()"
     },
     {
@@ -2040,7 +2040,7 @@
       "source_file": "frontend/src/pages/dashboard/DeveloperPage.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_dashboard_developerpage_jsx",
-      "community": 35,
+      "community": 34,
       "norm_label": "developerpage.jsx"
     },
     {
@@ -2049,7 +2049,7 @@
       "source_file": "frontend/src/pages/dashboard/DeveloperPage.jsx",
       "source_location": "L15",
       "id": "dashboard_developerpage_developerpage",
-      "community": 35,
+      "community": 34,
       "norm_label": "developerpage()"
     },
     {
@@ -2058,7 +2058,7 @@
       "source_file": "frontend/src/pages/dashboard/McpPage.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_dashboard_mcppage_jsx",
-      "community": 71,
+      "community": 70,
       "norm_label": "mcppage.jsx"
     },
     {
@@ -2067,7 +2067,7 @@
       "source_file": "frontend/src/pages/dashboard/McpPage.jsx",
       "source_location": "L58",
       "id": "dashboard_mcppage_mcppage",
-      "community": 71,
+      "community": 70,
       "norm_label": "mcppage()"
     },
     {
@@ -2076,7 +2076,7 @@
       "source_file": "frontend/src/pages/dashboard/ScheduledPostsPage.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_dashboard_scheduledpostspage_jsx",
-      "community": 54,
+      "community": 53,
       "norm_label": "scheduledpostspage.jsx"
     },
     {
@@ -2085,7 +2085,7 @@
       "source_file": "frontend/src/pages/dashboard/ScheduledPostsPage.jsx",
       "source_location": "L12",
       "id": "dashboard_scheduledpostspage_formatwhen",
-      "community": 54,
+      "community": 53,
       "norm_label": "formatwhen()"
     },
     {
@@ -2094,7 +2094,7 @@
       "source_file": "frontend/src/pages/dashboard/ScheduledPostsPage.jsx",
       "source_location": "L21",
       "id": "dashboard_scheduledpostspage_scheduledpostspage",
-      "community": 54,
+      "community": 53,
       "norm_label": "scheduledpostspage()"
     },
     {
@@ -2103,7 +2103,7 @@
       "source_file": "frontend/src/pages/dashboard/ScriptCollectionDetailPage.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_dashboard_scriptcollectiondetailpage_jsx",
-      "community": 72,
+      "community": 71,
       "norm_label": "scriptcollectiondetailpage.jsx"
     },
     {
@@ -2112,7 +2112,7 @@
       "source_file": "frontend/src/pages/dashboard/ScriptCollectionDetailPage.jsx",
       "source_location": "L7",
       "id": "dashboard_scriptcollectiondetailpage_scriptcollectiondetailpage",
-      "community": 72,
+      "community": 71,
       "norm_label": "scriptcollectiondetailpage()"
     },
     {
@@ -2175,7 +2175,7 @@
       "source_file": "frontend/src/pages/dashboard/SlideshowDetailPage.jsx",
       "source_location": "L1",
       "id": "frontend_src_pages_dashboard_slideshowdetailpage_jsx",
-      "community": 36,
+      "community": 35,
       "norm_label": "slideshowdetailpage.jsx"
     },
     {
@@ -2184,7 +2184,7 @@
       "source_file": "frontend/src/pages/dashboard/SlideshowDetailPage.jsx",
       "source_location": "L6",
       "id": "dashboard_slideshowdetailpage_slideshowdetailpage",
-      "community": 36,
+      "community": 35,
       "norm_label": "slideshowdetailpage()"
     },
     {
@@ -2283,7 +2283,7 @@
       "source_file": "mcp_server/_lib/pinterest.py",
       "source_location": "L1",
       "id": "mcp_server_lib_pinterest_py",
-      "community": 55,
+      "community": 54,
       "norm_label": "pinterest.py"
     },
     {
@@ -2292,7 +2292,7 @@
       "source_file": "mcp_server/_lib/pinterest.py",
       "source_location": "L24",
       "id": "lib_pinterest_proxy_dict",
-      "community": 55,
+      "community": 54,
       "norm_label": "_proxy_dict()"
     },
     {
@@ -2301,7 +2301,7 @@
       "source_file": "mcp_server/_lib/pinterest.py",
       "source_location": "L30",
       "id": "lib_pinterest_search",
-      "community": 55,
+      "community": 54,
       "norm_label": "search()"
     },
     {
@@ -2310,7 +2310,7 @@
       "source_file": "mcp_server/_lib/__init__.py",
       "source_location": "L1",
       "id": "mcp_server_lib_init_py",
-      "community": 82,
+      "community": 81,
       "norm_label": "__init__.py"
     },
     {
@@ -2435,7 +2435,7 @@
       "file_type": "code",
       "source_file": "frontend/src/components/dashboard/ApiKeysCard.jsx",
       "source_location": "L1",
-      "community": 37,
+      "community": 36,
       "norm_label": "apikeyscard.jsx",
       "id": "frontend_src_components_dashboard_apikeyscard_jsx"
     },
@@ -2444,7 +2444,7 @@
       "file_type": "code",
       "source_file": "frontend/src/components/dashboard/ApiKeysCard.jsx",
       "source_location": "L4",
-      "community": 37,
+      "community": 36,
       "norm_label": "apikeyscard()",
       "id": "dashboard_apikeyscard_apikeyscard"
     },
@@ -2453,7 +2453,7 @@
       "file_type": "code",
       "source_file": "frontend/src/pages/dashboard/DeveloperPage.jsx",
       "source_location": "L1",
-      "community": 35,
+      "community": 34,
       "norm_label": "developerpage.jsx",
       "id": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_developerpage_jsx"
     },
@@ -2462,7 +2462,7 @@
       "file_type": "code",
       "source_file": "frontend/vite.config.js",
       "source_location": "L1",
-      "community": 83,
+      "community": 82,
       "norm_label": "vite.config.js",
       "id": "c_users_thesu_vscode_projects_slidr_vite_config_js"
     },
@@ -2471,7 +2471,7 @@
       "file_type": "code",
       "source_file": "frontend/src/components/dashboard/ApiKeysCard.jsx",
       "source_location": "L1",
-      "community": 37,
+      "community": 36,
       "norm_label": "apikeyscard.jsx",
       "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_apikeyscard_jsx"
     },
@@ -2489,7 +2489,7 @@
       "file_type": "code",
       "source_file": "frontend/src/components/dashboard/CreateAlbumModal.jsx",
       "source_location": "L1",
-      "community": 30,
+      "community": 29,
       "norm_label": "createalbummodal.jsx",
       "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_createalbummodal_jsx"
     },
@@ -2498,7 +2498,7 @@
       "file_type": "code",
       "source_file": "frontend/src/lib/api.js",
       "source_location": "L1",
-      "community": 33,
+      "community": 32,
       "norm_label": "api.js",
       "id": "c_users_thesu_vscode_projects_slidr_src_lib_api_js"
     },
@@ -2525,7 +2525,7 @@
       "file_type": "code",
       "source_file": "frontend/src/components/dashboard/TikTokConnectCard.jsx",
       "source_location": "L1",
-      "community": 32,
+      "community": 31,
       "norm_label": "tiktokconnectcard.jsx",
       "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_tiktokconnectcard_jsx"
     },
@@ -2543,7 +2543,7 @@
       "file_type": "code",
       "source_file": "frontend/src/pages/dashboard/SlideshowDetailPage.jsx",
       "source_location": "L1",
-      "community": 36,
+      "community": 35,
       "norm_label": "slideshowdetailpage.jsx",
       "id": "c_users_thesu_vscode_projects_slidr_src_pages_dashboard_slideshowdetailpage_jsx"
     },
@@ -2561,7 +2561,7 @@
       "file_type": "code",
       "source_file": "frontend/src/components/Navbar.jsx",
       "source_location": "L1",
-      "community": 25,
+      "community": 24,
       "norm_label": "navbar.jsx",
       "id": "c_users_thesu_vscode_projects_slidr_src_components_navbar_jsx"
     },
@@ -2570,7 +2570,7 @@
       "file_type": "code",
       "source_file": "frontend/src/components/dashboard/Sidebar.jsx",
       "source_location": "L1",
-      "community": 31,
+      "community": 30,
       "norm_label": "sidebar.jsx",
       "id": "c_users_thesu_vscode_projects_slidr_src_components_dashboard_sidebar_jsx"
     },
@@ -2579,7 +2579,7 @@
       "file_type": "code",
       "source_file": "frontend/src/pages/Login.jsx",
       "source_location": "L1",
-      "community": 34,
+      "community": 33,
       "norm_label": "login.jsx",
       "id": "c_users_thesu_vscode_projects_slidr_src_pages_login_jsx"
     },
@@ -2606,7 +2606,7 @@
       "file_type": "code",
       "source_file": "vite.config.js",
       "source_location": "L1",
-      "community": 84,
+      "community": 83,
       "norm_label": "vite.config.js",
       "id": "vite_config_js"
     },
@@ -2615,7 +2615,7 @@
       "file_type": "code",
       "source_file": "src/App.jsx",
       "source_location": "L1",
-      "community": 27,
+      "community": 26,
       "norm_label": "app.jsx",
       "id": "src_app_jsx"
     },
@@ -2624,7 +2624,7 @@
       "file_type": "code",
       "source_file": "src/main.jsx",
       "source_location": "L1",
-      "community": 85,
+      "community": 84,
       "norm_label": "main.jsx",
       "id": "src_main_jsx"
     },
@@ -2633,7 +2633,7 @@
       "file_type": "code",
       "source_file": "src/components/Banner.jsx",
       "source_location": "L1",
-      "community": 41,
+      "community": 40,
       "norm_label": "banner.jsx",
       "id": "src_components_banner_jsx"
     },
@@ -2642,7 +2642,7 @@
       "file_type": "code",
       "source_file": "src/components/CTAStrip.jsx",
       "source_location": "L1",
-      "community": 28,
+      "community": 27,
       "norm_label": "ctastrip.jsx",
       "id": "src_components_ctastrip_jsx"
     },
@@ -2651,7 +2651,7 @@
       "file_type": "code",
       "source_file": "src/components/FAQ.jsx",
       "source_location": "L1",
-      "community": 42,
+      "community": 41,
       "norm_label": "faq.jsx",
       "id": "src_components_faq_jsx"
     },
@@ -2660,7 +2660,7 @@
       "file_type": "code",
       "source_file": "src/components/Features.jsx",
       "source_location": "L1",
-      "community": 43,
+      "community": 42,
       "norm_label": "features.jsx",
       "id": "src_components_features_jsx"
     },
@@ -2669,7 +2669,7 @@
       "file_type": "code",
       "source_file": "src/components/Footer.jsx",
       "source_location": "L1",
-      "community": 29,
+      "community": 28,
       "norm_label": "footer.jsx",
       "id": "src_components_footer_jsx"
     },
@@ -2678,7 +2678,7 @@
       "file_type": "code",
       "source_file": "src/components/Hero.jsx",
       "source_location": "L1",
-      "community": 24,
+      "community": 23,
       "norm_label": "hero.jsx",
       "id": "src_components_hero_jsx"
     },
@@ -2687,7 +2687,7 @@
       "file_type": "code",
       "source_file": "src/components/HowItWorks.jsx",
       "source_location": "L1",
-      "community": 44,
+      "community": 43,
       "norm_label": "howitworks.jsx",
       "id": "src_components_howitworks_jsx"
     },
@@ -2696,7 +2696,7 @@
       "file_type": "code",
       "source_file": "src/components/Navbar.jsx",
       "source_location": "L1",
-      "community": 25,
+      "community": 24,
       "norm_label": "navbar.jsx",
       "id": "src_components_navbar_jsx"
     },
@@ -2705,7 +2705,7 @@
       "file_type": "code",
       "source_file": "src/components/Pricing.jsx",
       "source_location": "L1",
-      "community": 26,
+      "community": 25,
       "norm_label": "pricing.jsx",
       "id": "src_components_pricing_jsx"
     },
@@ -2714,7 +2714,7 @@
       "file_type": "code",
       "source_file": "src/components/ProtectedRoute.jsx",
       "source_location": "L1",
-      "community": 45,
+      "community": 44,
       "norm_label": "protectedroute.jsx",
       "id": "src_components_protectedroute_jsx"
     },
@@ -2723,7 +2723,7 @@
       "file_type": "code",
       "source_file": "src/components/dashboard/ApiKeysCard.jsx",
       "source_location": "L1",
-      "community": 37,
+      "community": 36,
       "norm_label": "apikeyscard.jsx",
       "id": "src_components_dashboard_apikeyscard_jsx"
     },
@@ -2732,7 +2732,7 @@
       "file_type": "code",
       "source_file": "src/components/dashboard/CreateAlbumModal.jsx",
       "source_location": "L1",
-      "community": 30,
+      "community": 29,
       "norm_label": "createalbummodal.jsx",
       "id": "src_components_dashboard_createalbummodal_jsx"
     },
@@ -2741,7 +2741,7 @@
       "file_type": "code",
       "source_file": "src/components/dashboard/EmptyState.jsx",
       "source_location": "L1",
-      "community": 47,
+      "community": 46,
       "norm_label": "emptystate.jsx",
       "id": "src_components_dashboard_emptystate_jsx"
     },
@@ -2750,7 +2750,7 @@
       "file_type": "code",
       "source_file": "src/components/dashboard/PlanBadge.jsx",
       "source_location": "L1",
-      "community": 48,
+      "community": 47,
       "norm_label": "planbadge.jsx",
       "id": "src_components_dashboard_planbadge_jsx"
     },
@@ -2759,7 +2759,7 @@
       "file_type": "code",
       "source_file": "src/components/dashboard/Sidebar.jsx",
       "source_location": "L1",
-      "community": 31,
+      "community": 30,
       "norm_label": "sidebar.jsx",
       "id": "src_components_dashboard_sidebar_jsx"
     },
@@ -2768,7 +2768,7 @@
       "file_type": "code",
       "source_file": "src/components/dashboard/TikTokConnectCard.jsx",
       "source_location": "L1",
-      "community": 32,
+      "community": 31,
       "norm_label": "tiktokconnectcard.jsx",
       "id": "src_components_dashboard_tiktokconnectcard_jsx"
     },
@@ -2777,7 +2777,7 @@
       "file_type": "code",
       "source_file": "src/lib/api.js",
       "source_location": "L1",
-      "community": 33,
+      "community": 32,
       "norm_label": "api.js",
       "id": "src_lib_api_js"
     },
@@ -2786,7 +2786,7 @@
       "file_type": "code",
       "source_file": "src/lib/auth-client.js",
       "source_location": "L1",
-      "community": 86,
+      "community": 85,
       "norm_label": "auth-client.js",
       "id": "src_lib_auth_client_js"
     },
@@ -2795,7 +2795,7 @@
       "file_type": "code",
       "source_file": "src/pages/Home.jsx",
       "source_location": "L1",
-      "community": 49,
+      "community": 48,
       "norm_label": "home.jsx",
       "id": "src_pages_home_jsx"
     },
@@ -2804,7 +2804,7 @@
       "file_type": "code",
       "source_file": "src/pages/Login.jsx",
       "source_location": "L1",
-      "community": 34,
+      "community": 33,
       "norm_label": "login.jsx",
       "id": "src_pages_login_jsx"
     },
@@ -2813,7 +2813,7 @@
       "file_type": "code",
       "source_file": "src/pages/Privacy.jsx",
       "source_location": "L1",
-      "community": 51,
+      "community": 50,
       "norm_label": "privacy.jsx",
       "id": "src_pages_privacy_jsx"
     },
@@ -2822,7 +2822,7 @@
       "file_type": "code",
       "source_file": "src/pages/Signup.jsx",
       "source_location": "L1",
-      "community": 52,
+      "community": 51,
       "norm_label": "signup.jsx",
       "id": "src_pages_signup_jsx"
     },
@@ -2858,7 +2858,7 @@
       "file_type": "code",
       "source_file": "src/pages/dashboard/DeveloperPage.jsx",
       "source_location": "L1",
-      "community": 35,
+      "community": 34,
       "norm_label": "developerpage.jsx",
       "id": "src_pages_dashboard_developerpage_jsx"
     },
@@ -2876,7 +2876,7 @@
       "file_type": "code",
       "source_file": "src/pages/dashboard/SlideshowDetailPage.jsx",
       "source_location": "L1",
-      "community": 36,
+      "community": 35,
       "norm_label": "slideshowdetailpage.jsx",
       "id": "src_pages_dashboard_slideshowdetailpage_jsx"
     },
@@ -3038,7 +3038,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/db.py",
       "source_location": "L1",
-      "community": 14,
+      "community": 15,
       "norm_label": "db.py",
       "id": "mcp_server_lib_db_py"
     },
@@ -3047,7 +3047,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/db.py",
       "source_location": "L9",
-      "community": 14,
+      "community": 15,
       "norm_label": "_run()",
       "id": "lib_db_run"
     },
@@ -3056,7 +3056,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/db.py",
       "source_location": "L26",
-      "community": 14,
+      "community": 15,
       "norm_label": "user_id_for_token()",
       "id": "lib_db_user_id_for_token"
     },
@@ -3065,7 +3065,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/db.py",
       "source_location": "L38",
-      "community": 14,
+      "community": 15,
       "norm_label": "get_user()",
       "id": "lib_db_get_user"
     },
@@ -3074,7 +3074,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/db.py",
       "source_location": "L42",
-      "community": 14,
+      "community": 15,
       "norm_label": "list_albums()",
       "id": "lib_db_list_albums"
     },
@@ -3083,7 +3083,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/db.py",
       "source_location": "L56",
-      "community": 14,
+      "community": 15,
       "norm_label": "get_album()",
       "id": "lib_db_get_album"
     },
@@ -3092,7 +3092,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/db.py",
       "source_location": "L64",
-      "community": 14,
+      "community": 15,
       "norm_label": "get_images()",
       "id": "lib_db_get_images"
     },
@@ -3101,7 +3101,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/db.py",
       "source_location": "L77",
-      "community": 14,
+      "community": 15,
       "norm_label": "add_image()",
       "id": "lib_db_add_image"
     },
@@ -3110,7 +3110,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/db.py",
       "source_location": "L87",
-      "community": 14,
+      "community": 15,
       "norm_label": "create_album()",
       "id": "lib_db_create_album"
     },
@@ -3119,7 +3119,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/storage.py",
       "source_location": "L1",
-      "community": 56,
+      "community": 55,
       "norm_label": "storage.py",
       "id": "mcp_server_lib_storage_py"
     },
@@ -3128,7 +3128,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/storage.py",
       "source_location": "L10",
-      "community": 56,
+      "community": 55,
       "norm_label": "upload_bytes()",
       "id": "lib_storage_upload_bytes"
     },
@@ -3137,7 +3137,7 @@
       "file_type": "code",
       "source_file": "mcp_server/_lib/storage.py",
       "source_location": "L26",
-      "community": 56,
+      "community": 55,
       "norm_label": "sign_view()",
       "id": "lib_storage_sign_view"
     },
@@ -3254,7 +3254,7 @@
       "file_type": "code",
       "source_file": "src/components/dashboard/ApiKeyTable.jsx",
       "source_location": "L1",
-      "community": 73,
+      "community": 72,
       "norm_label": "apikeytable.jsx",
       "id": "src_components_dashboard_apikeytable_jsx"
     },
@@ -3263,7 +3263,7 @@
       "file_type": "code",
       "source_file": "src/components/dashboard/ApiKeyTable.jsx",
       "source_location": "L1",
-      "community": 73,
+      "community": 72,
       "norm_label": "apikeytable()",
       "id": "dashboard_apikeytable_apikeytable"
     },
@@ -3272,7 +3272,7 @@
       "file_type": "code",
       "source_file": "src/pages/dashboard/CollectionDetailPage.jsx",
       "source_location": "L1",
-      "community": 74,
+      "community": 73,
       "norm_label": "collectiondetailpage.jsx",
       "id": "src_pages_dashboard_collectiondetailpage_jsx"
     },
@@ -3281,7 +3281,7 @@
       "file_type": "code",
       "source_file": "src/pages/dashboard/CollectionDetailPage.jsx",
       "source_location": "L4",
-      "community": 74,
+      "community": 73,
       "norm_label": "collectiondetailpage()",
       "id": "dashboard_collectiondetailpage_collectiondetailpage"
     },
@@ -3290,7 +3290,7 @@
       "file_type": "code",
       "source_file": "src/pages/Dashboard.jsx",
       "source_location": "L1",
-      "community": 75,
+      "community": 74,
       "norm_label": "dashboard.jsx",
       "id": "src_pages_dashboard_jsx"
     },
@@ -3299,7 +3299,7 @@
       "file_type": "code",
       "source_file": "src/pages/Dashboard.jsx",
       "source_location": "L4",
-      "community": 75,
+      "community": 74,
       "norm_label": "dashboard()",
       "id": "pages_dashboard_dashboard"
     },
@@ -3308,7 +3308,7 @@
       "file_type": "code",
       "source_file": "App.jsx",
       "source_location": "L1",
-      "community": 27,
+      "community": 26,
       "norm_label": "app.jsx",
       "id": "app_jsx"
     },
@@ -3317,7 +3317,7 @@
       "file_type": "code",
       "source_file": "components/CTAStrip.jsx",
       "source_location": "L1",
-      "community": 28,
+      "community": 27,
       "norm_label": "ctastrip.jsx",
       "id": "components_ctastrip_jsx"
     },
@@ -3326,7 +3326,7 @@
       "file_type": "code",
       "source_file": "components/Footer.jsx",
       "source_location": "L1",
-      "community": 29,
+      "community": 28,
       "norm_label": "footer.jsx",
       "id": "components_footer_jsx"
     },
@@ -3335,7 +3335,7 @@
       "file_type": "code",
       "source_file": "components/Hero.jsx",
       "source_location": "L1",
-      "community": 24,
+      "community": 23,
       "norm_label": "hero.jsx",
       "id": "components_hero_jsx"
     },
@@ -3344,7 +3344,7 @@
       "file_type": "code",
       "source_file": "components/Navbar.jsx",
       "source_location": "L1",
-      "community": 25,
+      "community": 24,
       "norm_label": "navbar.jsx",
       "id": "components_navbar_jsx"
     },
@@ -3353,7 +3353,7 @@
       "file_type": "code",
       "source_file": "components/Pricing.jsx",
       "source_location": "L1",
-      "community": 26,
+      "community": 25,
       "norm_label": "pricing.jsx",
       "id": "components_pricing_jsx"
     },
@@ -3362,7 +3362,7 @@
       "file_type": "code",
       "source_file": "pages/Onboarding.jsx",
       "source_location": "L1",
-      "community": 50,
+      "community": 49,
       "norm_label": "onboarding.jsx",
       "id": "pages_onboarding_jsx"
     },
@@ -3596,7 +3596,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 15,
+      "community": 16,
       "norm_label": "login page component",
       "id": "login_Login"
     },
@@ -3609,7 +3609,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 15,
+      "community": 16,
       "norm_label": "oauthresume mcp flow resume",
       "id": "login_oauthResume"
     },
@@ -3622,7 +3622,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 15,
+      "community": 16,
       "norm_label": "handlegoogle sign-in handler",
       "id": "login_handleGoogle"
     },
@@ -3635,7 +3635,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 15,
+      "community": 16,
       "norm_label": "dev login button (local-only)",
       "id": "login_devLoginButton"
     },
@@ -3648,7 +3648,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 15,
+      "community": 16,
       "norm_label": "/api/auth/mcp/authorize endpoint",
       "id": "mcp_authorize_endpoint"
     },
@@ -3661,7 +3661,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 15,
+      "community": 16,
       "norm_label": "dev login api handler",
       "id": "devlogin_handler"
     },
@@ -3674,7 +3674,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 15,
+      "community": 16,
       "norm_label": "next param same-origin redirect",
       "id": "devlogin_nextParam"
     },
@@ -3687,7 +3687,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 15,
+      "community": 16,
       "norm_label": "islocalhost gate",
       "id": "devlogin_isLocalHost"
     },
@@ -3713,7 +3713,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 15,
+      "community": 16,
       "norm_label": "mcp oauth login resume flow",
       "id": "concept_mcp_oauth_resume"
     },
@@ -3757,7 +3757,7 @@
       "captured_at": "2026-06-12",
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 19,
       "norm_label": "error logging/catching + agent-facing errors + tool docs",
       "id": "progress_error_logging_mcp"
     },
@@ -3770,7 +3770,7 @@
       "captured_at": "2026-06-12",
       "author": null,
       "contributor": null,
-      "community": 19,
+      "community": 20,
       "norm_label": "tiktok oauth connection flow",
       "id": "progress_tiktok_oauth_flow"
     },
@@ -3848,7 +3848,7 @@
       "captured_at": "2026-06-12",
       "author": null,
       "contributor": null,
-      "community": 20,
+      "community": 21,
       "norm_label": "parallelize create_slideshow render (fix client timeout)",
       "id": "progress_parallel_render"
     },
@@ -3861,7 +3861,7 @@
       "captured_at": "2026-06-08",
       "author": null,
       "contributor": null,
-      "community": 20,
+      "community": 21,
       "norm_label": "implement add_album_images mcp tool (jun 8)",
       "id": "progress_add_album_images_jun8"
     },
@@ -3926,7 +3926,7 @@
       "captured_at": "2026-06-07",
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 11,
       "norm_label": "slidr as oauth provider (remote mcp step 1)",
       "id": "progress_oauth_provider"
     },
@@ -3939,7 +3939,7 @@
       "captured_at": "2026-06-07",
       "author": null,
       "contributor": null,
-      "community": 23,
+      "community": 6,
       "norm_label": "album detail: rename, delete, upload, picture grid",
       "id": "progress_album_detail"
     },
@@ -3952,7 +3952,7 @@
       "captured_at": "2026-06-07",
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 6,
       "norm_label": "create album from collections page",
       "id": "progress_create_album_collections"
     },
@@ -3965,7 +3965,7 @@
       "captured_at": "2026-06-07",
       "author": null,
       "contributor": null,
-      "community": 87,
+      "community": 86,
       "norm_label": "login redirects to dashboard",
       "id": "progress_login_redirect"
     },
@@ -3978,7 +3978,7 @@
       "captured_at": "2026-06-07",
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "p0+p1 dashboard schema and shell",
       "id": "progress_dashboard_schema_shell"
     },
@@ -3991,7 +3991,7 @@
       "captured_at": "2026-06-07",
       "author": null,
       "contributor": null,
-      "community": 76,
+      "community": 75,
       "norm_label": "dashboard and app roadmap (plan only)",
       "id": "progress_dashboard_roadmap"
     },
@@ -4004,7 +4004,7 @@
       "captured_at": "2026-06-04",
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 11,
       "norm_label": "add better auth email/password login flow",
       "id": "progress_better_auth_email"
     },
@@ -4017,7 +4017,7 @@
       "captured_at": "2026-06-08",
       "author": null,
       "contributor": null,
-      "community": 88,
+      "community": 87,
       "norm_label": "add_album_images mcp tool (python)",
       "id": "progress_add_album_images_py"
     },
@@ -4030,7 +4030,7 @@
       "captured_at": "2026-06-08",
       "author": null,
       "contributor": null,
-      "community": 89,
+      "community": 88,
       "norm_label": "retire vercel mcp handler",
       "id": "progress_retire_vercel_mcp"
     },
@@ -4056,7 +4056,7 @@
       "captured_at": "2026-06-11",
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "mcp setup page + banner link",
       "id": "progress_mcp_setup_page"
     },
@@ -4069,7 +4069,7 @@
       "captured_at": "2026-06-11",
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "make entire banner clickable",
       "id": "progress_banner_clickable"
     },
@@ -4082,7 +4082,7 @@
       "captured_at": "2026-06-11",
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "redesign /mcp page to match vyral.farm/mcp",
       "id": "progress_mcp_page_redesign"
     },
@@ -4095,7 +4095,7 @@
       "captured_at": "2026-06-11",
       "author": null,
       "contributor": null,
-      "community": 57,
+      "community": 56,
       "norm_label": "onboarding flow spec (draft)",
       "id": "progress_onboarding_spec_v1"
     },
@@ -4108,7 +4108,7 @@
       "captured_at": "2026-06-11",
       "author": null,
       "contributor": null,
-      "community": 57,
+      "community": 56,
       "norm_label": "onboarding flow spec v2 (6-page founder flow)",
       "id": "progress_onboarding_spec_v2"
     },
@@ -4121,7 +4121,7 @@
       "captured_at": "2026-06-11",
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "scripts tab (script collections + pages)",
       "id": "progress_scripts_tab"
     },
@@ -4134,7 +4134,7 @@
       "captured_at": "2026-06-11",
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 11,
       "norm_label": "localhost dev login (skip oauth)",
       "id": "progress_localhost_dev_login"
     },
@@ -4147,7 +4147,7 @@
       "captured_at": "2026-06-11",
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 19,
       "norm_label": "express backend (scripts), step 1 of railway migration",
       "id": "progress_express_backend_step1"
     },
@@ -4173,7 +4173,7 @@
       "captured_at": "2026-06-11",
       "author": null,
       "contributor": null,
-      "community": 23,
+      "community": 6,
       "norm_label": "migrate albums to express backend (step 1: backend)",
       "id": "progress_albums_express_step1"
     },
@@ -4199,7 +4199,7 @@
       "captured_at": "2026-06-11",
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 19,
       "norm_label": "codify express/railway convention + close session",
       "id": "progress_railway_convention"
     },
@@ -4212,7 +4212,7 @@
       "captured_at": "2026-06-12",
       "author": null,
       "contributor": null,
-      "community": 20,
+      "community": 21,
       "norm_label": "mcp welcome/onboarding flow",
       "id": "progress_mcp_welcome_onboarding"
     },
@@ -4225,7 +4225,7 @@
       "captured_at": "2026-06-12",
       "author": null,
       "contributor": null,
-      "community": 19,
+      "community": 20,
       "norm_label": "tiktok multi-account support",
       "id": "progress_tiktok_multi_account"
     },
@@ -4238,7 +4238,7 @@
       "captured_at": "2026-06-12",
       "author": null,
       "contributor": null,
-      "community": 19,
+      "community": 20,
       "norm_label": "revert tiktok to single account",
       "id": "progress_revert_tiktok_single"
     },
@@ -4251,7 +4251,7 @@
       "captured_at": "2026-06-12",
       "author": null,
       "contributor": null,
-      "community": 20,
+      "community": 21,
       "norm_label": "mcp saves agent scripts to script section",
       "id": "progress_mcp_saves_scripts"
     },
@@ -4264,7 +4264,7 @@
       "captured_at": "2026-06-12",
       "author": null,
       "contributor": null,
-      "community": 21,
+      "community": 6,
       "norm_label": "free-user limits",
       "id": "progress_free_user_limits"
     },
@@ -4277,7 +4277,7 @@
       "captured_at": "2026-06-12",
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 11,
       "norm_label": "fix mcp oauth login resume",
       "id": "progress_mcp_oauth_login_resume"
     },
@@ -4303,7 +4303,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "styles.css",
       "id": "file_frontend_styles"
     },
@@ -4316,7 +4316,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 20,
+      "community": 21,
       "norm_label": "api/mcp.js",
       "id": "file_api_mcp"
     },
@@ -4329,7 +4329,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 19,
       "norm_label": "backend/src/lib/logger.js",
       "id": "file_backend_logger"
     },
@@ -4342,7 +4342,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 19,
       "norm_label": "backend/src/index.js",
       "id": "file_backend_index"
     },
@@ -4355,7 +4355,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 19,
+      "community": 20,
       "norm_label": "backend/src/routes/tiktok.js",
       "id": "file_backend_tiktok"
     },
@@ -4368,7 +4368,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 19,
+      "community": 20,
       "norm_label": "settingspage.jsx",
       "id": "file_frontend_settingspage"
     },
@@ -4381,7 +4381,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 19,
+      "community": 20,
       "norm_label": "tiktokconnectcard.jsx",
       "id": "file_frontend_tiktokconnectcard"
     },
@@ -4511,7 +4511,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 11,
       "norm_label": "api/_lib/auth.js",
       "id": "file_api_lib_auth"
     },
@@ -4524,7 +4524,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 6,
       "norm_label": "api/_lib/db.js",
       "id": "file_api_lib_db"
     },
@@ -4537,7 +4537,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 20,
+      "community": 21,
       "norm_label": "api/_lib/storage.js",
       "id": "file_api_lib_storage"
     },
@@ -4550,7 +4550,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 6,
       "norm_label": "collectionspage.jsx",
       "id": "file_frontend_collectionspage"
     },
@@ -4563,7 +4563,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "scriptspage.jsx",
       "id": "file_frontend_scriptspage"
     },
@@ -4576,7 +4576,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 21,
+      "community": 6,
       "norm_label": "albumdetailpage.jsx",
       "id": "file_frontend_albumdetailpage"
     },
@@ -4589,7 +4589,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 21,
+      "community": 6,
       "norm_label": "backend/src/lib/limits.js",
       "id": "file_backend_limits"
     },
@@ -4602,7 +4602,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 21,
+      "community": 6,
       "norm_label": "frontend/src/lib/limits.js",
       "id": "file_frontend_limits"
     },
@@ -4615,7 +4615,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 21,
+      "community": 6,
       "norm_label": "frontend/src/lib/api.js",
       "id": "file_frontend_api"
     },
@@ -4628,7 +4628,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 21,
+      "community": 6,
       "norm_label": "upgrademodal.jsx",
       "id": "file_frontend_upgrademodal"
     },
@@ -4641,7 +4641,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 11,
       "norm_label": "login.jsx",
       "id": "file_frontend_login"
     },
@@ -4654,7 +4654,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 11,
       "norm_label": "api/dev-login.js",
       "id": "file_api_dev_login"
     },
@@ -4667,7 +4667,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 19,
       "norm_label": "backend/src/routes/scripts.js",
       "id": "file_backend_scripts"
     },
@@ -4680,7 +4680,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 23,
+      "community": 6,
       "norm_label": "backend/src/routes/albums.js",
       "id": "file_backend_albums"
     },
@@ -4693,7 +4693,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 23,
+      "community": 6,
       "norm_label": "backend/src/routes/images.js",
       "id": "file_backend_images"
     },
@@ -4706,7 +4706,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 23,
+      "community": 6,
       "norm_label": "backend/src/lib/storage.js",
       "id": "file_backend_storage"
     },
@@ -4719,7 +4719,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 11,
       "norm_label": "backend/src/lib/auth.js",
       "id": "file_backend_lib_auth"
     },
@@ -4732,7 +4732,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 19,
       "norm_label": "backend/src/lib/db.js",
       "id": "file_backend_lib_db"
     },
@@ -4745,7 +4745,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "mcpsetup.jsx",
       "id": "file_frontend_mcpsetup"
     },
@@ -4758,7 +4758,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "banner.jsx",
       "id": "file_frontend_banner"
     },
@@ -4784,7 +4784,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "app.jsx",
       "id": "file_frontend_app"
     },
@@ -4797,7 +4797,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 76,
+      "community": 75,
       "norm_label": "docs/dashboard-plan.md",
       "id": "file_docs_dashboard_plan"
     },
@@ -4810,7 +4810,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 57,
+      "community": 56,
       "norm_label": "docs/onboarding-flow-spec.md",
       "id": "file_docs_onboarding_spec"
     },
@@ -4823,7 +4823,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 19,
       "norm_label": "railway express backend convention",
       "id": "concept_railway_express_backend"
     },
@@ -4849,7 +4849,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 11,
       "norm_label": "better auth session checker",
       "id": "concept_better_auth"
     },
@@ -4862,7 +4862,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 23,
+      "community": 6,
       "norm_label": "supabase storage (slidr-media bucket)",
       "id": "concept_supabase_storage"
     },
@@ -4888,7 +4888,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 11,
       "norm_label": "mcp oauth 2.1 authorization server",
       "id": "concept_mcp_oauth"
     },
@@ -4901,7 +4901,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 21,
+      "community": 6,
       "norm_label": "free-tier caps (5 albums, 10 images, 3 scripts)",
       "id": "concept_free_tier_limits"
     },
@@ -4914,7 +4914,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 19,
+      "community": 20,
       "norm_label": "tiktok oauth 2.0 flow",
       "id": "concept_tiktok_oauth"
     },
@@ -4927,7 +4927,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 20,
+      "community": 21,
       "norm_label": "promise.allsettled parallel render pattern",
       "id": "concept_promise_allsettled_parallel"
     },
@@ -5278,7 +5278,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 38,
+      "community": 37,
       "norm_label": "adminrouter (admin templates api)",
       "id": "admin_adminRouter"
     },
@@ -5291,7 +5291,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 38,
+      "community": 37,
       "norm_label": "requireadmin middleware mount",
       "id": "admin_requireAdmin_guard"
     },
@@ -5369,7 +5369,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 16,
+      "community": 17,
       "norm_label": "post /slideshows (build slideshow)",
       "id": "slideshows_postCreate"
     },
@@ -5382,7 +5382,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 16,
+      "community": 17,
       "norm_label": "optional-script slide build (caption-free)",
       "id": "slideshows_optionalScript"
     },
@@ -5395,7 +5395,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 16,
+      "community": 17,
       "norm_label": "cloud run /render fetch (parallel)",
       "id": "slideshows_renderFetch"
     },
@@ -5460,7 +5460,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 16,
+      "community": 17,
       "norm_label": "createslideshowpage wizard",
       "id": "createslideshow_component"
     },
@@ -5473,7 +5473,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 16,
+      "community": 17,
       "norm_label": "skipscript / no-script flow",
       "id": "createslideshow_skipScript"
     },
@@ -5525,7 +5525,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 38,
+      "community": 37,
       "norm_label": "admin allowlist disclosure in 403",
       "id": "handoff_adminAllowlistDisclosure"
     },
@@ -5538,7 +5538,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 38,
+      "community": 37,
       "norm_label": "why allowlist disclosure is low not a vuln",
       "id": "handoff_adminAllowlist_rationale"
     },
@@ -5551,7 +5551,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 16,
+      "community": 17,
       "norm_label": "constant-time hmac token compare",
       "id": "handoff_hmacTimingCompare"
     },
@@ -5564,7 +5564,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 16,
+      "community": 17,
       "norm_label": "why remote hmac timing attack is not practical",
       "id": "handoff_hmac_rationale"
     },
@@ -5577,7 +5577,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 16,
+      "community": 17,
       "norm_label": "ssrf in add_album_images",
       "id": "handoff_ssrfAddAlbumImages"
     },
@@ -5590,7 +5590,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 16,
+      "community": 17,
       "norm_label": "assertpublichttpsurl / isblockedip guard",
       "id": "handoff_ssrf_assertPublicHttps"
     }
@@ -9623,9 +9623,9 @@
       "source_file": "frontend/src/pages/dashboard/DashboardPage.jsx",
       "source_location": "L168",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_dashboardpage_trendchart",
-      "target": "dashboard_dashboardpage_formatnum",
-      "confidence_score": 1.0
+      "target": "dashboard_dashboardpage_formatnum"
     },
     {
       "relation": "calls",
@@ -12816,5 +12816,5 @@
       "source_file": "frontend/src/pages/admin/AdminPage.jsx"
     }
   ],
-  "built_at_commit": "0c33562cbdf125b02bc16d0617d95c577c8fcdf7"
+  "built_at_commit": "ec182d77d72469fa361f9f3aac33a91454887905"
 }
