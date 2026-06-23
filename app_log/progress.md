@@ -611,3 +611,10 @@
 - Added meta description, canonical, Open Graph + Twitter Card tags, and SoftwareApplication JSON-LD to index.html head. Added static robots.txt (with Sitemap directive) and sitemap.xml in public/ — Vercel serves filesystem static files before the SPA catch-all rewrite, so /robots.txt and /sitemap.xml now resolve correctly. Renamed favicon to remove the space in its filename so favicon + og:image have clean URLs.
 - Build verified; static files present in dist/, SEO tags present in dist/index.html.
 - Remaining (larger follow-up): full prerendering of landing-page body content (raw HTML still JS-rendered), security headers in vercel.json, llms.txt, Core Web Vitals re-check.
+
+## 2026-06-23 — SEO P1 (security headers + llms.txt)
+- Files changed: vercel.json, frontend/public/llms.txt (new)
+- Added security headers via vercel.json headers block: HSTS with includeSubDomains, X-Frame-Options SAMEORIGIN, X-Content-Type-Options nosniff, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy locking camera/mic/geo.
+- Added Content-Security-Policy in REPORT-ONLY mode (not enforced) so violations are logged without risking breakage on the SPA (Google Fonts, inline styles, same-origin /api). Promote to enforcing Content-Security-Policy after observing no legitimate violations.
+- Added llms.txt for AI search/GEO describing Slidr's features and MCP integration.
+- Build verified; llms.txt present in dist/.
