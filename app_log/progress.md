@@ -604,3 +604,10 @@
 ## 2026-06-23 — Trend chart hover tooltip
 - Files changed: frontend/src/pages/dashboard/DashboardPage.jsx, frontend/styles.css
 - Added an interactive hover overlay on the trend chart: tracks the mouse, snaps to the nearest data point, draws a vertical cursor line + dot, and shows a tooltip with the metric value and full date. Tooltip flips left near the right edge to avoid clipping. Overlay sits below the corner timeframe buttons so they stay clickable.
+
+## 2026-06-23 — SEO P0 fixes (meta/OG/JSON-LD, robots.txt, sitemap.xml)
+- Files changed: frontend/index.html, frontend/public/robots.txt (new), frontend/public/sitemap.xml (new), frontend/public/slidr-logo.png (renamed from "slidr logo.png")
+- Audit found slidr.cloud serving an empty SPA shell to crawlers, with no real robots.txt/sitemap.xml (catch-all rewrite returned index.html for every path), no meta description, zero OG/Twitter tags, no structured data.
+- Added meta description, canonical, Open Graph + Twitter Card tags, and SoftwareApplication JSON-LD to index.html head. Added static robots.txt (with Sitemap directive) and sitemap.xml in public/ — Vercel serves filesystem static files before the SPA catch-all rewrite, so /robots.txt and /sitemap.xml now resolve correctly. Renamed favicon to remove the space in its filename so favicon + og:image have clean URLs.
+- Build verified; static files present in dist/, SEO tags present in dist/index.html.
+- Remaining (larger follow-up): full prerendering of landing-page body content (raw HTML still JS-rendered), security headers in vercel.json, llms.txt, Core Web Vitals re-check.
