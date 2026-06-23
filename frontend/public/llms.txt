@@ -1,0 +1,22 @@
+# Slidr
+
+> Slidr automates TikTok photo slideshows — generate images, add captions, and schedule slideshow posts to TikTok in minutes.
+
+Slidr is a web app for creating and publishing TikTok photo slideshows. Users assemble albums of images, caption each slide, render the slideshow, and post or schedule it to TikTok (as a draft or a public post). It also exposes an MCP server so AI assistants can build slideshows programmatically.
+
+## Core features
+
+- [Home](https://slidr.cloud/): Overview of Slidr and TikTok slideshow automation.
+- Image search and albums: Find images and organize them into albums.
+- Captioning and rendering: Add captions per slide and render the slideshow.
+- TikTok publishing: Post slideshows to TikTok as drafts or public posts, with auto-music for public posts.
+- Scheduling: Schedule slideshows to auto-post at a chosen date and time.
+- Analytics: Track posted slideshow performance over time.
+
+## Integrations
+
+- MCP server: AI assistants can create albums, search images, and build slideshows via the Model Context Protocol.
+
+## Notes
+
+- Most app features require an authenticated account.
