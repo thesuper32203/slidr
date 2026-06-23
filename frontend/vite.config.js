@@ -44,8 +44,18 @@ function buildProxy() {
   return proxy
 }
 
+// Prerender (vite-react-ssg) only the public marketing routes. Auth/dashboard
+// routes stay client-only SPA: they're auth-gated and must not be indexed.
+// Discovered child paths arrive relative (e.g. "privacy", not "/privacy").
+const PRERENDER = new Set(['/', 'privacy', 'terms', 'mcp'])
+
 export default defineConfig({
   plugins: [react()],
+  ssgOptions: {
+    includedRoutes(paths) {
+      return paths.filter((p) => PRERENDER.has(p))
+    },
+  },
   server: {
     port: 4000,
     proxy: buildProxy(),

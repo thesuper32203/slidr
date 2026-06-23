@@ -15,6 +15,13 @@
       "port": 4000
     },
     {
+      "name": "slidr-ssg-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview", "--", "--port", "5174", "--strictPort"],
+      "cwd": "${workspaceRoot}/frontend",
+      "port": 5174
+    },
+    {
       "name": "design-mockup",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["--yes", "serve", "design", "-l", "4321"],
