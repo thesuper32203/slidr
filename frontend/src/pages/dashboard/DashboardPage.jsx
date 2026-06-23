@@ -76,7 +76,7 @@ function DeltaBadge({ delta }) {
   )
 }
 
-function TrendChart({ series, postSeries, metric }) {
+function TrendChart({ series, postSeries, metric, rangeLabel }) {
   // Real daily snapshots win once we have 2+. Until then, fall back to the
   // estimated "cumulative by post date" series (views/likes only).
   let data = series
@@ -105,6 +105,7 @@ function TrendChart({ series, postSeries, metric }) {
   return (
     <div className="an-chart">
       <div className="an-chart__plot">
+        {rangeLabel && <span className="an-chart__range">{rangeLabel}</span>}
         <div className="an-chart__y">
           {ticks.map((t, i) => (
             <span key={i} style={{ top: `${t.top}%` }}>{formatNum(Math.round(t.v))}</span>
@@ -334,7 +335,7 @@ export default function DashboardPage() {
                 <button key={m.key} className={`an-seg__btn ${metric === m.key ? 'is-active' : ''}`} onClick={() => setMetric(m.key)}>{m.label}</button>
               ))}
             </div>
-            <TrendChart series={series} postSeries={overview?.post_series || []} metric={metric} />
+            <TrendChart series={series} postSeries={overview?.post_series || []} metric={metric} rangeLabel={RANGES.find((r) => r.key === range)?.label} />
           </div>
           {overview.tracking_since && (
             <p className="ov-kpi-note" style={{ marginTop: 8 }}>Tracking since {new Date(overview.tracking_since).toLocaleDateString()}</p>

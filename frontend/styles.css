@@ -2587,6 +2587,20 @@ a.banner { display: block; text-decoration: none; color: inherit; cursor: pointe
 .an-metric-row { margin-bottom: 14px; }
 .an-chart { width: 100%; }
 .an-chart__plot { position: relative; padding-left: 50px; }
+.an-chart__range {
+  position: absolute;
+  top: 4px; right: 8px;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.16;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.04);
+  pointer-events: none;
+  user-select: none;
+}
 .an-chart__svg { width: 100%; height: 200px; display: block; }
 .an-chart__y {
   position: absolute;

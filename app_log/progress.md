@@ -592,3 +592,7 @@
 ## 2026-06-23 — Trend chart Y-axis labels
 - Files changed: frontend/src/pages/dashboard/DashboardPage.jsx, frontend/styles.css
 - Added Y-axis value labels (highest / middle / lowest for the timeframe) in a left gutter, plus faint horizontal gridlines at those values, so the magnitude of the trend is readable.
+
+## 2026-06-23 — Engraved timeframe label on trend chart
+- Files changed: frontend/src/pages/dashboard/DashboardPage.jsx, frontend/styles.css
+- Overlaid the active timeframe (e.g. "30 DAYS", "ALL-TIME") as a faint engraved watermark in the chart's top-right so it's clear the graph reflects the selected range.
