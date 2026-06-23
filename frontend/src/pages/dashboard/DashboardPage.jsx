@@ -55,6 +55,17 @@ const METRICS = [
   { key: 'likes', label: 'Likes' },
 ]
 
+function Skeleton() {
+  return (
+    <>
+      <div className="ov-stats" style={{ marginTop: 16 }}>
+        {[0, 1, 2, 3].map((i) => <div key={i} className="ov-stat an-skel" style={{ height: 92 }} />)}
+      </div>
+      <div className="an-skel" style={{ marginTop: 16, height: 236, borderRadius: 'var(--r-lg)' }} />
+    </>
+  )
+}
+
 function DeltaBadge({ delta }) {
   if (delta == null || delta === 0) return null
   const up = delta > 0
@@ -158,7 +169,7 @@ function TopPostsTable({ posts, sort, onSort }) {
                 {p.cover_image_url && <img src={p.cover_image_url} alt="" loading="lazy" />}
                 <span>{postCaption(p)}</span>
               </td>
-              <td>{formatNum(p.view_count)}</td>
+              <td>{formatNum(p.view_count)} <DeltaBadge delta={p.view_delta} /></td>
               <td>{formatNum(p.like_count)}</td>
               <td>{formatNum(p.share_count)}</td>
               <td>{p.engagement_rate != null ? p.engagement_rate + '%' : '—'}</td>
@@ -256,7 +267,7 @@ export default function DashboardPage() {
         )}
       </div>
 
-      {loading && !overview && <p className="dash-card__note">Loading…</p>}
+      {loading && !overview && <Skeleton />}
       {error && <p className="auth-error">{error}</p>}
 
       {overview && !connected && (

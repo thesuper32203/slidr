@@ -116,26 +116,38 @@ analyticsRouter.get('/posts', async (req, res, next) => {
 
     const { key, days } = parseRange(req.query.range)
     const sortKey = String(req.query.sort ?? 'views')
-    const orderCol = { views: 'view_count', engagement: 'engagement_rate', shares: 'share_count' }[sortKey] || 'view_count'
+    const orderExpr = { views: 'c.view_count', engagement: 'engagement_rate', shares: 'c.share_count' }[sortKey] || 'c.view_count'
 
     const params = [user.id]
     let timeFilter = ''
+    let baselineFilter = ''
     if (days != null) {
       params.push(days)
       timeFilter = `and create_time >= extract(epoch from (current_date - ($2 || ' days')::interval))`
+      baselineFilter = `and captured_on >= current_date - ($2 || ' days')::interval`
     }
 
+    // view_delta = growth over the window: latest view_count minus the earliest
+    // snapshot we hold for the post within the range (null until 2+ snapshots).
     const { rows } = await pool.query(
-      `select tiktok_video_id, view_count, like_count, comment_count, share_count,
-              create_time, cover_image_url, title, video_description, share_url,
-              case when view_count > 0
-                   then round(((coalesce(like_count,0)+coalesce(comment_count,0)+coalesce(share_count,0))::numeric / view_count) * 100, 2)
-                   else 0 end as engagement_rate
-         from public.tiktok_video_snapshots
-        where user_id = $1
-          and captured_on = (select max(captured_on) from public.tiktok_video_snapshots where user_id = $1)
-          ${timeFilter}
-        order by ${orderCol} desc nulls last`,
+      `with baseline as (
+         select distinct on (tiktok_video_id) tiktok_video_id, view_count, captured_on
+           from public.tiktok_video_snapshots
+          where user_id = $1 ${baselineFilter}
+          order by tiktok_video_id, captured_on asc
+       )
+       select c.tiktok_video_id, c.view_count, c.like_count, c.comment_count, c.share_count,
+              c.create_time, c.cover_image_url, c.title, c.video_description, c.share_url,
+              case when c.view_count > 0
+                   then round(((coalesce(c.like_count,0)+coalesce(c.comment_count,0)+coalesce(c.share_count,0))::numeric / c.view_count) * 100, 2)
+                   else 0 end as engagement_rate,
+              case when b.captured_on < c.captured_on then c.view_count - b.view_count else null end as view_delta
+         from public.tiktok_video_snapshots c
+         left join baseline b on b.tiktok_video_id = c.tiktok_video_id
+        where c.user_id = $1
+          and c.captured_on = (select max(captured_on) from public.tiktok_video_snapshots where user_id = $1)
+          ${timeFilter.replaceAll('create_time', 'c.create_time')}
+        order by ${orderExpr} desc nulls last`,
       params
     )
 
