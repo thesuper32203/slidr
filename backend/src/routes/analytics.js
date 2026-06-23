@@ -82,6 +82,35 @@ analyticsRouter.get('/overview', async (req, res, next) => {
       ? +(((Number(eng.likes) + Number(eng.comments) + Number(eng.shares)) / engViews) * 100).toFixed(2)
       : 0
 
+    // Fallback trend for day one (before 2+ daily snapshots exist): cumulative
+    // views/likes by post publish date, derived from create_time on the latest
+    // per-video snapshot. Attributes each post's CURRENT totals to its publish
+    // date — an estimate of growth, not true per-day accrual. Range-aware.
+    const postParams = [user.id]
+    let postFilter = ''
+    if (days != null) {
+      postParams.push(days)
+      postFilter = `and create_time >= extract(epoch from (current_date - ($2 || ' days')::interval))`
+    }
+    const { rows: postRows } = await pool.query(
+      `select to_timestamp(create_time)::date as d,
+              coalesce(sum(view_count),0)::bigint as views,
+              coalesce(sum(like_count),0)::bigint as likes
+         from public.tiktok_video_snapshots
+        where user_id = $1
+          and captured_on = (select max(captured_on) from public.tiktok_video_snapshots where user_id = $1)
+          and create_time is not null
+          ${postFilter}
+        group by d
+        order by d asc`,
+      postParams
+    )
+    let cumV = 0, cumL = 0
+    const postSeries = postRows.map((r) => {
+      cumV += Number(r.views); cumL += Number(r.likes)
+      return { date: r.d, views: cumV, likes: cumL, followers: null }
+    })
+
     const first = series[0]
     const last = series[series.length - 1]
     const delta = (a, b) => (a == null || b == null ? null : a - b)
@@ -102,6 +131,7 @@ analyticsRouter.get('/overview', async (req, res, next) => {
         likes: r.likes_count,
         views: Number(r.views),
       })),
+      post_series: postSeries,
       kpis,
     })
   } catch (e) { next(e) }
