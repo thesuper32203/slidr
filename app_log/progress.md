@@ -588,3 +588,7 @@
 ## 2026-06-23 — Analytics chart: instant fallback from post dates
 - Files changed: backend/src/routes/analytics.js, frontend/src/pages/dashboard/DashboardPage.jsx
 - The trend chart needed 2+ daily snapshots, so it was blank on day one. Added a post_series to /overview: cumulative views/likes bucketed by each post's create_time (from the latest video snapshot), range-aware. Frontend TrendChart falls back to this estimated series when <2 daily snapshots exist (views/likes only; followers still waits), labeled "Estimated from post dates". Real daily series takes over automatically once 2+ days accrue.
+
+## 2026-06-23 — Trend chart Y-axis labels
+- Files changed: frontend/src/pages/dashboard/DashboardPage.jsx, frontend/styles.css
+- Added Y-axis value labels (highest / middle / lowest for the timeframe) in a left gutter, plus faint horizontal gridlines at those values, so the magnitude of the trend is readable.

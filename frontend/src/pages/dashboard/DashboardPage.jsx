@@ -99,18 +99,31 @@ function TrendChart({ series, postSeries, metric }) {
   const line = pts.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
   const area = `${line} L${x(pts.length - 1).toFixed(1)},${H - PAD} L${x(0).toFixed(1)},${H - PAD} Z`
   const fmtDate = (s) => new Date(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+  // Y-axis ticks: highest / middle / lowest value across the timeframe.
+  const tickVals = max === min ? [max] : [max, (max + min) / 2, min]
+  const ticks = tickVals.map((v) => ({ v, top: (y(v) / H) * 100 }))
   return (
     <div className="an-chart">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="an-chart__svg" role="img" aria-label={`${metric} trend`}>
-        <defs>
-          <linearGradient id="anFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d={area} fill="url(#anFill)" />
-        <path d={line} fill="none" stroke="var(--accent)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-      </svg>
+      <div className="an-chart__plot">
+        <div className="an-chart__y">
+          {ticks.map((t, i) => (
+            <span key={i} style={{ top: `${t.top}%` }}>{formatNum(Math.round(t.v))}</span>
+          ))}
+        </div>
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="an-chart__svg" role="img" aria-label={`${metric} trend`}>
+          <defs>
+            <linearGradient id="anFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {ticks.map((t, i) => (
+            <line key={i} x1="0" x2={W} y1={y(t.v)} y2={y(t.v)} stroke="var(--border)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          ))}
+          <path d={area} fill="url(#anFill)" />
+          <path d={line} fill="none" stroke="var(--accent)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        </svg>
+      </div>
       <div className="an-chart__axis">
         <span>{fmtDate(series2[0].date)}</span>
         <span>{fmtDate(series2[series2.length - 1].date)}</span>
