@@ -596,3 +596,7 @@
 ## 2026-06-23 — Engraved timeframe label on trend chart
 - Files changed: frontend/src/pages/dashboard/DashboardPage.jsx, frontend/styles.css
 - Overlaid the active timeframe (e.g. "30 DAYS", "ALL-TIME") as a faint engraved watermark in the chart's top-right so it's clear the graph reflects the selected range.
+
+## 2026-06-23 — Timeframe buttons moved into the graph
+- Files changed: frontend/src/pages/dashboard/DashboardPage.jsx, frontend/styles.css
+- Moved the 7/30/90/all-time segmented control from above the Performance section into the bottom-right corner of the chart (overlaid on the plot, with a translucent backdrop). Buttons also render in the empty/"trends build up" state so range is always switchable. Replaced the earlier engraved timeframe watermark.
