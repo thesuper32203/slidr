@@ -2598,7 +2598,7 @@ a.banner { display: block; text-decoration: none; color: inherit; cursor: pointe
 
 .an-recent {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 16px;
 }
 .an-recent__card {
@@ -2682,6 +2682,5 @@ a.banner { display: block; text-decoration: none; color: inherit; cursor: pointe
 }
 
 @media (max-width: 820px) {
-  .an-recent { grid-template-columns: repeat(2, 1fr); }
   .an-table__post span { max-width: 140px; }
 }
