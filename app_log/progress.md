@@ -618,3 +618,10 @@
 - Added Content-Security-Policy in REPORT-ONLY mode (not enforced) so violations are logged without risking breakage on the SPA (Google Fonts, inline styles, same-origin /api). Promote to enforcing Content-Security-Policy after observing no legitimate violations.
 - Added llms.txt for AI search/GEO describing Slidr's features and MCP integration.
 - Build verified; llms.txt present in dist/.
+
+## 2026-06-23 — SEO: prerender marketing pages (vite-react-ssg)
+- Files changed: frontend/package.json, frontend/package-lock.json, frontend/vite.config.js, frontend/src/main.jsx, frontend/src/App.jsx, frontend/src/pages/dashboard/DashboardRoot.jsx (new), frontend/scripts/make-spa-shell.mjs (new), vercel.json, .claude/launch.json
+- Problem: SPA shipped an empty HTML shell to crawlers (Home content was JS-only). Biggest remaining SEO blocker.
+- Added vite-react-ssg@0.9.0 static generation. Converted App.jsx to a data-router routes array; marketing routes (/, /privacy, /terms, /mcp) render eagerly and are prerendered to static HTML; all auth/dashboard routes are lazy() so their browser-only modules never load during the Node prerender pass. main.jsx now exports createRoot = ViteReactSSG({routes}). vite.config ssgOptions.includedRoutes whitelists the 4 marketing paths (child paths arrive relative, e.g. "privacy"). Build script -> "vite-react-ssg build && node scripts/make-spa-shell.mjs".
+- make-spa-shell.mjs emits dist/200.html = index.html with an emptied #root (keeps asset/script + meta). vercel.json catch-all rewrite now points at /200.html instead of /index.html, so / and marketing pages serve their prerendered HTML (filesystem) while app routes (/dashboard, /login, ...) fall back to a clean empty shell — avoids a landing-page flash + hydration mismatch on deep-link/refresh.
+- Verified: homepage prerenders 783 visible words (h1, features, FAQ, pricing) with meta/OG/JSON-LD intact; 4 marketing HTML files generated; clean hydration in vite preview (no console warnings/errors); client-side nav into lazy /login works; 200.html shell = 5 words, scripts + meta preserved.
