@@ -160,16 +160,20 @@
     "hash": "680eaa05e51446ab6dcb4cab4a3f4e0d"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\vite.config.js": {
-    "mtime": 1782242892.64082,
-    "hash": "7bee183318cf35a9429c94537702a889"
+    "mtime": 1782248606.6439826,
+    "hash": "1f695ae499c2075d820c0e39dc9ebd91"
+  },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\scripts\\make-spa-shell.mjs": {
+    "mtime": 1782248606.6404893,
+    "hash": "c8ab12db849bdafed73ac9d8f97f14b5"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\App.jsx": {
-    "mtime": 1781745266.5258095,
-    "hash": "05594027f372635f6e098d3392bf78ee"
+    "mtime": 1782248606.6414852,
+    "hash": "d53818217763f0ef085471077a6c3ace"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\main.jsx": {
-    "mtime": 1781717707.834098,
-    "hash": "0a4253bcc8d1a4f23280675ac6b1361f"
+    "mtime": 1782248606.6428342,
+    "hash": "7e35e21418c3986d0e2733cf1a1f2a7b"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\components\\Banner.jsx": {
     "mtime": 1781200240.1540313,
@@ -323,6 +327,10 @@
     "mtime": 1782245026.3365834,
     "hash": "bc893fc6e610a8d91ec1e9c1a9b2205d"
   },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\DashboardRoot.jsx": {
+    "mtime": 1782248606.6428342,
+    "hash": "84bed5ea222187205106d8d7d310391e"
+  },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\src\\pages\\dashboard\\DeveloperPage.jsx": {
     "mtime": 1781635427.3529727,
     "hash": "481a17cad35e106466b0a86bdeae3cbb"
@@ -392,8 +400,8 @@
     "hash": "f932fb69241de8b38727cd3e7060b040"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\app_log\\progress.md": {
-    "mtime": 1782246768.721982,
-    "hash": "fdcce31f1df12a2fce24b1cc1f9a338a"
+    "mtime": 1782248606.6364546,
+    "hash": "cc4c64d6611b7a7fea602fa94f5fe9b6"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\backend\\README.md": {
     "mtime": 1781227108.7427616,
@@ -446,6 +454,10 @@
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\privacy.html": {
     "mtime": 1781193842.5093567,
     "hash": "4845b9d39c19dbe3c66188246aae6d3f"
+  },
+  "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\public\\llms.txt": {
+    "mtime": 1782247182.196319,
+    "hash": "d0b3938dc77617b60a81ad67fd1ba2c5"
   },
   "C:\\Users\\Thesu\\VSCode projects\\slidr\\frontend\\public\\robots.txt": {
     "mtime": 1782246768.72301,
