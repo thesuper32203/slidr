@@ -13,6 +13,8 @@
     { "source": "/api/slideshows/:path*", "destination": "https://slidr-production.up.railway.app/api/slideshows/:path*" },
     { "source": "/api/tiktok", "destination": "https://slidr-production.up.railway.app/api/tiktok" },
     { "source": "/api/tiktok/:path*", "destination": "https://slidr-production.up.railway.app/api/tiktok/:path*" },
+    { "source": "/api/analytics", "destination": "https://slidr-production.up.railway.app/api/analytics" },
+    { "source": "/api/analytics/:path*", "destination": "https://slidr-production.up.railway.app/api/analytics/:path*" },
     { "source": "/api/tiktok-media/:path*", "destination": "https://bxwhpuekacromnzhqrzt.supabase.co/storage/v1/object/public/tiktok-media/:path*" },
     { "source": "/api/scheduled-posts", "destination": "https://slidr-production.up.railway.app/api/scheduled-posts" },
     { "source": "/api/scheduled-posts/:path*", "destination": "https://slidr-production.up.railway.app/api/scheduled-posts/:path*" },

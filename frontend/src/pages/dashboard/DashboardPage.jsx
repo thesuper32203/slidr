@@ -2,15 +2,25 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useSession } from '../../lib/auth-client'
 
-let dashboardStatsCache = null
-let dashboardKpisCache = null
+// Per-range cache so flipping timeframes doesn't refetch what we've seen.
+const overviewCache = {}
+const postsCache = {}
+let recentCache = null
 
 function formatNum(n) {
   if (n == null) return '—'
-  if (n >= 1_000_000) return (n / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M'
-  if (n >= 1_000) return (n / 1_000).toFixed(1).replace(/\.0$/, '') + 'K'
+  const abs = Math.abs(n)
+  if (abs >= 1_000_000) return (n / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M'
+  if (abs >= 1_000) return (n / 1_000).toFixed(1).replace(/\.0$/, '') + 'K'
   return n.toLocaleString()
 }
+
+const RANGES = [
+  { key: '7', label: '7 days' },
+  { key: '30', label: '30 days' },
+  { key: '90', label: '90 days' },
+  { key: 'all', label: 'All-time' },
+]
 
 const ACTIONS = [
   {
@@ -39,34 +49,189 @@ const ACTIONS = [
   },
 ]
 
+const METRICS = [
+  { key: 'views', label: 'Views' },
+  { key: 'followers', label: 'Followers' },
+  { key: 'likes', label: 'Likes' },
+]
+
+function Skeleton() {
+  return (
+    <>
+      <div className="ov-stats" style={{ marginTop: 16 }}>
+        {[0, 1, 2, 3].map((i) => <div key={i} className="ov-stat an-skel" style={{ height: 92 }} />)}
+      </div>
+      <div className="an-skel" style={{ marginTop: 16, height: 236, borderRadius: 'var(--r-lg)' }} />
+    </>
+  )
+}
+
+function DeltaBadge({ delta }) {
+  if (delta == null || delta === 0) return null
+  const up = delta > 0
+  return (
+    <span className={`an-delta ${up ? 'an-delta--up' : 'an-delta--down'}`}>
+      {up ? '▲' : '▼'} {formatNum(Math.abs(delta))}
+    </span>
+  )
+}
+
+function TrendChart({ series, metric }) {
+  const pts = series.map((d) => Number(d[metric] ?? 0))
+  if (pts.length < 2) {
+    return <p className="dash-card__note">Trends build up over the next few days — check back soon.</p>
+  }
+  const W = 720, H = 200, PAD = 8
+  const min = Math.min(...pts), max = Math.max(...pts)
+  const span = max - min || 1
+  const x = (i) => PAD + (i / (pts.length - 1)) * (W - PAD * 2)
+  const y = (v) => H - PAD - ((v - min) / span) * (H - PAD * 2)
+  const line = pts.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
+  const area = `${line} L${x(pts.length - 1).toFixed(1)},${H - PAD} L${x(0).toFixed(1)},${H - PAD} Z`
+  const fmtDate = (s) => new Date(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+  return (
+    <div className="an-chart">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="an-chart__svg" role="img" aria-label={`${metric} trend`}>
+        <defs>
+          <linearGradient id="anFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={area} fill="url(#anFill)" />
+        <path d={line} fill="none" stroke="var(--accent)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <div className="an-chart__axis">
+        <span>{fmtDate(series[0].date)}</span>
+        <span>{fmtDate(series[series.length - 1].date)}</span>
+      </div>
+    </div>
+  )
+}
+
+function postCaption(p) {
+  return (p.title && p.title.trim()) || (p.video_description && p.video_description.trim()) || 'Untitled'
+}
+
+function RecentPostsGrid({ posts }) {
+  if (!posts?.length) return <p className="dash-card__note">No posts yet.</p>
+  return (
+    <div className="an-recent">
+      {posts.map((p) => {
+        const Card = (
+          <>
+            <div className="an-recent__thumb">
+              {p.cover_image_url
+                ? <img src={p.cover_image_url} alt="" loading="lazy" />
+                : <div className="an-recent__thumb--empty" />}
+              <span className="an-recent__views">{formatNum(p.view_count)} views</span>
+            </div>
+            <p className="an-recent__caption">{postCaption(p)}</p>
+            <div className="an-recent__meta">
+              <span>{formatNum(p.like_count)} likes</span>
+              <span>{formatNum(p.comment_count)} comments</span>
+            </div>
+          </>
+        )
+        return p.share_url ? (
+          <a key={p.tiktok_video_id} className="an-recent__card" href={p.share_url} target="_blank" rel="noopener noreferrer">{Card}</a>
+        ) : (
+          <div key={p.tiktok_video_id} className="an-recent__card an-recent__card--static">{Card}</div>
+        )
+      })}
+    </div>
+  )
+}
+
+const SORTS = [
+  { key: 'views', label: 'Views' },
+  { key: 'engagement', label: 'Engagement' },
+  { key: 'shares', label: 'Shares' },
+]
+
+function TopPostsTable({ posts, sort, onSort }) {
+  if (!posts?.length) return <p className="dash-card__note">No posts in this timeframe.</p>
+  return (
+    <div className="an-table-wrap">
+      <div className="an-sorts">
+        {SORTS.map((s) => (
+          <button key={s.key} className={`an-seg__btn ${sort === s.key ? 'is-active' : ''}`} onClick={() => onSort(s.key)}>{s.label}</button>
+        ))}
+      </div>
+      <table className="an-table">
+        <thead>
+          <tr><th>Post</th><th>Views</th><th>Likes</th><th>Shares</th><th>Eng.</th></tr>
+        </thead>
+        <tbody>
+          {posts.slice(0, 20).map((p) => (
+            <tr key={p.tiktok_video_id}>
+              <td className="an-table__post">
+                {p.cover_image_url && <img src={p.cover_image_url} alt="" loading="lazy" />}
+                <span>{postCaption(p)}</span>
+              </td>
+              <td>{formatNum(p.view_count)} <DeltaBadge delta={p.view_delta} /></td>
+              <td>{formatNum(p.like_count)}</td>
+              <td>{formatNum(p.share_count)}</td>
+              <td>{p.engagement_rate != null ? p.engagement_rate + '%' : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export default function DashboardPage() {
   const { data: session } = useSession()
-  const [stats, setStats] = useState(dashboardStatsCache)
-  const [kpis, setKpis] = useState(dashboardKpisCache)
-  const [loading, setLoading] = useState(!dashboardStatsCache)
+  const [range, setRange] = useState('30')
+  const [metric, setMetric] = useState('views')
+  const [sort, setSort] = useState('views')
+  const [overview, setOverview] = useState(() => overviewCache['30'] || null)
+  const [posts, setPosts] = useState(() => postsCache['30:views'] || null)
+  const [recent, setRecent] = useState(recentCache)
+  const [loading, setLoading] = useState(!overviewCache['30'])
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    if (dashboardStatsCache) return
     let active = true
-    setLoading(true)
-    Promise.all([
-      fetch('/api/tiktok/stats').then(r => r.json()),
-      fetch('/api/tiktok/kpis').then(r => r.json()),
-    ])
-      .then(([statsData, kpisData]) => {
-        if (!active) return
-        dashboardStatsCache = statsData
-        dashboardKpisCache = kpisData
-        setStats(statsData)
-        setKpis(kpisData)
-      })
-      .catch(() => { if (active) setError('Failed to load stats.') })
-      .finally(() => { if (active) setLoading(false) })
+    if (recentCache) { setRecent(recentCache) }
+    else {
+      fetch('/api/analytics/recent-posts?limit=10')
+        .then((r) => r.json())
+        .then((d) => { if (active) { recentCache = d; setRecent(d) } })
+        .catch(() => {})
+    }
     return () => { active = false }
   }, [])
 
+  useEffect(() => {
+    let active = true
+    const ovKey = range
+    const postsKey = `${range}:${sort}`
+    const haveOv = overviewCache[ovKey]
+    const havePosts = postsCache[postsKey]
+    if (haveOv) setOverview(haveOv)
+    if (havePosts) setPosts(havePosts)
+    if (haveOv && havePosts) { setLoading(false); return }
+    setLoading(true)
+    Promise.all([
+      haveOv ? Promise.resolve(haveOv) : fetch(`/api/analytics/overview?range=${range}`).then((r) => r.json()),
+      havePosts ? Promise.resolve(havePosts) : fetch(`/api/analytics/posts?range=${range}&sort=${sort}`).then((r) => r.json()),
+    ])
+      .then(([ov, ps]) => {
+        if (!active) return
+        overviewCache[ovKey] = ov; postsCache[postsKey] = ps
+        setOverview(ov); setPosts(ps); setError(null)
+      })
+      .catch(() => { if (active) setError('Failed to load analytics.') })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [range, sort])
+
   const name = (session?.user?.name || '').split(' ')[0]
+  const connected = overview?.connected
+  const kpis = overview?.kpis
+  const series = overview?.series || []
 
   return (
     <div className="dash-page">
@@ -89,56 +254,70 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      <p className="ov-section-label">Your TikTok</p>
-      {loading && <p className="dash-card__note">Loading…</p>}
-      {error && !loading && <p className="auth-error">{error}</p>}
-
-      {!loading && !error && (
-        !stats?.connected ? (
-          <div className="ov-connect">
-            <p>Connect your TikTok account to see your followers, views, and likes here.</p>
-            <Link className="btn btn--primary btn--sm" to="/dashboard/settings">Connect in Settings</Link>
+      <div className="an-head">
+        <p className="ov-section-label" style={{ margin: '40px 0 0' }}>Performance</p>
+        {connected && (
+          <div className="an-seg" role="tablist" aria-label="Timeframe">
+            {RANGES.map((r) => (
+              <button key={r.key} role="tab" aria-selected={range === r.key}
+                className={`an-seg__btn ${range === r.key ? 'is-active' : ''}`}
+                onClick={() => setRange(r.key)}>{r.label}</button>
+            ))}
           </div>
-        ) : (
-          <>
-            <div className="ov-stats">
-              {[
-                { label: 'Followers', value: stats.follower_count },
-                { label: 'Following', value: stats.following_count },
-                { label: 'Videos', value: stats.video_count },
-                { label: 'Likes', value: stats.likes_count },
-              ].map(({ label, value }) => (
-                <div key={label} className="ov-stat">
-                  <span className="ov-stat__value">{formatNum(value)}</span>
-                  <span className="ov-stat__label">{label}</span>
-                </div>
+        )}
+      </div>
+
+      {loading && !overview && <Skeleton />}
+      {error && <p className="auth-error">{error}</p>}
+
+      {overview && !connected && (
+        <div className="ov-connect" style={{ marginTop: 16 }}>
+          <p>Connect your TikTok account to see your followers, views, and post performance here.</p>
+          <Link className="btn btn--primary btn--sm" to="/dashboard/settings">Connect in Settings</Link>
+        </div>
+      )}
+
+      {connected && (
+        <>
+          {kpis && (
+            <div className="ov-stats" style={{ marginTop: 16 }}>
+              <div className="ov-stat">
+                <span className="ov-stat__value">{formatNum(kpis.followers.value)}</span>
+                <span className="ov-stat__label">Followers <DeltaBadge delta={kpis.followers.delta} /></span>
+              </div>
+              <div className="ov-stat">
+                <span className="ov-stat__value">{formatNum(kpis.total_views.value)}</span>
+                <span className="ov-stat__label">Total Views <DeltaBadge delta={kpis.total_views.delta} /></span>
+              </div>
+              <div className="ov-stat">
+                <span className="ov-stat__value">{formatNum(kpis.total_likes.value)}</span>
+                <span className="ov-stat__label">Total Likes <DeltaBadge delta={kpis.total_likes.delta} /></span>
+              </div>
+              <div className="ov-stat">
+                <span className="ov-stat__value">{kpis.engagement_rate.value}%</span>
+                <span className="ov-stat__label">Engagement</span>
+              </div>
+            </div>
+          )}
+
+          <div className="an-card" style={{ marginTop: 16 }}>
+            <div className="an-metric-row">
+              {METRICS.map((m) => (
+                <button key={m.key} className={`an-seg__btn ${metric === m.key ? 'is-active' : ''}`} onClick={() => setMetric(m.key)}>{m.label}</button>
               ))}
             </div>
+            <TrendChart series={series} metric={metric} />
+          </div>
+          {overview.tracking_since && (
+            <p className="ov-kpi-note" style={{ marginTop: 8 }}>Tracking since {new Date(overview.tracking_since).toLocaleDateString()}</p>
+          )}
 
-            {kpis?.connected && !kpis?.no_videos && (
-              <>
-                <p className="ov-section-label" style={{ marginTop: '1.5rem' }}>
-                  Performance <span className="ov-kpi-note">(last {kpis.video_sample} posts)</span>
-                </p>
-                <div className="ov-stats">
-                  {[
-                    { label: 'Total Views', value: kpis.total_views },
-                    { label: 'Avg Views / Post', value: kpis.avg_views },
-                    { label: 'Total Shares', value: kpis.total_shares },
-                    { label: 'Engagement Rate', value: kpis.engagement_rate, suffix: '%' },
-                  ].map(({ label, value, suffix }) => (
-                    <div key={label} className="ov-stat">
-                      <span className="ov-stat__value">
-                        {suffix ? (value ?? '—') + suffix : formatNum(value)}
-                      </span>
-                      <span className="ov-stat__label">{label}</span>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-          </>
-        )
+          <p className="ov-section-label">Recent posts</p>
+          <RecentPostsGrid posts={recent?.posts} />
+
+          <p className="ov-section-label">Top posts</p>
+          <TopPostsTable posts={posts?.posts} sort={sort} onSort={setSort} />
+        </>
       )}
     </div>
   )

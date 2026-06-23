@@ -580,3 +580,7 @@
 - Files changed: frontend/src/components/dashboard/PostToTikTokModal.jsx
 - Added the same Send-to-drafts / Post-to-public toggle (reusing .schedule-toggle styles) to the manual post modal; passes `privacy` to POST /api/tiktok/publish (backend already supported it). Success screen now says "Posted to your profile" (public) vs "Sent to your TikTok drafts" (draft). Frontend-only; no backend change.
 - Verified: frontend build OK.
+
+## 2026-06-23 — Analytics dashboard (phase 1)
+- Files changed: backend/src/lib/snapshot.js (new), backend/src/routes/analytics.js (new), backend/src/index.js, vercel.json, frontend/src/pages/dashboard/DashboardPage.jsx, frontend/styles.css, docs/analytics-dashboard-plan.md (new)
+- Turned the dashboard into an analytics view. TikTok's API only returns current cumulative numbers, so added two Supabase tables (tiktok_stat_snapshots, tiktok_video_snapshots) + a daily in-process snapshot job (mirrors the scheduled-posts setInterval pattern; idempotent upserts keyed on captured_on, paginates video/list, refreshes covers which expire ~6 days). New /api/analytics router: /overview (trend series + KPI deltas vs period start), /posts (sortable per-post), /recent-posts (10 most recent). Frontend: kept Quick actions; added 7/30/90/all-time selector, KPI delta row, hand-rolled SVG trend chart (no new dep), screenshot-style recent-posts grid (cards link to TikTok share_url), and sortable top-posts table.
