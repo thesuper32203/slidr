@@ -630,3 +630,8 @@
 - Files changed: vercel.json
 - After prerender deploy, / served the prerendered Home (783 words) and /dashboard correctly fell back to the 200.html shell, but /privacy, /terms, /mcp served the shell too: the catch-all rewrite intercepted them before Vercel resolved privacy.html/terms.html/mcp.html.
 - Added "cleanUrls": true so Vercel serves the prerendered .html files at their extensionless paths as filesystem routes (priority over the catch-all rewrite). /dashboard etc. still fall through to /200.html.
+
+## 2026-06-23 — Fix: SPA fallback path under cleanUrls (app routes 404)
+- Files changed: vercel.json
+- After enabling cleanUrls, /dashboard and /login returned 404: the catch-all rewrite destination "/200.html" no longer resolves because cleanUrls makes /200 the canonical path (a direct GET /200.html still works, but it fails as a rewrite target).
+- Changed catch-all destination "/200.html" -> "/200". Marketing pages still resolve via filesystem; app routes fall back to the 200 shell.
