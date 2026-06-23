@@ -76,11 +76,21 @@ function DeltaBadge({ delta }) {
   )
 }
 
-function TrendChart({ series, metric }) {
-  const pts = series.map((d) => Number(d[metric] ?? 0))
-  if (pts.length < 2) {
-    return <p className="dash-card__note">Trends build up over the next few days — check back soon.</p>
+function TrendChart({ series, postSeries, metric }) {
+  // Real daily snapshots win once we have 2+. Until then, fall back to the
+  // estimated "cumulative by post date" series (views/likes only).
+  let data = series
+  let estimated = false
+  if (series.length < 2) {
+    if (metric !== 'followers' && (postSeries?.length ?? 0) >= 2) {
+      data = postSeries
+      estimated = true
+    } else {
+      return <p className="dash-card__note">Trends build up over the next few days — check back soon.</p>
+    }
   }
+  const pts = data.map((d) => Number(d[metric] ?? 0))
+  const series2 = data
   const W = 720, H = 200, PAD = 8
   const min = Math.min(...pts), max = Math.max(...pts)
   const span = max - min || 1
@@ -102,9 +112,14 @@ function TrendChart({ series, metric }) {
         <path d={line} fill="none" stroke="var(--accent)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
       </svg>
       <div className="an-chart__axis">
-        <span>{fmtDate(series[0].date)}</span>
-        <span>{fmtDate(series[series.length - 1].date)}</span>
+        <span>{fmtDate(series2[0].date)}</span>
+        <span>{fmtDate(series2[series2.length - 1].date)}</span>
       </div>
+      {estimated && (
+        <p className="ov-kpi-note" style={{ marginTop: 6 }}>
+          Estimated from post dates — real daily trends start once 2+ days of tracking accrue.
+        </p>
+      )}
     </div>
   )
 }
@@ -306,7 +321,7 @@ export default function DashboardPage() {
                 <button key={m.key} className={`an-seg__btn ${metric === m.key ? 'is-active' : ''}`} onClick={() => setMetric(m.key)}>{m.label}</button>
               ))}
             </div>
-            <TrendChart series={series} metric={metric} />
+            <TrendChart series={series} postSeries={overview?.post_series || []} metric={metric} />
           </div>
           {overview.tracking_since && (
             <p className="ov-kpi-note" style={{ marginTop: 8 }}>Tracking since {new Date(overview.tracking_since).toLocaleDateString()}</p>
