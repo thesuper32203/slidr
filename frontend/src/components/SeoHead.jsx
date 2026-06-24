@@ -31,10 +31,10 @@ export default function SeoHead({ title, description, path, jsonLd, ogType = 'ar
 
 // Build an Article JSON-LD object. No FAQPage/HowTo schema by design
 // (Google restricted those rich results) — answer text only.
-export function articleJsonLd({ title, description, path, datePublished }) {
+export function articleJsonLd({ title, description, path, datePublished, type = 'Article' }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': type,
     headline: title,
     description,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}${path}` },

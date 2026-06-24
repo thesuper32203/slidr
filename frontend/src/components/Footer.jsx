@@ -27,6 +27,7 @@ export default function Footer() {
               <li><Link to="/tiktok-photo-slideshow-ideas">Slideshow ideas</Link></li>
               <li><Link to="/how-to-schedule-tiktok-posts">Schedule posts</Link></li>
               <li><Link to="/tiktok-slideshow-vs-video">Slideshow vs video</Link></li>
+              <li><Link to="/blog">Blog</Link></li>
             </ul>
           </div>
           <div className="footer__col">

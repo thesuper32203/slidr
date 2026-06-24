@@ -26,6 +26,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://slidr.cloud/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://slidr.cloud/blog/how-many-photos-tiktok-slideshow</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://slidr.cloud/blog/tiktok-slideshow-not-getting-views</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://slidr.cloud/blog/how-to-add-music-to-tiktok-slideshow</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://slidr.cloud/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

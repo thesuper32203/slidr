@@ -9,6 +9,10 @@ import HowToMakeTikTokSlideshow from './pages/HowToMakeTikTokSlideshow'
 import TikTokSlideshowIdeas from './pages/TikTokSlideshowIdeas'
 import HowToScheduleTikTokPosts from './pages/HowToScheduleTikTokPosts'
 import SlideshowVsVideo from './pages/SlideshowVsVideo'
+import BlogIndex from './pages/blog/BlogIndex'
+import HowManyPhotos from './pages/blog/HowManyPhotos'
+import NotGettingViews from './pages/blog/NotGettingViews'
+import AddMusic from './pages/blog/AddMusic'
 import FeedbackButton from './components/FeedbackButton'
 
 function RootLayout() {
@@ -39,6 +43,10 @@ export const routes = [
       { path: 'tiktok-photo-slideshow-ideas', element: <TikTokSlideshowIdeas /> },
       { path: 'how-to-schedule-tiktok-posts', element: <HowToScheduleTikTokPosts /> },
       { path: 'tiktok-slideshow-vs-video', element: <SlideshowVsVideo /> },
+      { path: 'blog', element: <BlogIndex /> },
+      { path: 'blog/how-many-photos-tiktok-slideshow', element: <HowManyPhotos /> },
+      { path: 'blog/tiktok-slideshow-not-getting-views', element: <NotGettingViews /> },
+      { path: 'blog/how-to-add-music-to-tiktok-slideshow', element: <AddMusic /> },
       { path: 'login', lazy: lazy(() => import('./pages/Login')) },
       { path: 'signup', lazy: lazy(() => import('./pages/Signup')) },
       { path: 'onboarding', lazy: lazy(() => import('./pages/Onboarding')) },

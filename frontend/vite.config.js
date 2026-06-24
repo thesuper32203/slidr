@@ -53,6 +53,10 @@ const PRERENDER = new Set([
   'tiktok-photo-slideshow-ideas',
   'how-to-schedule-tiktok-posts',
   'tiktok-slideshow-vs-video',
+  'blog',
+  'blog/how-many-photos-tiktok-slideshow',
+  'blog/tiktok-slideshow-not-getting-views',
+  'blog/how-to-add-music-to-tiktok-slideshow',
 ])
 
 export default defineConfig({

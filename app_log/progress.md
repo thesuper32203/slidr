@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-06-24 — AEO follow-up: /blog + 3 posts + homepage FAQ expansion
+- Files changed: frontend/src/content/blogPosts.js (new), frontend/src/pages/blog/BlogIndex.jsx (new), frontend/src/pages/blog/HowManyPhotos.jsx (new), frontend/src/pages/blog/NotGettingViews.jsx (new), frontend/src/pages/blog/AddMusic.jsx (new), frontend/src/components/FAQ.jsx, frontend/src/components/SeoHead.jsx, frontend/src/components/ContentLayout.jsx, frontend/src/components/Footer.jsx, frontend/src/App.jsx, frontend/vite.config.js, frontend/public/sitemap.xml
+- Added a /blog index + 3 answer-first posts (how-many-photos, not-getting-views, add-music) as prerendered routes reusing ContentLayout. Posts use BlogPosting JSON-LD (added `type` to articleJsonLd + `articleType` to ContentLayout); index uses ogType=website, no JSON-LD. POSTS metadata centralized in src/content/blogPosts.js (drives index cards + each post head).
+- Expanded homepage FAQ from 5 to 10 (added the handoff's real questions: time-to-make, auto-posting, draft vs public, batch scheduling, music). Plain Q&A text — no FAQPage schema.
+- Footer Guides column gained a Blog link; sitemap.xml expanded to 12 URLs.
+- Verified: build prerenders dist/blog.html + dist/blog/*.html (nested paths OK); head audit shows 1 self-canonical + page-specific title + BlogPosting JSON-LD per post (226–369 words). vite preview: blog index lists 3 posts, links resolve, homepage FAQ shows 10 items, footer Blog link present.
+- Known limitation (pre-existing, NOT new): vite-react-ssg <Head> does not update title/canonical on client-side soft navigation between content pages — already affects the 4 shipped guide pages. SEO unaffected (crawlers + direct loads get correct prerendered heads). Flagged as a separate task.
+
 ## 2026-06-23 — AEO content pages + per-page SEO head migration
 - Files changed: frontend/src/components/SeoHead.jsx (new), frontend/src/components/ContentLayout.jsx (new), frontend/src/pages/HowToMakeTikTokSlideshow.jsx (new), frontend/src/pages/TikTokSlideshowIdeas.jsx (new), frontend/src/pages/HowToScheduleTikTokPosts.jsx (new), frontend/src/pages/SlideshowVsVideo.jsx (new), frontend/src/App.jsx, frontend/vite.config.js, frontend/index.html, frontend/src/pages/{Home,Privacy,Terms,McpSetup}.jsx, frontend/src/components/Footer.jsx, frontend/public/sitemap.xml
 - Built the 4 answer-first content pages from AI-OVERVIEW-HANDOFF.md (how-to-make / ideas / how-to-schedule / slideshow-vs-video). Each is a new eager route, added to vite.config PRERENDER whitelist, prerenders to static HTML (387–668 words, h1, TOC, internal links). Reused legal* CSS — no new styles. Article JSON-LD via shared SeoHead (no FAQPage/HowTo schema by design).

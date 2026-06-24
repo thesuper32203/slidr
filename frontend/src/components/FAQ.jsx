@@ -16,6 +16,26 @@ const items = [
     a: 'MCP (Model Context Protocol) lets you control Slidr from AI agents like Claude or Cursor. You can build and render slideshows without opening a browser. It\'s optional — the web app works great on its own.',
   },
   {
+    q: 'How long does it take to make a slideshow?',
+    a: 'A few minutes. Once your photos are picked and your captions are written (or AI-generated), Slidr renders the finished slideshow in seconds. The creative decisions take longer than the tool does.',
+  },
+  {
+    q: 'Does Slidr post to TikTok automatically?',
+    a: "Yes. Connect your TikTok account once and Slidr can publish on your behalf — immediately or on a schedule you set. You can also send posts to your TikTok drafts to review before they go live.",
+  },
+  {
+    q: "What's the difference between draft and public posting?",
+    a: 'Public posts go live on your profile at the scheduled time and can add music automatically. Draft posts land in your TikTok inbox so you can review and publish manually. Drafts always work; public auto-posting requires TikTok Content Posting API approval on your account.',
+  },
+  {
+    q: 'Can I schedule a batch of slideshows in advance?',
+    a: 'Yes. Build several slideshows in one sitting, assign each its own date and time, and Slidr posts them automatically — so you can keep a consistent cadence without uploading every day.',
+  },
+  {
+    q: 'Does it add music to my slideshows?',
+    a: 'Public posts can have music added automatically when published. For drafts, you add a trending sound from the TikTok app before publishing — which is the best way to match a sound that is currently performing.',
+  },
+  {
     q: 'Can I cancel my plan anytime?',
     a: 'Yes. Cancel at any time from your account settings. You keep access until the end of your billing period with no cancellation fees.',
   },

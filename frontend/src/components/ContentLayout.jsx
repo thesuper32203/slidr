@@ -6,7 +6,8 @@ import SeoHead, { articleJsonLd } from './SeoHead'
 // JSON-LD, a legal-style hero, the article body, and the footer. Children are
 // the article content; `toc` is an optional list of {id, label} for the aside.
 export default function ContentLayout({
-  title, description, path, datePublished, eyebrow = 'Guide', heading, intro, toc, children,
+  title, description, path, datePublished, articleType = 'Article',
+  eyebrow = 'Guide', heading, intro, toc, children,
 }) {
   return (
     <>
@@ -14,7 +15,7 @@ export default function ContentLayout({
         title={title}
         description={description}
         path={path}
-        jsonLd={articleJsonLd({ title, description, path, datePublished })}
+        jsonLd={articleJsonLd({ title, description, path, datePublished, type: articleType })}
       />
       <Navbar />
 
