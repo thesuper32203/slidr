@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-06-24 — SEO: llms.txt, robots disallow, breadcrumbs + sitewide schema
+- Files changed: frontend/public/llms.txt, frontend/public/robots.txt, frontend/src/components/SeoHead.jsx, frontend/src/components/ContentLayout.jsx, frontend/styles.css
+- (1) llms.txt: added a "Guides and resources" section listing the 4 guides + /blog (AI answer engines read this file).
+- (2) robots.txt: Disallow /dashboard, /login, /signup, /onboarding, /admin so crawl budget focuses on indexable content.
+- (3) Breadcrumbs: ContentLayout now auto-derives crumbs from path/heading (Home > [Blog >] page), renders a visible .crumbs nav in the hero, and emits BreadcrumbList JSON-LD. Added breadcrumbJsonLd() to SeoHead + small .crumbs CSS.
+- (4) Sitewide schema: SeoHead now builds a single JSON-LD @graph with base Organization + WebSite nodes on EVERY page, merged with page nodes. jsonLd prop accepts an object or array; node-level @context stripped. Article/BlogPosting now reference #organization via @id. Client soft-nav syncHead updates the whole graph.
+- Verified: build @graph per page — index: Organization/WebSite/SoftwareApplication; guide: +Article+BreadcrumbList; post: +BlogPosting+BreadcrumbList; privacy/blog-index: Organization/WebSite. robots/llms static files correct. Preview: breadcrumb renders (Home/Blog/page), no console warnings, soft-nav graph updates.
+
 ## 2026-06-24 — Add <lastmod> to sitemap.xml
 - Files changed: frontend/public/sitemap.xml
 - Added a W3C-date <lastmod> to all 12 URLs (guides 2026-06-23, home/blog/posts/mcp 2026-06-24, legal 2026-06-04) so Google/Bing get a freshness signal to re-read and re-prioritize the newer URLs. Static file, copied verbatim to dist by vite.

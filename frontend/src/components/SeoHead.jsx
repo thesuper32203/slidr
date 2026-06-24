@@ -3,6 +3,38 @@ import { Head } from 'vite-react-ssg'
 
 const SITE = 'https://slidr.cloud'
 
+// Sitewide entity nodes — emitted on every page so search engines have a stable
+// Organization + WebSite to attach pages and brand signals to. Page-specific
+// nodes (Article, BreadcrumbList, SoftwareApplication) are merged into the graph.
+const BASE_NODES = [
+  {
+    '@type': 'Organization',
+    '@id': `${SITE}/#organization`,
+    name: 'Slidr',
+    url: `${SITE}/`,
+    logo: { '@type': 'ImageObject', url: `${SITE}/slidr-logo.png` },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE}/#website`,
+    name: 'Slidr',
+    url: `${SITE}/`,
+    publisher: { '@id': `${SITE}/#organization` },
+  },
+]
+
+// Merge any page node(s) with the base entities into a single JSON-LD @graph.
+// Node-level @context is stripped (the graph carries one top-level @context).
+function buildGraph(jsonLd) {
+  const nodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
+  const clean = nodes.map((n) => {
+    const copy = { ...n }
+    delete copy['@context']
+    return copy
+  })
+  return { '@context': 'https://schema.org', '@graph': [...BASE_NODES, ...clean] }
+}
+
 // react-helmet-async (wrapped by vite-react-ssg's <Head>) does not reliably
 // reconcile the prerendered <head> on client-side soft navigation, so the tab
 // title / canonical / JSON-LD go stale after a <Link> click. This runs only in
@@ -18,7 +50,7 @@ function upsertMeta(selector, attr, key, content) {
   el.setAttribute('content', content)
 }
 
-function syncHead({ title, description, url, ogType, jsonLd }) {
+function syncHead({ title, description, url, ogType, graphStr }) {
   document.title = title
 
   let canonical = document.head.querySelector('link[rel="canonical"]')
@@ -38,28 +70,23 @@ function syncHead({ title, description, url, ogType, jsonLd }) {
   upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description)
 
   let ld = document.head.querySelector('script[type="application/ld+json"]')
-  if (jsonLd) {
-    if (!ld) {
-      ld = document.createElement('script')
-      ld.setAttribute('type', 'application/ld+json')
-      document.head.appendChild(ld)
-    }
-    ld.textContent = JSON.stringify(jsonLd)
-  } else if (ld) {
-    ld.remove()
+  if (!ld) {
+    ld = document.createElement('script')
+    ld.setAttribute('type', 'application/ld+json')
+    document.head.appendChild(ld)
   }
+  ld.textContent = graphStr
 }
 
 // Per-page SEO head for prerendered pages: unique title/description, canonical,
-// Open Graph/Twitter, and optional JSON-LD. index.html holds only invariant tags
-// + a fallback title for the app shell; each route owns its own SEO here.
+// Open Graph/Twitter, and a JSON-LD @graph (sitewide entities + page nodes).
+// index.html holds only invariant tags + a fallback title for the app shell.
 export default function SeoHead({ title, description, path, jsonLd, ogType = 'article' }) {
   const url = `${SITE}${path}`
-  const jsonLdStr = jsonLd ? JSON.stringify(jsonLd) : null
+  const graphStr = JSON.stringify(buildGraph(jsonLd))
   useEffect(() => {
-    syncHead({ title, description, url, ogType, jsonLd })
-    // jsonLdStr keeps the dep array primitive; jsonLd is re-derived inside.
-  }, [title, description, url, ogType, jsonLdStr])
+    syncHead({ title, description, url, ogType, graphStr })
+  }, [title, description, url, ogType, graphStr])
   return (
     <Head>
       <title>{title}</title>
@@ -75,29 +102,35 @@ export default function SeoHead({ title, description, path, jsonLd, ogType = 'ar
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      {jsonLd && (
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      )}
+      <script type="application/ld+json">{graphStr}</script>
     </Head>
   )
 }
 
-// Build an Article JSON-LD object. No FAQPage/HowTo schema by design
+// Build an Article/BlogPosting node. No FAQPage/HowTo schema by design
 // (Google restricted those rich results) — answer text only.
 export function articleJsonLd({ title, description, path, datePublished, type = 'Article' }) {
   return {
-    '@context': 'https://schema.org',
     '@type': type,
     headline: title,
     description,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}${path}` },
-    author: { '@type': 'Organization', name: 'Slidr' },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Slidr',
-      logo: { '@type': 'ImageObject', url: `${SITE}/slidr-logo.png` },
-    },
+    author: { '@id': `${SITE}/#organization` },
+    publisher: { '@id': `${SITE}/#organization` },
     datePublished,
     dateModified: datePublished,
+  }
+}
+
+// Build a BreadcrumbList node from [{ name, path }, ...] in order.
+export function breadcrumbJsonLd(items) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: `${SITE}${it.path}`,
+    })),
   }
 }

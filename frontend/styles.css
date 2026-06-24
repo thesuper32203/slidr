@@ -946,6 +946,16 @@ img, svg { display: block; }
 }
 .legal-hero__meta b { color: var(--muted); font-weight: 500; }
 
+.crumbs {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--text); }
+.crumbs__sep { margin: 0 8px; opacity: 0.5; }
+.crumbs [aria-current="page"] { color: var(--text); }
+
 .legal__layout {
   display: grid;
   grid-template-columns: 230px 1fr;
