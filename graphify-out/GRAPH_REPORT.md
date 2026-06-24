@@ -1,7 +1,7 @@
 # Graph Report - slidr  (2026-06-24)
 
 ## Corpus Check
-- 105 files · ~100,757 words
+- 105 files · ~100,897 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `26ef7f4a`
+- Built from commit: `94c14eb5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

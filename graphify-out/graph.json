@@ -8860,9 +8860,9 @@
       "source_file": "frontend/src/components/ContentLayout.jsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_components_contentlayout_jsx",
-      "target": "components_seohead_articlejsonld",
-      "confidence_score": 1.0
+      "target": "components_seohead_articlejsonld"
     },
     {
       "relation": "contains",
@@ -8870,9 +8870,9 @@
       "source_file": "frontend/src/components/ContentLayout.jsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_components_contentlayout_jsx",
-      "target": "components_contentlayout_contentlayout",
-      "confidence_score": 1.0
+      "target": "components_contentlayout_contentlayout"
     },
     {
       "relation": "calls",
@@ -9221,9 +9221,9 @@
       "source_file": "frontend/src/components/SeoHead.jsx",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_components_seohead_jsx",
-      "target": "components_seohead_upsertmeta",
-      "confidence_score": 1.0
+      "target": "components_seohead_upsertmeta"
     },
     {
       "relation": "contains",
@@ -9231,9 +9231,9 @@
       "source_file": "frontend/src/components/SeoHead.jsx",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_components_seohead_jsx",
-      "target": "components_seohead_synchead",
-      "confidence_score": 1.0
+      "target": "components_seohead_synchead"
     },
     {
       "relation": "contains",
@@ -9241,9 +9241,9 @@
       "source_file": "frontend/src/components/SeoHead.jsx",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_components_seohead_jsx",
-      "target": "components_seohead_seohead",
-      "confidence_score": 1.0
+      "target": "components_seohead_seohead"
     },
     {
       "relation": "contains",
@@ -9251,9 +9251,9 @@
       "source_file": "frontend/src/components/SeoHead.jsx",
       "source_location": "L87",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_components_seohead_jsx",
-      "target": "components_seohead_articlejsonld",
-      "confidence_score": 1.0
+      "target": "components_seohead_articlejsonld"
     },
     {
       "relation": "calls",
@@ -9262,9 +9262,9 @@
       "source_file": "frontend/src/components/SeoHead.jsx",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_seohead_synchead",
-      "target": "components_seohead_upsertmeta",
-      "confidence_score": 1.0
+      "target": "components_seohead_upsertmeta"
     },
     {
       "relation": "contains",
@@ -9452,9 +9452,9 @@
       "source_file": "frontend/src/content/blogPosts.js",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_content_blogposts_js",
-      "target": "content_blogposts_postbyslug",
-      "confidence_score": 1.0
+      "target": "content_blogposts_postbyslug"
     },
     {
       "relation": "imports",
@@ -9463,9 +9463,9 @@
       "source_file": "frontend/src/pages/blog/AddMusic.jsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_blog_addmusic_jsx",
-      "target": "content_blogposts_postbyslug",
-      "confidence_score": 1.0
+      "target": "content_blogposts_postbyslug"
     },
     {
       "relation": "imports",
@@ -9474,9 +9474,9 @@
       "source_file": "frontend/src/pages/blog/HowManyPhotos.jsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_blog_howmanyphotos_jsx",
-      "target": "content_blogposts_postbyslug",
-      "confidence_score": 1.0
+      "target": "content_blogposts_postbyslug"
     },
     {
       "relation": "imports",
@@ -9485,9 +9485,9 @@
       "source_file": "frontend/src/pages/blog/NotGettingViews.jsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_blog_notgettingviews_jsx",
-      "target": "content_blogposts_postbyslug",
-      "confidence_score": 1.0
+      "target": "content_blogposts_postbyslug"
     },
     {
       "relation": "contains",
@@ -9621,9 +9621,9 @@
       "source_file": "frontend/src/pages/HowToMakeTikTokSlideshow.jsx",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_howtomaketiktokslideshow_jsx",
-      "target": "pages_howtomaketiktokslideshow_howtomaketiktokslideshow",
-      "confidence_score": 1.0
+      "target": "pages_howtomaketiktokslideshow_howtomaketiktokslideshow"
     },
     {
       "relation": "contains",
@@ -9631,9 +9631,9 @@
       "source_file": "frontend/src/pages/HowToScheduleTikTokPosts.jsx",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_howtoscheduletiktokposts_jsx",
-      "target": "pages_howtoscheduletiktokposts_howtoscheduletiktokposts",
-      "confidence_score": 1.0
+      "target": "pages_howtoscheduletiktokposts_howtoscheduletiktokposts"
     },
     {
       "relation": "contains",
@@ -9741,9 +9741,9 @@
       "source_file": "frontend/src/pages/SlideshowVsVideo.jsx",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_slideshowvsvideo_jsx",
-      "target": "pages_slideshowvsvideo_slideshowvsvideo",
-      "confidence_score": 1.0
+      "target": "pages_slideshowvsvideo_slideshowvsvideo"
     },
     {
       "relation": "contains",
@@ -9761,9 +9761,9 @@
       "source_file": "frontend/src/pages/TikTokSlideshowIdeas.jsx",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_tiktokslideshowideas_jsx",
-      "target": "pages_tiktokslideshowideas_tiktokslideshowideas",
-      "confidence_score": 1.0
+      "target": "pages_tiktokslideshowideas_tiktokslideshowideas"
     },
     {
       "relation": "contains",
@@ -9791,9 +9791,9 @@
       "source_file": "frontend/src/pages/blog/AddMusic.jsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_blog_addmusic_jsx",
-      "target": "blog_addmusic_addmusic",
-      "confidence_score": 1.0
+      "target": "blog_addmusic_addmusic"
     },
     {
       "relation": "contains",
@@ -9801,9 +9801,9 @@
       "source_file": "frontend/src/pages/blog/BlogIndex.jsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_blog_blogindex_jsx",
-      "target": "blog_blogindex_blogindex",
-      "confidence_score": 1.0
+      "target": "blog_blogindex_blogindex"
     },
     {
       "relation": "contains",
@@ -9811,9 +9811,9 @@
       "source_file": "frontend/src/pages/blog/HowManyPhotos.jsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_blog_howmanyphotos_jsx",
-      "target": "blog_howmanyphotos_howmanyphotos",
-      "confidence_score": 1.0
+      "target": "blog_howmanyphotos_howmanyphotos"
     },
     {
       "relation": "contains",
@@ -9821,9 +9821,9 @@
       "source_file": "frontend/src/pages/blog/NotGettingViews.jsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "frontend_src_pages_blog_notgettingviews_jsx",
-      "target": "blog_notgettingviews_notgettingviews",
-      "confidence_score": 1.0
+      "target": "blog_notgettingviews_notgettingviews"
     },
     {
       "relation": "contains",
@@ -13341,5 +13341,5 @@
       "source_file": "frontend/src/pages/admin/AdminPage.jsx"
     }
   ],
-  "built_at_commit": "26ef7f4a167f05b90fb2dfe30631f6c109d93e2b"
+  "built_at_commit": "94c14eb52968e5f810f42271a451bdeb6aa6374d"
 }
