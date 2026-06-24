@@ -1,5 +1,10 @@
 # Progress Log
 
+## 2026-06-24 — Fix stale <head> on client-side soft navigation
+- Files changed: frontend/src/components/SeoHead.jsx
+- vite-react-ssg's <Head> (react-helmet-async) didn't reconcile the prerendered head on <Link> navigation, so title/canonical/JSON-LD went stale. Added a browser-only useEffect in SeoHead that imperatively upserts title, canonical, description, OG/Twitter, and the JSON-LD script on every route change. No-op during the Node prerender pass (useEffect doesn't run server-side), so static heads are unchanged.
+- Verified: build prerender heads intact (1 canonical + correct title per page); preview soft-nav /blog -> post now updates document.title, canonical, and JSON-LD (@type BlogPosting) correctly.
+
 ## 2026-06-24 — AEO follow-up: /blog + 3 posts + homepage FAQ expansion
 - Files changed: frontend/src/content/blogPosts.js (new), frontend/src/pages/blog/BlogIndex.jsx (new), frontend/src/pages/blog/HowManyPhotos.jsx (new), frontend/src/pages/blog/NotGettingViews.jsx (new), frontend/src/pages/blog/AddMusic.jsx (new), frontend/src/components/FAQ.jsx, frontend/src/components/SeoHead.jsx, frontend/src/components/ContentLayout.jsx, frontend/src/components/Footer.jsx, frontend/src/App.jsx, frontend/vite.config.js, frontend/public/sitemap.xml
 - Added a /blog index + 3 answer-first posts (how-many-photos, not-getting-views, add-music) as prerendered routes reusing ContentLayout. Posts use BlogPosting JSON-LD (added `type` to articleJsonLd + `articleType` to ContentLayout); index uses ogType=website, no JSON-LD. POSTS metadata centralized in src/content/blogPosts.js (drives index cards + each post head).
