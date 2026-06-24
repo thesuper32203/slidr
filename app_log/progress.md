@@ -650,3 +650,14 @@
 - Files changed: vercel.json
 - After enabling cleanUrls, /dashboard and /login returned 404: the catch-all rewrite destination "/200.html" no longer resolves because cleanUrls makes /200 the canonical path (a direct GET /200.html still works, but it fails as a rewrite target).
 - Changed catch-all destination "/200.html" -> "/200". Marketing pages still resolve via filesystem; app routes fall back to the 200 shell.
+
+## 2026-06-24 — Fix SEO head not updating on client soft navigation
+- Files changed: frontend/src/components/SeoHead.jsx
+- vite-react-ssg 0.9 wraps react-helmet-async, which does not reliably reconcile
+  the prerendered <head> on client-side <Link> navigation, leaving document.title,
+  canonical, og:* and JSON-LD stale. Added a browser-only useEffect (syncHead) that
+  imperatively upserts title/canonical/description/og/twitter/JSON-LD on every route
+  change. useEffect never runs during the Node prerender, so static per-route head
+  output is unchanged (audited dist/*.html: per-page <title data-rh> + canonical intact).
+- Verified via vite preview: /blog -> /blog/how-many-photos updates title, canonical,
+  desc, og:url, JSON-LD; back to /blog removes JSON-LD; no duplicate tags accumulate.
