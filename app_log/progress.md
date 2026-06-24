@@ -1,5 +1,9 @@
 # Progress Log
 
+## 2026-06-24 — Add <lastmod> to sitemap.xml
+- Files changed: frontend/public/sitemap.xml
+- Added a W3C-date <lastmod> to all 12 URLs (guides 2026-06-23, home/blog/posts/mcp 2026-06-24, legal 2026-06-04) so Google/Bing get a freshness signal to re-read and re-prioritize the newer URLs. Static file, copied verbatim to dist by vite.
+
 ## 2026-06-24 — Fix stale <head> on client-side soft navigation
 - Files changed: frontend/src/components/SeoHead.jsx
 - vite-react-ssg's <Head> (react-helmet-async) didn't reconcile the prerendered head on <Link> navigation, so title/canonical/JSON-LD went stale. Added a browser-only useEffect in SeoHead that imperatively upserts title, canonical, description, OG/Twitter, and the JSON-LD script on every route change. No-op during the Node prerender pass (useEffect doesn't run server-side), so static heads are unchanged.
