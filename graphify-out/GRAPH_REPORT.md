@@ -1,16 +1,16 @@
-# Graph Report - slidr  (2026-06-23)
+# Graph Report - slidr  (2026-06-24)
 
 ## Corpus Check
-- 94 files · ~95,541 words
+- 105 files · ~100,757 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 547 nodes · 700 edges · 50 communities detected
-- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 86 edges (avg confidence: 0.83)
+- 572 nodes · 720 edges · 52 communities detected
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 87 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3cc9c3cb`
+- Built from commit: `26ef7f4a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -48,23 +48,25 @@
 - [[_COMMUNITY_Community 30|Community 30]]
 - [[_COMMUNITY_Community 31|Community 31]]
 - [[_COMMUNITY_Community 32|Community 32]]
+- [[_COMMUNITY_Community 33|Community 33]]
 - [[_COMMUNITY_Community 34|Community 34]]
-- [[_COMMUNITY_Community 35|Community 35]]
 - [[_COMMUNITY_Community 36|Community 36]]
 - [[_COMMUNITY_Community 37|Community 37]]
 - [[_COMMUNITY_Community 38|Community 38]]
+- [[_COMMUNITY_Community 39|Community 39]]
 - [[_COMMUNITY_Community 40|Community 40]]
-- [[_COMMUNITY_Community 41|Community 41]]
 - [[_COMMUNITY_Community 42|Community 42]]
 - [[_COMMUNITY_Community 43|Community 43]]
 - [[_COMMUNITY_Community 44|Community 44]]
 - [[_COMMUNITY_Community 45|Community 45]]
-- [[_COMMUNITY_Community 48|Community 48]]
+- [[_COMMUNITY_Community 46|Community 46]]
+- [[_COMMUNITY_Community 47|Community 47]]
 - [[_COMMUNITY_Community 50|Community 50]]
-- [[_COMMUNITY_Community 69|Community 69]]
-- [[_COMMUNITY_Community 81|Community 81]]
-- [[_COMMUNITY_Community 82|Community 82]]
-- [[_COMMUNITY_Community 83|Community 83]]
+- [[_COMMUNITY_Community 52|Community 52]]
+- [[_COMMUNITY_Community 76|Community 76]]
+- [[_COMMUNITY_Community 88|Community 88]]
+- [[_COMMUNITY_Community 89|Community 89]]
+- [[_COMMUNITY_Community 90|Community 90]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSessionUser()` - 26 edges
@@ -95,7 +97,7 @@
 - **Script page edit/delete CRUD across admin + user + backend** — admin_patchScriptTemplatePage, scriptdetail_pageEditDelete, admin_scriptsTable [INFERRED 0.75]
 - **Centered modal overlay UI pattern** — adminpage_centeredModals, scriptdetail_centeredModals, createslideshow_component [INFERRED 0.75]
 
-## Communities (84 total, 32 thin omitted)
+## Communities (91 total, 33 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.08
@@ -103,15 +105,15 @@ Nodes (28): handler(), handler(), handler(), handler(), handler(), better-auth S
 
 ### Community 1 - "Community 1"
 Cohesion: 0.06
-Nodes (31): Free-Tier Caps (5 albums, 10 images, 3 scripts), Railway Express Backend Convention, Supabase Storage (slidr-media bucket), TikTok OAuth 2.0 Flow, backend/src/routes/albums.js, backend/src/routes/images.js, backend/src/index.js, backend/src/lib/db.js (+23 more)
+Nodes (36): Free-Tier Caps (5 albums, 10 images, 3 scripts), Railway Express Backend Convention, Supabase Storage (slidr-media bucket), TikTok OAuth 2.0 Flow, api/_lib/db.js, api/_lib/storage.js, backend/src/routes/albums.js, backend/src/routes/images.js (+28 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.06
-Nodes (37): Better Auth Session Checker, Cloud Run Pinterest Scraper Service, MCP OAuth 2.1 Authorization Server, Promise.allSettled Parallel Render Pattern, Vercel Hobby 12-Function Cap, api/dev-login.js, api/_lib/auth.js, api/_lib/db.js (+29 more)
-
-### Community 3 - "Community 3"
 Cohesion: 0.11
 Nodes (22): emit(), logError(), logInfo(), claimDuePosts(), tick(), fetchAllVideos(), freshToken(), runAllSnapshots() (+14 more)
+
+### Community 3 - "Community 3"
+Cohesion: 0.07
+Nodes (32): Better Auth Session Checker, Cloud Run Pinterest Scraper Service, MCP OAuth 2.1 Authorization Server, Promise.allSettled Parallel Render Pattern, Vercel Hobby 12-Function Cap, api/dev-login.js, api/_lib/auth.js, api/mcp.js (+24 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.07
@@ -161,11 +163,15 @@ Nodes (9): MCP OAuth Login Resume Flow, Dev Login API Handler, isLocalHost Gate,
 Cohesion: 0.25
 Nodes (9): CreateSlideshowPage wizard, skipScript / no-script flow, Constant-time HMAC token compare, Why remote HMAC timing attack is not practical, SSRF in add_album_images, assertPublicHttpsUrl / isBlockedIp guard, Optional-script slide build (caption-free), POST /slideshows (build slideshow) (+1 more)
 
-### Community 30 - "Community 30"
+### Community 17 - "Community 17"
+Cohesion: 0.38
+Nodes (4): ContentLayout(), articleJsonLd(), syncHead(), upsertMeta()
+
+### Community 32 - "Community 32"
 Cohesion: 0.5
 Nodes (4): adminRouter (admin templates API), requireAdmin middleware mount, Admin allowlist disclosure in 403, Why allowlist disclosure is Low not a vuln
 
-### Community 50 - "Community 50"
+### Community 52 - "Community 52"
 Cohesion: 0.67
 Nodes (3): docs/onboarding-flow-spec.md, Onboarding Flow Spec (Draft), Onboarding Flow Spec v2 (6-page Founder Flow)
 
@@ -176,19 +182,19 @@ Nodes (3): docs/onboarding-flow-spec.md, Onboarding Flow Spec (Draft), Onboardin
 ## Knowledge Gaps
 - **63 isolated node(s):** `BaseHTTPRequestHandler`, `BaseModel`, `BaseHTTPMiddleware`, `Verify that your slidr credentials are working.      Returns the email or name`, `List all your slidr albums (image collections).      Returns each album's name` (+58 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **What is the exact relationship between `slideshowsRouter` and `Script page edit/delete with renumbering`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `getSessionUser()` connect `Community 0` to `Community 11`, `Community 3`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
-- **Why does `signView()` connect `Community 0` to `Community 10`, `Community 3`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `getSessionUser()` connect `Community 0` to `Community 2`, `Community 11`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Why does `signView()` connect `Community 0` to `Community 10`, `Community 2`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Why does `Onboarding Flow Pages (Build)` connect `Community 7` to `Community 1`?**
-  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `getSessionUser()` (e.g. with `handler()` and `handler()`) actually correct?**
   _`getSessionUser()` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 8 inferred relationships involving `readJson()` (e.g. with `handler()` and `handler()`) actually correct?**
