@@ -23,16 +23,39 @@ export default function CreateAutomationPage() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
+  const [previewScript, setPreviewScript] = useState(null)
+  const [previewPages, setPreviewPages] = useState([])
+  const [previewLoading, setPreviewLoading] = useState(false)
+
   const min = useMemo(localMin, [])
 
   useEffect(() => {
     api.get('/albums').then((d) => setAlbums(d.albums || [])).catch((e) => setError(e.message))
-    api.get('/scripts').then((d) => setCollections(d.collections || [])).catch((e) => setError(e.message))
+    api.get('/scripts')
+      .then((d) => setCollections((d.collections || []).filter((c) => c.page_count > 0)))
+      .catch((e) => setError(e.message))
   }, [])
 
-  function toggleScript(id) {
+  async function openPreview(c) {
     setError('')
-    setScriptOrder((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+    setPreviewScript(c)
+    setPreviewPages([])
+    setPreviewLoading(true)
+    try {
+      const data = await api.get(`/scripts/${c.id}`)
+      setPreviewPages(data.scripts || [])
+    } catch (e) {
+      setError(e.message)
+    } finally {
+      setPreviewLoading(false)
+    }
+  }
+
+  function confirmScript() {
+    setScriptOrder((prev) => (
+      prev.includes(previewScript.id) ? prev.filter((x) => x !== previewScript.id) : [...prev, previewScript.id]
+    ))
+    setPreviewScript(null)
   }
 
   async function handleSave() {
@@ -112,7 +135,7 @@ export default function CreateAutomationPage() {
                   type="button"
                   className="album-card"
                   style={isSel ? { outline: '2px solid var(--accent, #6c5ce7)' } : undefined}
-                  onClick={() => toggleScript(c.id)}
+                  onClick={() => openPreview(c)}
                 >
                   <div className="album-card__body">
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -188,6 +211,33 @@ export default function CreateAutomationPage() {
             </button>
           </div>
         </>
+      )}
+
+      {previewScript && (
+        <div className="modal" onMouseDown={() => setPreviewScript(null)}>
+          <div className="modal__card" onMouseDown={(e) => e.stopPropagation()} style={{ maxWidth: '520px', width: '90vw', maxHeight: '80vh', overflowY: 'auto' }}>
+            <h2 className="modal__title">{previewScript.name}</h2>
+            {previewLoading ? (
+              <p className="dash-card__note">Loading…</p>
+            ) : (
+              <div className="script-list">
+                {previewPages.map((p) => (
+                  <article key={p.id} className="script-page">
+                    <div className="script-page__label">Page {p.position}</div>
+                    <div className="script-page__body">{p.content}</div>
+                  </article>
+                ))}
+                {previewPages.length === 0 && <p className="dash-card__note">This script has no pages.</p>}
+              </div>
+            )}
+            <div className="modal__actions" style={{ marginTop: '18px' }}>
+              <button className="btn btn--ghost btn--sm" onClick={() => setPreviewScript(null)}>Cancel</button>
+              <button className="btn btn--primary btn--sm" onClick={confirmScript}>
+                {scriptOrder.includes(previewScript.id) ? 'Remove from rotation' : 'Select this script'}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   )
