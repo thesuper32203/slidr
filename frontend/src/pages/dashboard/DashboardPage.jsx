@@ -224,8 +224,14 @@ const SORTS = [
   { key: 'shares', label: 'Shares' },
 ]
 
+const TOP_POSTS_PAGE_SIZE = 8
+
 function TopPostsTable({ posts, sort, onSort }) {
+  const [visible, setVisible] = useState(TOP_POSTS_PAGE_SIZE)
+  useEffect(() => { setVisible(TOP_POSTS_PAGE_SIZE) }, [posts, sort])
   if (!posts?.length) return <p className="dash-card__note">No posts in this timeframe.</p>
+  const shown = posts.slice(0, visible)
+  const hasMore = visible < posts.length
   return (
     <div className="an-table-wrap">
       <div className="an-sorts">
@@ -238,7 +244,7 @@ function TopPostsTable({ posts, sort, onSort }) {
           <tr><th>Post</th><th>Views</th><th>Likes</th><th>Shares</th><th>Eng.</th></tr>
         </thead>
         <tbody>
-          {posts.slice(0, 20).map((p) => (
+          {shown.map((p) => (
             <tr key={p.tiktok_video_id}>
               <td className="an-table__post">
                 {p.cover_image_url && <img src={p.cover_image_url} alt="" loading="lazy" />}
@@ -252,6 +258,11 @@ function TopPostsTable({ posts, sort, onSort }) {
           ))}
         </tbody>
       </table>
+      {hasMore && (
+        <button className="btn btn--sm" style={{ marginTop: 12 }} onClick={() => setVisible((v) => v + TOP_POSTS_PAGE_SIZE)}>
+          Load more
+        </button>
+      )}
     </div>
   )
 }
