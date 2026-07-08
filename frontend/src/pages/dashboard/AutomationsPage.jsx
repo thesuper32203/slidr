@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { api } from '../../lib/api'
-import CreateAutomationModal from '../../components/dashboard/CreateAutomationModal'
 
 const STATUS_LABEL = {
   active: 'Active',
@@ -27,7 +27,6 @@ function formatWhen(iso) {
 export default function AutomationsPage() {
   const [automations, setAutomations] = useState(null)
   const [error, setError] = useState('')
-  const [showModal, setShowModal] = useState(false)
 
   function load() {
     api.get('/automations')
@@ -55,9 +54,9 @@ export default function AutomationsPage() {
             Pick an album and scripts, and a new slideshow auto-posts once a day for as many days as you choose.
           </p>
         </div>
-        <button className="btn btn--primary btn--sm" onClick={() => setShowModal(true)}>
+        <Link className="btn btn--primary btn--sm" to="/dashboard/automation/create">
           New automation
-        </button>
+        </Link>
       </header>
 
       {error && <p className="auth-error">{error}</p>}
@@ -107,13 +106,6 @@ export default function AutomationsPage() {
             </div>
           ))}
         </div>
-      )}
-
-      {showModal && (
-        <CreateAutomationModal
-          onClose={() => setShowModal(false)}
-          onCreated={load}
-        />
       )}
     </div>
   )
