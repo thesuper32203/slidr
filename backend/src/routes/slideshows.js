@@ -1,9 +1,9 @@
-import { randomUUID } from 'node:crypto'
 import { Router } from 'express'
 import { pool } from '../lib/db.js'
 import { getSessionUser } from '../lib/auth.js'
 import { getLimitsForUser, monthlyRenderCount, limitResponse } from '../lib/limits.js'
-import { bucket, signView, signViewBatch, storageReady } from '../lib/storage.js'
+import { bucket, signViewBatch, storageReady } from '../lib/storage.js'
+import { createSlideshowFromScript, BuildError } from '../lib/slideshow-builder.js'
 
 export const slideshowsRouter = Router()
 
@@ -22,16 +22,8 @@ slideshowsRouter.use(async (req, res, next) => {
 // the wizard can show a 9:16 preview immediately.
 slideshowsRouter.post('/', async (req, res, next) => {
   try {
-    if (!storageReady()) return res.status(503).json({ error: 'Storage not configured.' })
-    const base = process.env.SCRAPER_URL
-    const key = process.env.SCRAPER_API_KEY
-    if (!base || !key) return res.status(503).json({ error: 'Render service is not configured.' })
-
     const scriptId = req.body?.scriptId
     const pictureIds = Array.isArray(req.body?.pictureIds) ? req.body.pictureIds : []
-    if (pictureIds.length === 0) {
-      return res.status(400).json({ error: 'pictureIds are required' })
-    }
 
     // Monthly render cap (Cloud Run cost gate). Skip when unlimited (paid).
     const limits = await getLimitsForUser(req.user.id)
@@ -43,107 +35,24 @@ slideshowsRouter.post('/', async (req, res, next) => {
       }
     }
 
-    // Script is optional: when omitted, each picture becomes a caption-free slide.
-    let collection = null
-    let pages
-    if (scriptId) {
-      // Script collection — templates readable by all, otherwise must be owned.
-      const colRes = await pool.query(
-        `select id, name, is_template from public.script_collections
-          where id = $1 and (user_id = $2 or is_template = true)`,
-        [scriptId, req.user.id]
-      )
-      if (!colRes.rows[0]) return res.status(404).json({ error: 'Script not found' })
-      collection = colRes.rows[0]
+    const built = await createSlideshowFromScript({
+      userId: req.user.id,
+      scriptId,
+      pictureIds,
+      name: req.body?.name,
+    })
 
-      const result = collection.is_template
-        ? await pool.query(
-            `select content from public.scripts where collection_id = $1
-              order by position asc, created_at asc`,
-            [scriptId]
-          )
-        : await pool.query(
-            `select content from public.scripts where collection_id = $1 and user_id = $2
-              order by position asc, created_at asc`,
-            [scriptId, req.user.id]
-          )
-      pages = result.rows
-      if (pages.length === 0) return res.status(400).json({ error: 'Script has no pages' })
-      if (pages.length !== pictureIds.length) {
-        return res.status(400).json({ error: `This script has ${pages.length} pages; pick ${pages.length} pictures.` })
-      }
-    } else {
-      pages = pictureIds.map(() => ({ content: '' }))
-    }
-
-    // Resolve pictures (owned, or from a template album) and keep request order.
-    const { rows: imgRows } = await pool.query(
-      `select i.id, i.storage_path, i.source_url
-         from public.images i
-         join public.albums a on a.id = i.album_id
-        where i.id::text = any($1) and (i.user_id = $2 or a.is_template = true)`,
-      [pictureIds.map(String), req.user.id]
-    )
-    const imgById = new Map(imgRows.map((r) => [String(r.id), r]))
-    const ordered = pictureIds.map((id) => imgById.get(String(id)))
-    if (ordered.some((x) => !x)) return res.status(404).json({ error: 'One or more pictures not found' })
-
-    const name = (req.body?.name || '').trim() || (collection ? `Slideshow — ${collection.name}` : 'Untitled slideshow')
-
-    const showRes = await pool.query(
-      `insert into public.slideshows (user_id, name, status) values ($1, $2, 'ready') returning id`,
-      [req.user.id, name]
-    )
-    const slideshowId = showRes.rows[0].id
-    const renderBase = base.replace(/\/$/, '')
-
-    // Render every slide in parallel — each /render can take ~20s, so a
-    // sequential loop would risk the request timeout. Position = page index.
-    const results = await Promise.allSettled(
-      pages.map(async (page, i) => {
-        const img = ordered[i]
-        const bgUrl = img.storage_path ? await signView(img.storage_path) : img.source_url
-        if (!bgUrl) throw new Error('could not resolve background url')
-        const caption = page.content || ''
-        const r = await fetch(`${renderBase}/render`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
-          body: JSON.stringify({ image_url: bgUrl, text: caption, slide_index: i }),
-          signal: AbortSignal.timeout(20000),
-        })
-        if (!r.ok) throw new Error(`render HTTP ${r.status}`)
-        const buf = Buffer.from(await r.arrayBuffer())
-        const path = `${req.user.id}/${slideshowId}/${randomUUID()}.jpg`
-        const { error: upErr } = await bucket().upload(path, buf, { contentType: 'image/jpeg', upsert: false })
-        if (upErr) throw new Error(upErr.message)
-        await pool.query(
-          'insert into public.slides (user_id, slideshow_id, image_url, caption, position) values ($1, $2, $3, $4, $5)',
-          [req.user.id, slideshowId, path, caption, i]
-        )
-        return { path, caption, position: i }
-      })
-    )
-    const done = results.flatMap((x) => (x.status === 'fulfilled' ? [x.value] : []))
-    if (done.length === 0) {
-      await pool.query('delete from public.slideshows where id = $1', [slideshowId])
-      return res.status(502).json({ error: 'All slides failed to render. Try again.' })
-    }
-
-    const thumb = done.reduce((best, x) => (!best || x.position < best.position ? x : best), null)
-    if (thumb) {
-      await pool.query('update public.slideshows set thumbnail_url = $1 where id = $2', [thumb.path, slideshowId])
-    }
-
-    const signed = await signViewBatch(done.map((d) => d.path))
-    const slides = done
-      .sort((a, b) => a.position - b.position)
-      .map((d) => ({ position: d.position, caption: d.caption, image: signed[d.path] ?? null }))
+    const signed = await signViewBatch(built.slides.map((d) => d.path))
+    const slides = built.slides.map((d) => ({ position: d.position, caption: d.caption, image: signed[d.path] ?? null }))
 
     res.status(201).json({
-      slideshow: { id: slideshowId, name, slide_count: done.length, slides },
-      failed: results.length - done.length,
+      slideshow: { id: built.slideshowId, name: built.name, slide_count: built.slides.length, slides },
+      failed: built.failedCount,
     })
-  } catch (e) { next(e) }
+  } catch (e) {
+    if (e instanceof BuildError) return res.status(e.status).json({ error: e.message, code: e.code })
+    next(e)
+  }
 })
 
 slideshowsRouter.get('/', async (req, res, next) => {

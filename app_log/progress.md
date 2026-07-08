@@ -1,5 +1,14 @@
 # Progress Log
 
+## 2026-07-08 — Automation feature: recurring auto-posted slideshows
+- Files changed: backend/src/lib/slideshow-builder.js (new), backend/src/lib/automation-scheduler.js (new), backend/src/routes/automations.js (new), backend/src/routes/slideshows.js, backend/src/index.js, vercel.json, frontend/vite.config.js, frontend/src/components/dashboard/CreateAutomationModal.jsx (new), frontend/src/pages/dashboard/AutomationsPage.jsx (new), frontend/src/App.jsx, frontend/src/components/dashboard/Sidebar.jsx, .claude/launch.json
+- New `automations` table (album + ordered script list + total_days/privacy + rotation cursors) and `scheduled_posts.automation_id` (Supabase migration `create_automations_table`).
+- Extracted the script+picture render/slide-insert logic out of the `POST /slideshows` route into `createSlideshowFromScript()` in `slideshow-builder.js`, reused by both the manual route and the new automation worker.
+- `automation-scheduler.js` polls (same in-process `setInterval` shape as `scheduler.js`) for due automations, rotates sequentially through the chosen scripts and through the album's photos (matching the picked script's page count), builds that day's slideshow, and inserts a `scheduled_posts` row — the existing scheduler then publishes it. No new TikTok publish logic needed.
+- `POST/GET/PATCH /api/automations`, Pro-gated like scheduled posts; `PATCH` only supports cancelling (future generation stops, already-generated posts still publish).
+- Frontend: new "Automation" nav entry/page, `CreateAutomationModal` (album single-select, ordered multi-script picker, start datetime, total days, reused draft/public toggle).
+- Verified end-to-end locally against the live dev backend (dev@slidr.local, Pro): created a 2-script/7-photo automation, confirmed the scheduler generated Day 1's slideshow with the correct photo count, advanced script_cursor/photo_cursor/next_run_at by 1 day, and inserted a pending scheduled_posts row with automation_id set. Cleaned up test rows after.
+
 ## 2026-06-24 — SEO: llms.txt, robots disallow, breadcrumbs + sitewide schema
 - Files changed: frontend/public/llms.txt, frontend/public/robots.txt, frontend/src/components/SeoHead.jsx, frontend/src/components/ContentLayout.jsx, frontend/styles.css
 - (1) llms.txt: added a "Guides and resources" section listing the 4 guides + /blog (AI answer engines read this file).
